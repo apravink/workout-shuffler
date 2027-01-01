@@ -1,0 +1,730 @@
+{
+  "$schemaVersion": "1.0.0",
+  "suite": "shuffle-p0-golden",
+  "referenceCompletedAt": "2027-01-01T10:00:00.000Z",
+  "thresholds": {
+    "safety": 1.0,
+    "balance": 0.95,
+    "novelty": 0.9,
+    "meanJaccardDistance": 0.5,
+    "ordering": 0.95,
+    "latencyP95Ms": 150
+  },
+  "scenarios": [
+    {
+      "id": "SHF-BEG-001",
+      "category": "beginner_strength",
+      "description": "Novice 5x5 Day A balanced full-body shuffle with recent A/B history",
+      "templateId": "tpl-r01-a",
+      "intensity": "balanced",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-beg-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "barbell_bench_press",
+            "barbell_bent_over_row",
+            "plank"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "overhead_press",
+            "conventional_deadlift",
+            "lat_pulldown"
+          ]
+        },
+        {
+          "daysAgo": 9,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "barbell_bench_press",
+            "barbell_bent_over_row",
+            "plank"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-BEG-002",
+      "category": "beginner_strength",
+      "description": "Novice 5x5 Day B balanced shuffle with primary squat locked",
+      "templateId": "tpl-r01-b",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r01-b-0"],
+      "seed": "eval:shf-beg-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "overhead_press",
+            "conventional_deadlift",
+            "lat_pulldown"
+          ]
+        },
+        {
+          "daysAgo": 6,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "barbell_bench_press",
+            "barbell_bent_over_row",
+            "plank"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-BEG-003",
+      "category": "beginner_hypertrophy",
+      "description": "Full-Body Hypertrophy Day A conservative shuffle limiting slot churn",
+      "templateId": "tpl-r06-a",
+      "intensity": "conservative",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-beg-003:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "goblet_squat",
+            "db_bench_press",
+            "seated_cable_row",
+            "db_romanian_deadlift",
+            "db_lateral_raise",
+            "barbell_curl"
+          ]
+        },
+        {
+          "daysAgo": 4,
+          "exerciseIds": [
+            "leg_press",
+            "incline_db_bench",
+            "lat_pulldown",
+            "seated_leg_curl",
+            "tricep_rope_pushdown",
+            "standing_calf_raise"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-BEG-004",
+      "category": "beginner_hypertrophy",
+      "description": "Full-Body Hypertrophy Day B adventurous shuffle with multi-shuffle diversity",
+      "templateId": "tpl-r06-b",
+      "intensity": "adventurous",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-beg-004:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "leg_press",
+            "incline_db_bench",
+            "lat_pulldown",
+            "seated_leg_curl",
+            "tricep_rope_pushdown",
+            "standing_calf_raise"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "goblet_squat",
+            "db_bench_press",
+            "seated_cable_row",
+            "db_romanian_deadlift",
+            "db_lateral_raise",
+            "barbell_curl"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-BEG-005",
+      "category": "beginner_endurance",
+      "description": "Muscular Endurance A balanced shuffle across a 4-session history window",
+      "templateId": "tpl-r11-a",
+      "intensity": "balanced",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-beg-005:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "goblet_squat",
+            "push_up",
+            "inverted_row",
+            "db_romanian_deadlift",
+            "standing_db_press",
+            "plank"
+          ]
+        },
+        {
+          "daysAgo": 4,
+          "exerciseIds": [
+            "bodyweight_reverse_lunge",
+            "machine_chest_press",
+            "lat_pulldown",
+            "back_extension",
+            "db_lateral_raise",
+            "dead_bug"
+          ]
+        },
+        {
+          "daysAgo": 14,
+          "exerciseIds": ["goblet_squat", "push_up", "inverted_row", "plank"]
+        },
+        {
+          "daysAgo": 50,
+          "exerciseIds": ["barbell_front_squat", "incline_barbell_bench"]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-BEG-006",
+      "category": "beginner_endurance",
+      "description": "Muscular Endurance B adventurous shuffle with locked unilateral lunge and mixed mechanics",
+      "templateId": "tpl-r11-b",
+      "intensity": "adventurous",
+      "lockedSlotIds": ["tpl-r11-b-0"],
+      "seed": "eval:shf-beg-006:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "bodyweight_reverse_lunge",
+            "machine_chest_press",
+            "lat_pulldown",
+            "back_extension",
+            "db_lateral_raise",
+            "dead_bug"
+          ]
+        },
+        {
+          "daysAgo": 6,
+          "exerciseIds": [
+            "goblet_squat",
+            "push_up",
+            "inverted_row",
+            "db_romanian_deadlift",
+            "standing_db_press",
+            "plank"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-INT-001",
+      "category": "intermediate_strength",
+      "description": "Submaximal Wave Squat Day balanced shuffle with primary squat locked",
+      "templateId": "tpl-r03-squat",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r03-squat-0"],
+      "seed": "eval:shf-int-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "romanian_deadlift",
+            "leg_press",
+            "seated_leg_curl",
+            "hanging_leg_raise"
+          ]
+        },
+        {
+          "daysAgo": 10,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "romanian_deadlift",
+            "leg_press",
+            "seated_leg_curl",
+            "hanging_leg_raise"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-INT-002",
+      "category": "intermediate_strength",
+      "description": "Submaximal Wave Bench Day conservative shuffle keeping main bench locked",
+      "templateId": "tpl-r03-bench",
+      "intensity": "conservative",
+      "lockedSlotIds": ["tpl-r03-bench-0"],
+      "seed": "eval:shf-int-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "incline_db_bench",
+            "chest_supported_row",
+            "tricep_rope_pushdown",
+            "cable_face_pull"
+          ]
+        },
+        {
+          "daysAgo": 9,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "incline_db_bench",
+            "chest_supported_row",
+            "tricep_rope_pushdown",
+            "cable_face_pull"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-INT-003",
+      "category": "intermediate_strength",
+      "description": "Submaximal Wave Deadlift Day balanced shuffle keeping conventional deadlift locked",
+      "templateId": "tpl-r03-deadlift",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r03-deadlift-0"],
+      "seed": "eval:shf-int-003:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 4,
+          "exerciseIds": [
+            "conventional_deadlift",
+            "barbell_front_squat",
+            "barbell_hip_thrust",
+            "ab_wheel_rollout"
+          ]
+        },
+        {
+          "daysAgo": 11,
+          "exerciseIds": [
+            "conventional_deadlift",
+            "barbell_front_squat",
+            "barbell_hip_thrust",
+            "ab_wheel_rollout"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-INT-004",
+      "category": "intermediate_strength",
+      "description": "Submaximal Wave OHP Day adventurous shuffle all slots unlocked",
+      "templateId": "tpl-r03-ohp",
+      "intensity": "adventurous",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-int-004:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 1,
+          "exerciseIds": [
+            "overhead_press",
+            "close_grip_bench",
+            "pull_up",
+            "db_lateral_raise",
+            "barbell_curl"
+          ]
+        },
+        {
+          "daysAgo": 8,
+          "exerciseIds": [
+            "overhead_press",
+            "close_grip_bench",
+            "pull_up",
+            "db_lateral_raise",
+            "barbell_curl"
+          ]
+        },
+        {
+          "daysAgo": 15,
+          "exerciseIds": ["overhead_press", "db_shoulder_press", "chin_up"]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-INT-005",
+      "category": "intermediate_hypertrophy",
+      "description": "PPL Push Day balanced shuffle with locked bench and consecutive Shuffle Again checks",
+      "templateId": "tpl-r08-push",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r08-push-0"],
+      "seed": "eval:shf-int-005:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "incline_db_bench",
+            "db_shoulder_press",
+            "cable_fly",
+            "db_lateral_raise",
+            "tricep_rope_pushdown"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "pull_up",
+            "barbell_bent_over_row",
+            "seated_cable_row",
+            "cable_face_pull",
+            "rear_delt_fly",
+            "db_curl",
+            "hammer_curl"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-INT-006",
+      "category": "intermediate_hypertrophy",
+      "description": "PPL Pull Day adventurous 7-slot shuffle verifying compound-before-isolation and novelty",
+      "templateId": "tpl-r08-pull",
+      "intensity": "adventurous",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-int-006:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 1,
+          "exerciseIds": [
+            "pull_up",
+            "barbell_bent_over_row",
+            "seated_cable_row",
+            "cable_face_pull",
+            "rear_delt_fly",
+            "db_curl",
+            "hammer_curl"
+          ]
+        },
+        {
+          "daysAgo": 4,
+          "exerciseIds": [
+            "lat_pulldown",
+            "chest_supported_row",
+            "single_arm_db_row",
+            "cable_face_pull",
+            "barbell_curl"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-INT-007",
+      "category": "intermediate_hypertrophy",
+      "description": "PPL Legs Day balanced shuffle with squat and RDL locked",
+      "templateId": "tpl-r08-legs",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r08-legs-0", "tpl-r08-legs-1"],
+      "seed": "eval:shf-int-007:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "romanian_deadlift",
+            "leg_press",
+            "lying_leg_curl",
+            "leg_extension",
+            "standing_calf_raise"
+          ]
+        },
+        {
+          "daysAgo": 7,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "romanian_deadlift",
+            "hack_squat",
+            "seated_leg_curl",
+            "leg_extension",
+            "seated_calf_raise"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-ADV-001",
+      "category": "advanced_strength",
+      "description": "Powerlifting Block Day 1 conservative shuffle with competition squat and pause bench locked",
+      "templateId": "tpl-r05-d1",
+      "intensity": "conservative",
+      "lockedSlotIds": ["tpl-r05-d1-0", "tpl-r05-d1-1"],
+      "seed": "eval:shf-adv-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "pause_bench_press",
+            "barbell_front_squat",
+            "seated_cable_row",
+            "cable_chest_press"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "sumo_deadlift",
+            "overhead_press",
+            "deficit_deadlift",
+            "dip",
+            "back_extension"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-ADV-002",
+      "category": "advanced_strength",
+      "description": "Powerlifting Block Day 2 balanced shuffle with sumo deadlift locked",
+      "templateId": "tpl-r05-d2",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r05-d2-0"],
+      "seed": "eval:shf-adv-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "sumo_deadlift",
+            "overhead_press",
+            "deficit_deadlift",
+            "dip",
+            "back_extension"
+          ]
+        },
+        {
+          "daysAgo": 6,
+          "exerciseIds": [
+            "high_bar_pause_squat",
+            "barbell_bench_press",
+            "good_morning",
+            "weighted_pull_up",
+            "skull_crusher"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-ADV-003",
+      "category": "advanced_strength",
+      "description": "Powerlifting Block Day 3 adventurous shuffle keeping heavy bench triples locked",
+      "templateId": "tpl-r05-d3",
+      "intensity": "adventurous",
+      "lockedSlotIds": ["tpl-r05-d3-1"],
+      "seed": "eval:shf-adv-003:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "high_bar_pause_squat",
+            "barbell_bench_press",
+            "good_morning",
+            "weighted_pull_up",
+            "skull_crusher"
+          ]
+        },
+        {
+          "daysAgo": 8,
+          "exerciseIds": [
+            "high_bar_pause_squat",
+            "barbell_bench_press",
+            "good_morning",
+            "weighted_pull_up",
+            "skull_crusher"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-SPT-001",
+      "category": "sport_specific_grappling",
+      "description": "Wrestling & Grappling Mat Strength A balanced shuffle with trap bar deadlift locked",
+      "templateId": "tpl-r16-a",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r16-a-0"],
+      "seed": "eval:shf-spt-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "trap_bar_deadlift",
+            "weighted_pull_up",
+            "single_arm_db_row",
+            "bulgarian_split_squat",
+            "cable_face_pull",
+            "pallof_press"
+          ]
+        },
+        {
+          "daysAgo": 6,
+          "exerciseIds": [
+            "zercher_squat",
+            "landmine_press",
+            "pendlay_row",
+            "barbell_hip_thrust",
+            "farmers_carry",
+            "hanging_leg_raise"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-SPT-002",
+      "category": "sport_specific_grappling",
+      "description": "Wrestling & Grappling Mat Strength B adventurous shuffle all unlocked",
+      "templateId": "tpl-r16-b",
+      "intensity": "adventurous",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-spt-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "zercher_squat",
+            "landmine_press",
+            "pendlay_row",
+            "barbell_hip_thrust",
+            "farmers_carry",
+            "hanging_leg_raise"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "trap_bar_deadlift",
+            "weighted_pull_up",
+            "single_arm_db_row",
+            "bulgarian_split_squat",
+            "cable_face_pull",
+            "pallof_press"
+          ]
+        }
+      ],
+      "checkMultiShuffle": true
+    },
+    {
+      "id": "SHF-SPT-003",
+      "category": "sport_specific_field_court",
+      "description": "Field & Court Power Lower balanced shuffle with hang power clean locked",
+      "templateId": "tpl-r17-lower",
+      "intensity": "balanced",
+      "lockedSlotIds": ["tpl-r17-lower-0"],
+      "seed": "eval:shf-spt-003:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 3,
+          "exerciseIds": [
+            "hang_power_clean",
+            "barbell_back_squat",
+            "bulgarian_split_squat",
+            "nordic_hamstring_curl",
+            "standing_calf_raise",
+            "med_ball_rotational_slam"
+          ]
+        },
+        {
+          "daysAgo": 7,
+          "exerciseIds": [
+            "push_press",
+            "incline_db_bench",
+            "chest_supported_row",
+            "chin_up",
+            "suitcase_carry",
+            "ab_wheel_rollout"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-SPT-004",
+      "category": "sport_specific_field_court",
+      "description": "Field & Court Power Upper balanced shuffle on cold-start empty history",
+      "templateId": "tpl-r17-upper",
+      "intensity": "balanced",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-spt-004:v1",
+      "recentSessions": [],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-EDG-001",
+      "category": "edge_all_locked",
+      "description": "All slots locked on Novice 5x5 Day A must retain every slot unchanged",
+      "templateId": "tpl-r01-a",
+      "intensity": "adventurous",
+      "lockedSlotIds": ["tpl-r01-a-0", "tpl-r01-a-1", "tpl-r01-a-2", "tpl-r01-a-3"],
+      "seed": "eval:shf-edg-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 1,
+          "exerciseIds": [
+            "barbell_back_squat",
+            "barbell_bench_press",
+            "barbell_bent_over_row",
+            "plank"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-EDG-002",
+      "category": "edge_single_slot",
+      "description": "Single-exercise routine swaps cleanly without duplicates or empty-beam crash",
+      "customRoutine": {
+        "id": "eval-single-squat",
+        "name": "Single Squat Focus",
+        "description": "Minimal 1-slot routine edge case.",
+        "items": [
+          {
+            "slotId": "eval-single-0",
+            "exerciseId": "barbell_back_squat",
+            "orderIndex": 0,
+            "targetSets": 4,
+            "repRangeMin": 5,
+            "repRangeMax": 8,
+            "restSeconds": 180,
+            "isLockedByDefault": false,
+            "notes": ""
+          }
+        ],
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "updatedAt": "2027-01-01T00:00:00.000Z"
+      },
+      "intensity": "balanced",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-edg-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": ["barbell_back_squat"]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": ["barbell_back_squat"]
+        }
+      ],
+      "checkMultiShuffle": false
+    }
+  ]
+}

@@ -12,3 +12,5 @@ export {
   selectWeeklyStreakDays,
 } from './useHistoryStore';
 export type { HistoryStoreState } from './useHistoryStore';
+export { useShuffleStore } from './useShuffleStore';
+export type { ShuffleStoreState } from './useShuffleStore';

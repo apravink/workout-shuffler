@@ -7,3 +7,4 @@ export * from './e1rm';
 export * from './catalog';
 export * from './routine';
 export * from './dynamicism';
+export * from './shuffle';

@@ -17,6 +17,7 @@ export {
   type ExtendedPreferencesRepository,
 } from './sqlite/SqlitePreferencesRepository';
 export * from './LocalDynamicismService';
+export * from './LocalShuffleService';
 export { DataProvider, useAppData, type AppDataContainer } from './container';
 export * from './seedCatalog';
 export * from './seedTemplates';

@@ -3,10 +3,13 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 import {
+  buildRecencySummary,
+  buildSlotAllowlists,
   computeAverageDynamicism,
   computeEffectiveMassKg,
   computeIntensityFactor,
   computeKappa,
+  computePlannedMuscleSets,
   computeRepEquiv,
   computeSetEffortVolume,
   createSeededRng,
@@ -16,13 +19,21 @@ import {
   fnv1a32,
   kgToLb,
   lbToKg,
+  proposeShuffle,
   scoreFromEffortRatio,
   scoreSessionDynamicism,
   toScoreBps,
+  validateShuffleProposal,
   type Exercise,
   type LoggedSet,
+  type MovementPattern,
+  type Routine,
+  type RoutineExercise,
   type SessionExercise,
   type SetSide,
+  type ShuffleIntensity,
+  type ShuffleProposal,
+  type ShuffleRequest,
   type WorkoutSession,
 } from '../src/domain';
 
@@ -219,9 +230,54 @@ interface GoldenDataset {
   readonly cases: readonly GoldenCase[];
 }
 
+interface ShuffleRecentSessionFixture {
+  readonly daysAgo: number;
+  readonly exerciseIds: readonly string[];
+}
+
+interface ShuffleGoldenScenario {
+  readonly id: string;
+  readonly category: string;
+  readonly description: string;
+  readonly templateId?: string;
+  readonly customRoutine?: Routine;
+  readonly intensity: ShuffleIntensity;
+  readonly lockedSlotIds: readonly string[];
+  readonly seed: string;
+  readonly recentSessions: readonly ShuffleRecentSessionFixture[];
+  readonly checkMultiShuffle: boolean;
+}
+
+interface ShuffleGoldenDataset {
+  readonly $schemaVersion: string;
+  readonly suite: string;
+  readonly referenceCompletedAt: string;
+  readonly thresholds: {
+    readonly safety: number;
+    readonly balance: number;
+    readonly novelty: number;
+    readonly meanJaccardDistance: number;
+    readonly ordering: number;
+    readonly latencyP95Ms: number;
+  };
+  readonly scenarios: readonly ShuffleGoldenScenario[];
+}
+
+interface PreparedShuffleScenario {
+  readonly scenario: ShuffleGoldenScenario;
+  readonly request: ShuffleRequest;
+  readonly proposal: ShuffleProposal;
+  readonly multiProposals: readonly ShuffleProposal[];
+}
+
 const EPS = 1e-12;
-const LATENCY_OPS = 1_000;
 const LATENCY_BUDGET_MS = 150; // NFR-PERF-002 p95 budget
+const SHUFFLE_BENCH_SLOTS = 15;
+const SHUFFLE_BENCH_CATALOG_SIZE = 500;
+const SHUFFLE_BENCH_SESSIONS = 1_000;
+const SHUFFLE_BENCH_WARMUP = 20;
+const SHUFFLE_BENCH_ITERS = 200;
+const MS_PER_DAY = 86_400_000;
 
 function approxEqual(actual: number, expected: number, tolerance = EPS): boolean {
   return Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance;
@@ -266,9 +322,13 @@ function parseOutArg(argv: readonly string[]): string | null {
   return target;
 }
 
-function loadCatalogById(): Record<string, Exercise> {
+function loadCatalogArray(): readonly Exercise[] {
   const catalogPath = path.resolve(process.cwd(), 'src/data/catalog.p0.json');
-  const parsed = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as readonly Exercise[];
+  return JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as readonly Exercise[];
+}
+
+function loadCatalogById(): Record<string, Exercise> {
+  const parsed = loadCatalogArray();
   const byId: Record<string, Exercise> = {};
   for (const exercise of parsed) {
     byId[exercise.id] = exercise;
@@ -276,9 +336,360 @@ function loadCatalogById(): Record<string, Exercise> {
   return byId;
 }
 
+function loadStarterTemplatesById(): Record<string, Routine> {
+  const templatesPath = path.resolve(process.cwd(), 'src/data/starterTemplates.p0.json');
+  const parsed = JSON.parse(fs.readFileSync(templatesPath, 'utf8')) as readonly Routine[];
+  const byId: Record<string, Routine> = {};
+  for (const template of parsed) {
+    byId[template.id] = template;
+  }
+  return byId;
+}
+
 function loadDynamicismDataset(): GoldenDataset {
   const datasetPath = path.resolve(process.cwd(), 'evals/datasets/dynamicism-golden.json');
   return JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as GoldenDataset;
+}
+
+function loadShuffleDataset(): ShuffleGoldenDataset {
+  const datasetPath = path.resolve(process.cwd(), 'evals/datasets/shuffle-golden.json');
+  return JSON.parse(fs.readFileSync(datasetPath, 'utf8')) as ShuffleGoldenDataset;
+}
+
+function buildShuffleHistory(
+  scenarioId: string,
+  fixtures: readonly ShuffleRecentSessionFixture[],
+  referenceCompletedAt: string,
+): readonly WorkoutSession[] {
+  const refMs = Date.parse(referenceCompletedAt);
+  return fixtures.map((entry, idx) => {
+    const completedAt = new Date(refMs - entry.daysAgo * MS_PER_DAY).toISOString();
+    const sessionId = `${scenarioId}-hist-${idx}`;
+    const exercises: SessionExercise[] = entry.exerciseIds.map((exerciseId, exIdx) => {
+      const sessionExerciseId = `${sessionId}-ex-${exIdx}`;
+      return {
+        id: sessionExerciseId,
+        exerciseId,
+        orderIndex: exIdx,
+        sets: [
+          {
+            id: `${sessionExerciseId}-s-0`,
+            sessionExerciseId,
+            setIndex: 0,
+            weightKg: 60,
+            reps: 8,
+            completed: true,
+            completedAt,
+            notes: '',
+          },
+        ],
+        notes: '',
+      };
+    });
+    return {
+      id: sessionId,
+      sourceRoutineId: null,
+      status: 'completed',
+      startedAt: completedAt,
+      completedAt,
+      exercises,
+      totalVolumeKg: 480 * entry.exerciseIds.length,
+      dynamicismScore: 80,
+      shuffleMetadata: null,
+      notes: '',
+    };
+  });
+}
+
+function prepareShuffleScenarios(
+  dataset: ShuffleGoldenDataset,
+  catalog: readonly Exercise[],
+  templatesById: Readonly<Record<string, Routine>>,
+): readonly PreparedShuffleScenario[] {
+  return dataset.scenarios.map((scenario) => {
+    const routineSnapshot = scenario.customRoutine
+      ? scenario.customRoutine
+      : scenario.templateId
+        ? templatesById[scenario.templateId]
+        : undefined;
+    if (!routineSnapshot) {
+      throw new Error(`Scenario "${scenario.id}" references missing routine/template.`);
+    }
+
+    const request: ShuffleRequest = {
+      routineSnapshot,
+      historyWindow: buildShuffleHistory(
+        scenario.id,
+        scenario.recentSessions,
+        dataset.referenceCompletedAt,
+      ),
+      intensity: scenario.intensity,
+      lockedSlotIds: scenario.lockedSlotIds,
+      seed: scenario.seed,
+      avoidProposalFingerprints: [],
+    };
+
+    const proposal = proposeShuffle(request, catalog);
+    const multiProposals: ShuffleProposal[] = [proposal];
+
+    if (scenario.checkMultiShuffle) {
+      const avoided: string[] = [proposal.proposalFingerprint];
+      for (let step = 1; step <= 2; step += 1) {
+        const nextProposal = proposeShuffle(
+          {
+            ...request,
+            seed: `${scenario.seed}:again:${step}`,
+            avoidProposalFingerprints: [...avoided],
+          },
+          catalog,
+        );
+        multiProposals.push(nextProposal);
+        avoided.push(nextProposal.proposalFingerprint);
+      }
+    }
+
+    return { scenario, request, proposal, multiProposals };
+  });
+}
+
+function assertHardProposalInvariants(
+  label: string,
+  request: ShuffleRequest,
+  proposal: ShuffleProposal,
+  exercisesById: Readonly<Record<string, Exercise>>,
+): void {
+  const independent = validateShuffleProposal(request, proposal.proposedItems, exercisesById);
+  assert(
+    proposal.safetyReport.passed && proposal.safetyReport.violations.length === 0,
+    `${label}: safetyReport failed: ${proposal.safetyReport.violations.join('; ')}`,
+  );
+  assert(
+    independent.passed && independent.violations.length === 0,
+    `${label}: independent validator failed: ${independent.violations.join('; ')}`,
+  );
+
+  const origItems = request.routineSnapshot.items;
+  assert(
+    proposal.proposedItems.length === origItems.length,
+    `${label}: slot count changed (${proposal.proposedItems.length} !== ${origItems.length})`,
+  );
+
+  const origBySlotId = new Map<string, RoutineExercise>(
+    origItems.map((item) => [item.slotId, item]),
+  );
+  const lockedSet = new Set(request.lockedSlotIds);
+  const seenUnlockedExerciseIds = new Set<string>();
+
+  for (const proposed of proposal.proposedItems) {
+    const orig = origBySlotId.get(proposed.slotId);
+    assert(orig !== undefined, `${label}: unknown slotId "${proposed.slotId}"`);
+    assert(
+      Object.hasOwn(exercisesById, proposed.exerciseId),
+      `${label}: missing catalog exercise "${proposed.exerciseId}"`,
+    );
+    if (orig && lockedSet.has(proposed.slotId)) {
+      assert(
+        proposed.exerciseId === orig.exerciseId &&
+          proposed.targetSets === orig.targetSets &&
+          proposed.repRangeMin === orig.repRangeMin &&
+          proposed.repRangeMax === orig.repRangeMax &&
+          proposed.restSeconds === orig.restSeconds,
+        `${label}: locked slot "${proposed.slotId}" was mutated`,
+      );
+    } else {
+      assert(
+        !seenUnlockedExerciseIds.has(proposed.exerciseId),
+        `${label}: duplicate unlocked exercise "${proposed.exerciseId}"`,
+      );
+      seenUnlockedExerciseIds.add(proposed.exerciseId);
+    }
+  }
+}
+
+function jaccardDistance(aIds: readonly string[], bIds: readonly string[]): number {
+  const setA = new Set(aIds);
+  const setB = new Set(bIds);
+  let intersection = 0;
+  for (const id of setA) {
+    if (setB.has(id)) intersection += 1;
+  }
+  const union = setA.size + setB.size - intersection;
+  return union === 0 ? 0 : 1 - intersection / union;
+}
+
+function percentile(sorted: readonly number[], p: number): number {
+  if (sorted.length === 0) return 0;
+  const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+  return sorted[idx] ?? 0;
+}
+
+function buildLatencyFixture(): {
+  readonly catalog: readonly Exercise[];
+  readonly routine: Routine;
+  readonly history: readonly WorkoutSession[];
+} {
+  const rng = createSeededRng('eval-lat-001:synthetic-500x1000');
+  const patterns: readonly MovementPattern[] = [
+    'squat',
+    'hinge',
+    'horizontal_push',
+    'horizontal_pull',
+    'vertical_push',
+    'vertical_pull',
+    'lunge',
+    'carry',
+    'core',
+    'isolation',
+  ];
+  const primaryByPattern: Readonly<Record<MovementPattern, readonly string[]>> = {
+    squat: ['quads', 'glutes'],
+    hinge: ['hamstrings', 'glutes'],
+    horizontal_push: ['chest'],
+    horizontal_pull: ['lats', 'upper_back'],
+    vertical_push: ['shoulders'],
+    vertical_pull: ['lats'],
+    lunge: ['quads', 'glutes'],
+    carry: ['forearms', 'traps'],
+    core: ['core'],
+    isolation: ['biceps'],
+  };
+
+  const perPattern = SHUFFLE_BENCH_CATALOG_SIZE / patterns.length;
+  const catalog: Exercise[] = [];
+  for (let pIdx = 0; pIdx < patterns.length; pIdx += 1) {
+    const pattern = patterns[pIdx];
+    const ids: string[] = [];
+    for (let i = 0; i < perPattern; i += 1) {
+      ids.push(`syn_${pattern}_${i}`);
+    }
+    for (let i = 0; i < perPattern; i += 1) {
+      const id = ids[i];
+      const edges = [];
+      for (let offset = 1; offset <= 6; offset += 1) {
+        const targetExerciseId = ids[(i + offset) % perPattern];
+        edges.push({
+          targetExerciseId,
+          similarityScore: 0.78 + ((offset * 3) % 15) / 100,
+          relationship: offset <= 2 ? ('variation' as const) : ('equivalent' as const),
+        });
+      }
+      catalog.push({
+        id,
+        name: id,
+        aliases: [],
+        primaryMuscles:
+          pattern === 'isolation' && i >= 25 ? ['triceps'] : primaryByPattern[pattern],
+        secondaryMuscles: ['core'],
+        movementPattern: pattern,
+        equipment: i % 2 === 0 ? 'barbell' : 'dumbbell',
+        mechanics: pattern === 'isolation' ? 'isolation' : 'compound',
+        laterality: i % 4 === 0 ? 'unilateral' : 'bilateral',
+        loadType: 'external',
+        mediaFrames: [],
+        isBundled: true,
+        equivalenceFactors: {
+          leverageLoadFactor: 1.0,
+          stabilizationFactor: 1.0,
+          unilateralFactor: i % 4 === 0 ? 1.05 : 1.0,
+          romWorkFactor: 1.0,
+          loadMultiplier: 1,
+          bodyweightRatio: 0,
+          loggingUnit: 'reps',
+        },
+        substitutionEdges: edges,
+      });
+    }
+  }
+
+  const slotExerciseIds = [
+    'syn_squat_0',
+    'syn_hinge_0',
+    'syn_horizontal_push_0',
+    'syn_horizontal_pull_0',
+    'syn_vertical_push_0',
+    'syn_vertical_pull_0',
+    'syn_lunge_0',
+    'syn_carry_0',
+    'syn_core_0',
+    'syn_squat_1',
+    'syn_hinge_1',
+    'syn_horizontal_push_1',
+    'syn_horizontal_pull_1',
+    'syn_isolation_0',
+    'syn_isolation_25',
+  ];
+  assert(
+    slotExerciseIds.length === SHUFFLE_BENCH_SLOTS,
+    `Expected ${SHUFFLE_BENCH_SLOTS} benchmark slots`,
+  );
+
+  const items: RoutineExercise[] = slotExerciseIds.map((exerciseId, idx) => ({
+    slotId: `bench-slot-${idx}`,
+    exerciseId,
+    orderIndex: idx,
+    targetSets: idx < 6 ? 4 : 3,
+    repRangeMin: idx < 13 ? 6 : 10,
+    repRangeMax: idx < 13 ? 10 : 15,
+    restSeconds: idx < 13 ? 120 : 60,
+    isLockedByDefault: false,
+    notes: '',
+  }));
+
+  const routine: Routine = {
+    id: 'bench-routine-15',
+    name: 'Synthetic 15-Slot Benchmark',
+    description: '',
+    items,
+    createdAt: '2027-01-01T00:00:00.000Z',
+    updatedAt: '2027-01-01T00:00:00.000Z',
+  };
+
+  // Unsorted 1,000 historical sessions spanning ~180 days so recency scanning runs unfiltered.
+  const baseMs = Date.parse('2027-01-01T10:00:00.000Z');
+  const history: WorkoutSession[] = [];
+  for (let i = 0; i < SHUFFLE_BENCH_SESSIONS; i += 1) {
+    const daysAgo = rng.nextInt(180);
+    const hoursAgo = rng.nextInt(24);
+    const completedAt = new Date(baseMs - (daysAgo * 24 + hoursAgo) * 3_600_000).toISOString();
+    const exerciseCount = 5 + rng.nextInt(4);
+    const exercises: SessionExercise[] = [];
+    for (let e = 0; e < exerciseCount; e += 1) {
+      const ex = catalog[rng.nextInt(catalog.length)];
+      const sessionExerciseId = `bench-h-${i}-e-${e}`;
+      exercises.push({
+        id: sessionExerciseId,
+        exerciseId: ex.id,
+        orderIndex: e,
+        sets: [
+          {
+            id: `${sessionExerciseId}-s-0`,
+            sessionExerciseId,
+            setIndex: 0,
+            weightKg: 60,
+            reps: 10,
+            completed: true,
+            completedAt,
+            notes: '',
+          },
+        ],
+        notes: '',
+      });
+    }
+    history.push({
+      id: `bench-h-${i}`,
+      sourceRoutineId: i % 3 === 0 ? routine.id : null,
+      status: 'completed',
+      startedAt: completedAt,
+      completedAt,
+      exercises,
+      totalVolumeKg: 2400,
+      dynamicismScore: 78,
+      shuffleMetadata: null,
+      notes: '',
+    });
+  }
+
+  return { catalog, routine, history };
 }
 
 function resolveWeightKg(set: SetFixture): number {
@@ -713,6 +1124,19 @@ function evaluateGoldenCase(
 }
 
 function runFoundationSmokeEvals(): EvalSummary {
+  const catalog = loadCatalogArray();
+  const exercisesById = loadCatalogById();
+  const templatesById = loadStarterTemplatesById();
+  const shuffleDataset = loadShuffleDataset();
+  let preparedShuffle: readonly PreparedShuffleScenario[] | null = null;
+
+  const getPreparedShuffle = (): readonly PreparedShuffleScenario[] => {
+    if (!preparedShuffle) {
+      preparedShuffle = prepareShuffleScenarios(shuffleDataset, catalog, templatesById);
+    }
+    return preparedShuffle;
+  };
+
   const gates: GateResult[] = [
     runGate('EVAL-SAFE-001', () => {
       // Golden FNV-1a 32-bit vectors locked in ADR-003.
@@ -754,11 +1178,282 @@ function runFoundationSmokeEvals(): EvalSummary {
         assert(Number.isInteger(nA) && nA >= 0 && nA < 17, `nextInt out of [0, 17): ${nA}`);
       }
 
-      return 'PRNG golden vectors, astral UTF-8 seed, and 100 cross-call draws verified';
+      // Full hard-invariant compliance across all shuffle golden scenarios + multi-shuffles.
+      const scenarios = getPreparedShuffle();
+      let proposalChecks = 0;
+      for (const entry of scenarios) {
+        const repeat = proposeShuffle(entry.request, catalog);
+        assert(
+          JSON.stringify(repeat) === JSON.stringify(entry.proposal),
+          `${entry.scenario.id}: non-deterministic proposal output for identical seed`,
+        );
+        for (let idx = 0; idx < entry.multiProposals.length; idx += 1) {
+          assertHardProposalInvariants(
+            `${entry.scenario.id}#${idx}`,
+            entry.request,
+            entry.multiProposals[idx],
+            exercisesById,
+          );
+          proposalChecks += 1;
+        }
+      }
+
+      return (
+        `PRNG vectors verified; ${proposalChecks}/${proposalChecks} (100.0%) shuffle proposals ` +
+        `passed hard invariants across ${scenarios.length} golden scenarios (0 violations)`
+      );
+    }),
+
+    runGate('EVAL-BAL-001', () => {
+      const scenarios = getPreparedShuffle();
+      let balancedScenarios = 0;
+      let totalMuscles = 0;
+      let balancedMuscles = 0;
+      const misses: string[] = [];
+      const unavoidable: string[] = [];
+
+      for (const entry of scenarios) {
+        const before = computePlannedMuscleSets(entry.request.routineSnapshot.items, exercisesById);
+        const after = computePlannedMuscleSets(entry.proposal.proposedItems, exercisesById);
+        const recency = buildRecencySummary(
+          entry.request.historyWindow,
+          shuffleDataset.referenceCompletedAt,
+        );
+        const allowlists = buildSlotAllowlists(
+          entry.request.routineSnapshot,
+          exercisesById,
+          entry.scenario.intensity,
+          entry.request.lockedSlotIds,
+          recency,
+        );
+        const origBySlotId = new Map(
+          entry.request.routineSnapshot.items.map((item) => [item.slotId, item]),
+        );
+        const changeBySlotId = new Map(
+          entry.proposal.changes.map((change) => [change.slotId, change]),
+        );
+        let scenarioBalanced = true;
+
+        for (const [muscle, origSets] of Object.entries(before)) {
+          totalMuscles += 1;
+          const nextSets = after[muscle] ?? 0;
+          const tolerance = Math.max(1, origSets * 0.2);
+          if (Math.abs(nextSets - origSets) <= tolerance + 1e-9) {
+            balancedMuscles += 1;
+            continue;
+          }
+
+          // Check whether any swapped slot that originally trained this muscle had a valid
+          // allowlisted substitute that also lists it as a primary muscle.
+          let hadFeasibleAlternative = false;
+          for (const proposed of entry.proposal.proposedItems) {
+            const change = changeBySlotId.get(proposed.slotId);
+            if (change?.changeType !== 'swapped') continue;
+            const orig = origBySlotId.get(proposed.slotId);
+            const origEx = orig ? exercisesById[orig.exerciseId] : undefined;
+            const propEx = exercisesById[proposed.exerciseId];
+            if (!origEx || !propEx) continue;
+            if (!origEx.primaryMuscles.includes(muscle) || propEx.primaryMuscles.includes(muscle)) {
+              continue;
+            }
+            const candidates = allowlists[proposed.slotId] ?? [];
+            if (
+              candidates.some((cand) =>
+                exercisesById[cand.exerciseId]?.primaryMuscles.includes(muscle),
+              )
+            ) {
+              hadFeasibleAlternative = true;
+              break;
+            }
+          }
+
+          const label = `${entry.scenario.id}:${muscle} ${origSets}->${nextSets}`;
+          if (!hadFeasibleAlternative) {
+            balancedMuscles += 1;
+            unavoidable.push(label);
+          } else {
+            scenarioBalanced = false;
+            misses.push(label);
+          }
+        }
+        if (scenarioBalanced) {
+          balancedScenarios += 1;
+        }
+      }
+
+      const rate = scenarios.length === 0 ? 0 : balancedScenarios / scenarios.length;
+      const muscleRate = totalMuscles === 0 ? 0 : balancedMuscles / totalMuscles;
+      assert(
+        rate >= shuffleDataset.thresholds.balance,
+        `Primary muscle balance ${(rate * 100).toFixed(1)}% (${balancedScenarios}/${scenarios.length}) ` +
+          `< ${(shuffleDataset.thresholds.balance * 100).toFixed(0)}%: ${misses.join(' | ')}`,
+      );
+
+      const notes: string[] = [];
+      if (unavoidable.length > 0) {
+        notes.push(`unavoidable 1-of-1 primary muscle: ${unavoidable.join('; ')}`);
+      }
+      if (misses.length > 0) {
+        notes.push(`drift: ${misses.join('; ')}`);
+      }
+      const noteSuffix = notes.length > 0 ? ` (${notes.join(' | ')})` : '';
+      return (
+        `${balancedScenarios}/${scenarios.length} (${(rate * 100).toFixed(1)}%) feasible scenarios and ` +
+        `${balancedMuscles}/${totalMuscles} (${(muscleRate * 100).toFixed(1)}%) primary muscle ` +
+        `targets within ±max(1, 20%) (threshold >= ${(shuffleDataset.thresholds.balance * 100).toFixed(0)}%)${noteSuffix}`
+      );
+    }),
+
+    runGate('EVAL-NOV-001', () => {
+      const scenarios = getPreparedShuffle();
+      let novelSwappedSlots = 0;
+      let totalSwappedFeasibleSlots = 0;
+      let novelUnlockedSlots = 0;
+      let totalUnlockedFeasibleSlots = 0;
+      const jaccardSamples: number[] = [];
+
+      for (const entry of scenarios) {
+        if (entry.scenario.intensity === 'conservative') {
+          continue;
+        }
+        const recency = buildRecencySummary(
+          entry.request.historyWindow,
+          shuffleDataset.referenceCompletedAt,
+        );
+        const recentTwoSet = new Set(recency.recentTwoSessionIds);
+        const recentExerciseIds = new Set<string>();
+        for (const session of entry.request.historyWindow) {
+          if (!recentTwoSet.has(session.id)) continue;
+          for (const ex of session.exercises) {
+            recentExerciseIds.add(ex.exerciseId);
+          }
+        }
+
+        if (recentExerciseIds.size > 0) {
+          const allowlists = buildSlotAllowlists(
+            entry.request.routineSnapshot,
+            exercisesById,
+            entry.scenario.intensity,
+            entry.request.lockedSlotIds,
+            recency,
+          );
+          const lockedSet = new Set(entry.request.lockedSlotIds);
+          const changeBySlotId = new Map(entry.proposal.changes.map((c) => [c.slotId, c]));
+
+          for (const proposed of entry.proposal.proposedItems) {
+            if (lockedSet.has(proposed.slotId)) continue;
+            const candidates = allowlists[proposed.slotId] ?? [];
+            const hasFreshCandidate = candidates.some(
+              (candidate) => !recentExerciseIds.has(candidate.exerciseId),
+            );
+            if (!hasFreshCandidate) continue;
+
+            totalUnlockedFeasibleSlots += 1;
+            const isNovel = !recentExerciseIds.has(proposed.exerciseId);
+            if (isNovel) novelUnlockedSlots += 1;
+
+            const change = changeBySlotId.get(proposed.slotId);
+            if (change?.changeType === 'swapped') {
+              totalSwappedFeasibleSlots += 1;
+              if (isNovel) novelSwappedSlots += 1;
+            }
+          }
+        }
+
+        if (entry.scenario.checkMultiShuffle && entry.multiProposals.length >= 3) {
+          const lockedSet = new Set(entry.request.lockedSlotIds);
+          const unlockedIdsList = entry.multiProposals.map((p) =>
+            p.proposedItems
+              .filter((item) => !lockedSet.has(item.slotId))
+              .map((item) => item.exerciseId),
+          );
+          for (let i = 0; i < unlockedIdsList.length; i += 1) {
+            for (let j = i + 1; j < unlockedIdsList.length; j += 1) {
+              jaccardSamples.push(jaccardDistance(unlockedIdsList[i], unlockedIdsList[j]));
+            }
+          }
+        }
+      }
+
+      const noveltyRate =
+        totalSwappedFeasibleSlots === 0 ? 1 : novelSwappedSlots / totalSwappedFeasibleSlots;
+      const unlockedRate =
+        totalUnlockedFeasibleSlots === 0 ? 1 : novelUnlockedSlots / totalUnlockedFeasibleSlots;
+      const meanJaccard =
+        jaccardSamples.length === 0
+          ? 0
+          : jaccardSamples.reduce((sum, v) => sum + v, 0) / jaccardSamples.length;
+
+      assert(
+        totalSwappedFeasibleSlots > 0,
+        'EVAL-NOV-001 found zero swapped feasible slots with recency history',
+      );
+      assert(
+        noveltyRate >= shuffleDataset.thresholds.novelty,
+        `Novelty rate ${(noveltyRate * 100).toFixed(1)}% (${novelSwappedSlots}/${totalSwappedFeasibleSlots}) ` +
+          `< ${(shuffleDataset.thresholds.novelty * 100).toFixed(0)}%`,
+      );
+      assert(
+        meanJaccard >= shuffleDataset.thresholds.meanJaccardDistance,
+        `Mean Jaccard distance ${meanJaccard.toFixed(3)} across 3 Shuffle Again calls ` +
+          `< ${shuffleDataset.thresholds.meanJaccardDistance.toFixed(2)}`,
+      );
+
+      return (
+        `${novelSwappedSlots}/${totalSwappedFeasibleSlots} (${(noveltyRate * 100).toFixed(1)}%) ` +
+        `swapped feasible slots absent from last 2 sessions ` +
+        `(${novelUnlockedSlots}/${totalUnlockedFeasibleSlots} = ${(unlockedRate * 100).toFixed(1)}% all unlocked); ` +
+        `mean Jaccard distance ${meanJaccard.toFixed(3)} across ${jaccardSamples.length} Shuffle Again pairs ` +
+        `(thresholds >= ${(shuffleDataset.thresholds.novelty * 100).toFixed(0)}%, Jaccard >= ${shuffleDataset.thresholds.meanJaccardDistance.toFixed(2)})`
+      );
+    }),
+
+    runGate('EVAL-ORD-001', () => {
+      const scenarios = getPreparedShuffle();
+      let orderedScenarios = 0;
+      const violations: string[] = [];
+
+      for (const entry of scenarios) {
+        const lockedSet = new Set(entry.request.lockedSlotIds);
+        const sortedUnlocked = [...entry.proposal.proposedItems]
+          .filter((item) => !lockedSet.has(item.slotId))
+          .sort((a, b) => a.orderIndex - b.orderIndex);
+
+        let seenIsolation = false;
+        let badPair: string | null = null;
+        for (const item of sortedUnlocked) {
+          const ex = exercisesById[item.exerciseId];
+          if (!ex) continue;
+          if (ex.mechanics === 'isolation') {
+            seenIsolation = true;
+          } else if (seenIsolation) {
+            badPair = `${entry.scenario.id}: compound "${ex.id}" after isolation`;
+            break;
+          }
+        }
+
+        if (badPair) {
+          violations.push(badPair);
+        } else {
+          orderedScenarios += 1;
+        }
+      }
+
+      const rate = scenarios.length === 0 ? 0 : orderedScenarios / scenarios.length;
+      assert(
+        rate >= shuffleDataset.thresholds.ordering,
+        `Ordering compliance ${(rate * 100).toFixed(1)}% (${orderedScenarios}/${scenarios.length}) ` +
+          `< ${(shuffleDataset.thresholds.ordering * 100).toFixed(0)}%: ${violations.join(' | ')}`,
+      );
+
+      const suffix = violations.length > 0 ? ` (exceptions: ${violations.join('; ')})` : '';
+      return (
+        `${orderedScenarios}/${scenarios.length} (${(rate * 100).toFixed(1)}%) scenarios kept ` +
+        `compound before isolation on unlocked slots (threshold >= ${(shuffleDataset.thresholds.ordering * 100).toFixed(0)}%)${suffix}`
+      );
     }),
 
     runGate('EVAL-DYN-001', () => {
-      const exercisesById = loadCatalogById();
       const dataset = loadDynamicismDataset();
       const failures: string[] = [];
       let passedCount = 0;
@@ -794,38 +1489,68 @@ function runFoundationSmokeEvals(): EvalSummary {
     }),
 
     runGate('EVAL-LAT-001', () => {
-      const rng = createSeededRng('eval-lat-001:smoke');
-      let checksum = 0;
-      const start = performance.now();
-      for (let i = 0; i < LATENCY_OPS; i += 1) {
-        const wKg = 20 + rng.nextFloat() * 140;
-        const reps = 1 + rng.nextInt(35);
-        const lb = kgToLb(wKg);
-        const backKg = lbToKg(lb);
-        checksum += estimateE1rm(backKg, reps) ?? 0;
-        checksum += estimateDynamicismE1rm(backKg, reps) ?? 0;
-      }
-      const elapsedMs = performance.now() - start;
+      const { catalog: synCatalog, routine, history } = buildLatencyFixture();
+      const intensities: readonly ShuffleIntensity[] = ['conservative', 'balanced', 'adventurous'];
 
-      assert(Number.isFinite(checksum) && checksum > 0, `Invalid checksum: ${checksum}`);
+      for (let w = 0; w < SHUFFLE_BENCH_WARMUP; w += 1) {
+        const res = proposeShuffle(
+          {
+            routineSnapshot: routine,
+            historyWindow: history,
+            intensity: intensities[w % intensities.length],
+            lockedSlotIds: [],
+            seed: `warmup:${w}`,
+            avoidProposalFingerprints: [],
+          },
+          synCatalog,
+        );
+        assert(res.safetyReport.passed, `Warmup ${w} failed safetyReport`);
+      }
+
+      const samplesMs: number[] = [];
+      for (let i = 0; i < SHUFFLE_BENCH_ITERS; i += 1) {
+        const t0 = performance.now();
+        const res = proposeShuffle(
+          {
+            routineSnapshot: routine,
+            historyWindow: history,
+            intensity: intensities[i % intensities.length],
+            lockedSlotIds: [],
+            seed: `bench:${i}`,
+            avoidProposalFingerprints: [],
+          },
+          synCatalog,
+        );
+        const dt = performance.now() - t0;
+        assert(res.safetyReport.passed, `Bench iter ${i} failed safetyReport`);
+        samplesMs.push(dt);
+      }
+
+      const sorted = [...samplesMs].sort((a, b) => a - b);
+      const p50 = percentile(sorted, 50);
+      const p95 = percentile(sorted, 95);
+      const p99 = percentile(sorted, 99);
+      const mean = samplesMs.reduce((sum, v) => sum + v, 0) / samplesMs.length;
+      const min = sorted[0] ?? 0;
+      const max = sorted[sorted.length - 1] ?? 0;
+
       assert(
-        elapsedMs < LATENCY_BUDGET_MS,
-        `${LATENCY_OPS} PRNG+e1RM ops took ${elapsedMs.toFixed(3)}ms ` +
-          `(budget < ${LATENCY_BUDGET_MS}ms)`,
+        p95 <= LATENCY_BUDGET_MS,
+        `Beam Search p95=${p95.toFixed(3)}ms exceeded budget <= ${LATENCY_BUDGET_MS}ms ` +
+          `(p50=${p50.toFixed(3)}ms, p99=${p99.toFixed(3)}ms)`,
       );
 
       return (
-        `${LATENCY_OPS} PRNG+e1RM ops completed in ${elapsedMs.toFixed(3)}ms ` +
-        `(budget < ${LATENCY_BUDGET_MS}ms)`
+        `Beam Search (${SHUFFLE_BENCH_SLOTS} unlocked slots x ${SHUFFLE_BENCH_CATALOG_SIZE} exercises x ` +
+        `${SHUFFLE_BENCH_SESSIONS} sessions; ${SHUFFLE_BENCH_ITERS} iters after ${SHUFFLE_BENCH_WARMUP} warmup): ` +
+        `p50=${p50.toFixed(3)}ms, p95=${p95.toFixed(3)}ms, p99=${p99.toFixed(3)}ms, ` +
+        `mean=${mean.toFixed(3)}ms, min=${min.toFixed(3)}ms, max=${max.toFixed(3)}ms ` +
+        `(budget p95 <= ${LATENCY_BUDGET_MS}ms)`
       );
     }),
   ];
 
-  // Extension slot: load golden benchmark suites from `evals/datasets/` as later specs land:
-  // - spec 06a-manual-shuffle: `EVAL-SAFE-001`, `EVAL-BAL-001`, `EVAL-NOV-001`,
-  //   `EVAL-ORD-001`, `EVAL-LAT-001`
-  // - spec 07-model-intelligence-layer: P1 advisor fault-injection & deterministic fallback replay
-
+  // Extension slot: spec 07-model-intelligence-layer adds P1 advisor fault-injection & fallback replay.
   return {
     suite: 'foundation-smoke',
     passed: gates.every((gate) => gate.passed),
