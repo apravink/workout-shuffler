@@ -1070,7 +1070,7 @@ export default function WorkoutSummaryScreen() {
                     <ExerciseMediaFrame
                       frames={exercise?.mediaFrames ?? []}
                       exerciseName={exerciseName}
-                      size={48}
+                      size={64}
                       autoPlay={false}
                       showFrameDots={false}
                       highlightPrimaryMuscle={false}

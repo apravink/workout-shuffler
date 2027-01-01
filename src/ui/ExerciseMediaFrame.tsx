@@ -34,7 +34,7 @@ function ExerciseMediaFrameInner({
   size = DEFAULT_SIZE,
   autoPlay = true,
   frameIntervalMs = DEFAULT_FRAME_INTERVAL_MS,
-  showFrameDots = true,
+  showFrameDots = false,
   highlightPrimaryMuscle = true,
   reducedMotion,
   themeMode = 'dark',
@@ -153,7 +153,7 @@ function ExerciseMediaFrameInner({
   const shouldRenderDots = showFrameDots && canAdvance && size >= minDotContainerSize;
 
   const innerSize = Math.max(0, size - borderWidth.hairline * 2);
-  const horizontalPad = Math.max(2, Math.round(size * 0.06));
+  const horizontalPad = Math.max(2, Math.round(size * 0.04));
   const dotSize = Math.max(3, Math.min(6, Math.round(size * 0.065)));
   const dotGap = dotSize;
   const dotBottomPadding = size >= 96 ? 4 : 2;
@@ -185,6 +185,7 @@ function ExerciseMediaFrameInner({
     {
       width: size,
       height: size,
+      aspectRatio: 1,
       backgroundColor: colors.bg.surfaceElevated,
       borderColor: colors.border.hairline,
       borderWidth: borderWidth.hairline,

@@ -2,7 +2,7 @@ appId: com.workoutshuffler.app
 ---
 # Flow 02: Edit the routine created in Flow 01 (rename, lock slot 0, increment sets,
 # add Barbell Curl, save), run Shuffle Preview (intensity switch + shuffle again),
-# accept one-time shuffle into Active Workout, verify Shuffled badge, and cancel.
+# accept shuffled routine back to Routines screen.
 - launchApp
 
 - extendedWaitUntil:
@@ -104,21 +104,12 @@ appId: com.workoutshuffler.app
 
 - extendedWaitUntil:
     visible:
-      id: 'active-workout-screen'
+      id: 'routines-screen'
     timeout: 10000
 - assertVisible:
-    id: 'active-workout-shuffled-badge'
-- assertVisible:
-    id: 'active-workout-title'
-
-# Abandon the preview session cleanly so Flow 03 starts from Dashboard.
+    id: 'routines-list'
 - tapOn:
-    id: 'active-workout-cancel-button'
-- assertVisible:
-    id: 'cancel-workout-modal'
-- tapOn:
-    id: 'cancel-workout-confirm'
-
+    id: 'tab-dashboard'
 - extendedWaitUntil:
     visible:
       id: 'dashboard-screen'

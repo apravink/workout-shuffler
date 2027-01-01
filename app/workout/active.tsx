@@ -703,8 +703,8 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
           exerciseName={exerciseName}
           frames={exercise?.mediaFrames ?? []}
           highlightPrimaryMuscle
-          showFrameDots
-          size={48}
+          showFrameDots={false}
+          size={68}
           testID={`active-exercise-media-${sessionExercise.id}`}
           themeMode={themeMode}
         />
@@ -1113,7 +1113,13 @@ export default function ActiveWorkoutScreen() {
               return;
             }
             if (found) {
-              await startFromRoutine(found);
+              const pendingShuffleMeta = useShuffleStore
+                .getState()
+                .consumePendingShuffleMetadata(found.id);
+              await startFromRoutine(
+                found,
+                pendingShuffleMeta ? { shuffleMetadata: pendingShuffleMeta } : undefined,
+              );
               if (!active) {
                 return;
               }
@@ -2629,7 +2635,7 @@ export default function ActiveWorkoutScreen() {
                     frames={item.mediaFrames}
                     highlightPrimaryMuscle
                     showFrameDots={false}
-                    size={48}
+                    size={56}
                     testID={`catalog-media-${item.id}`}
                     themeMode={mode}
                   />

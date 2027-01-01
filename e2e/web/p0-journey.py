@@ -159,13 +159,58 @@ def run_journey() -> None:
             )
             tid_prefix(page, "use-template-button-").first.click()
 
-            print("[4/9] Routine Editor (SVGs, lock toggle, muscle volume summary)")
+            print("[4/9] Routine Editor (proportional dot-free SVGs, drag reorder, lock, muscle summary)")
             tid(page, "routine-slot-card-0").wait_for(state="visible", timeout=10000)
             page.wait_for_timeout(600)
-            media_svgs = tid(page, "routine-slot-media-0").locator("svg").count()
+            media_loc = tid(page, "routine-slot-media-0")
+            media_svgs = media_loc.locator("svg").count()
             assert_true(media_svgs >= 1, f"Expected SVG inside routine-slot-media-0, got {media_svgs}")
+            media_box = media_loc.bounding_box()
+            assert_true(media_box is not None, "Expected bounding box for routine-slot-media-0")
+            assert_true(
+                media_box["width"] >= 76 and abs(media_box["width"] - media_box["height"]) <= 2,
+                f"Expected square SVG >= 76px, got {media_box}",
+            )
+            dots_count = page.locator('[data-testid="routine-slot-media-0-dots"]').count()
+            assert_true(dots_count == 0, f"Expected 0 carousel dots on SVG, got {dots_count}")
             tid(page, "routine-editor-muscle-summary").wait_for(state="visible")
             slot0_orig_name = tid(page, "routine-slot-name-0").inner_text().strip()
+            slot1_orig_name = tid(page, "routine-slot-name-1").inner_text().strip()
+
+            # Drag slot 0 downward past slot 1 using the tactile top-left handle.
+            handle0_box = tid(page, "routine-slot-drag-handle-0").bounding_box()
+            assert_true(handle0_box is not None, "Expected drag handle bounding box for slot 0")
+            hx = handle0_box["x"] + handle0_box["width"] / 2
+            hy = handle0_box["y"] + handle0_box["height"] / 2
+            page.mouse.move(hx, hy)
+            page.mouse.down()
+            page.mouse.move(hx, hy + 340, steps=16)
+            page.wait_for_timeout(120)
+            page.mouse.up()
+            page.wait_for_timeout(350)
+            after_drag_0 = tid(page, "routine-slot-name-0").inner_text().strip()
+            assert_true(
+                after_drag_0 == slot1_orig_name,
+                f"Expected drag reorder to put '{slot1_orig_name}' at slot 0, got '{after_drag_0}'",
+            )
+
+            # Drag the displaced exercise back up from slot 1 to slot 0 to restore baseline order.
+            handle1_box = tid(page, "routine-slot-drag-handle-1").bounding_box()
+            assert_true(handle1_box is not None, "Expected drag handle bounding box for slot 1")
+            hx1 = handle1_box["x"] + handle1_box["width"] / 2
+            hy1 = handle1_box["y"] + handle1_box["height"] / 2
+            page.mouse.move(hx1, hy1)
+            page.mouse.down()
+            page.mouse.move(hx1, hy1 - 340, steps=16)
+            page.wait_for_timeout(120)
+            page.mouse.up()
+            page.wait_for_timeout(350)
+            restored_0 = tid(page, "routine-slot-name-0").inner_text().strip()
+            assert_true(
+                restored_0 == slot0_orig_name,
+                f"Expected drag restore to put '{slot0_orig_name}' back at slot 0, got '{restored_0}'",
+            )
+
             # Lock slot 0 so Shuffle must preserve it.
             tid(page, "routine-slot-lock-0").click()
             page.wait_for_timeout(200)
@@ -173,11 +218,28 @@ def run_journey() -> None:
             page.wait_for_timeout(400)
             save_shot(page, "03-routine-editor.png")
 
-            # Navigate back to Routines tab to capture populated 02-routines.png.
+            # Navigate back to Routines tab to capture populated 02-routines.png and test 3-dot menu.
             tid(page, "routine-editor-back-button").click()
             tid(page, "routines-list").wait_for(state="visible", timeout=10000)
             page.wait_for_timeout(300)
             save_shot(page, "02-routines.png")
+
+            tid_prefix(page, "routine-menu-button-").first.click()
+            tid(page, "routines-options-modal").wait_for(state="visible", timeout=8000)
+            page.wait_for_timeout(200)
+            save_shot(page, "02c-routines-menu.png")
+
+            tid(page, "routines-menu-rename-button").click()
+            tid(page, "routines-rename-modal").wait_for(state="visible", timeout=8000)
+            tid(page, "routines-rename-input").fill("Novice 5x5 — Renamed")
+            tid(page, "routines-rename-save").click()
+            tid(page, "routines-rename-modal").wait_for(state="hidden", timeout=8000)
+            page.wait_for_timeout(250)
+            renamed_text = tid_prefix(page, "routine-name-").first.inner_text().strip()
+            assert_true(
+                renamed_text == "Novice 5x5 — Renamed",
+                f"Expected renamed routine 'Novice 5x5 — Renamed', got '{renamed_text}'",
+            )
 
             print("[5/9] Shuffle Diff Preview (emerald lock preservation, Shuffle Again, Accept)")
             tid_prefix(page, "routine-shuffle-button-").first.click()
@@ -207,9 +269,18 @@ def run_journey() -> None:
                 "Expected at least one swapped exercise with struck-off old name",
             )
 
-            print("[6/9] Active Workout #1 (shuffled acceptance, set check, rest timer, +Add Set)")
+            print("[6/9] Accept Shuffle -> lands on Routines, Start launches shuffled workout")
             tid(page, "shuffle-accept-button").click()
+            tid(page, "routines-screen").wait_for(state="visible", timeout=10000)
+            tid(page, "routines-list").wait_for(state="visible", timeout=10000)
+            page.wait_for_timeout(300)
+            assert_true(
+                tid_prefix(page, "active-workout-dock").count() == 0,
+                "Expected Accept to land on Routines without launching Active Workout",
+            )
+            tid_prefix(page, "routine-start-button-").first.click()
             tid(page, "active-workout-dock").wait_for(state="visible", timeout=10000)
+            tid(page, "active-workout-shuffled-badge").wait_for(state="visible", timeout=10000)
             tid_prefix(page, "exercise-card-").first.wait_for(state="visible", timeout=10000)
             page.wait_for_timeout(500)
 
@@ -313,6 +384,24 @@ def run_journey() -> None:
             tid(page, "dashboard-screen").wait_for(state="visible", timeout=10000)
             page.wait_for_timeout(300)
             save_shot(page, "01-dashboard-light.png")
+
+            # Verify 3-dot Delete removes the routine while keeping historical sessions intact.
+            tid(page, "tab-routines").click()
+            tid(page, "routines-list").wait_for(state="visible", timeout=10000)
+            tid_prefix(page, "routine-menu-button-").first.click()
+            tid(page, "routines-options-modal").wait_for(state="visible", timeout=8000)
+            tid(page, "routines-menu-delete-button").click()
+            tid(page, "routines-delete-modal").wait_for(state="visible", timeout=8000)
+            tid(page, "routines-delete-confirm").click()
+            tid(page, "routines-empty-card").wait_for(state="visible", timeout=10000)
+
+            tid(page, "tab-history").click()
+            tid(page, "history-screen").wait_for(state="visible", timeout=10000)
+            remaining_sessions = tid_prefix(page, "history-session-row-").count()
+            assert_true(
+                remaining_sessions == 2,
+                f"Expected 2 history sessions preserved after routine delete, got {remaining_sessions}",
+            )
 
             browser.close()
     finally:

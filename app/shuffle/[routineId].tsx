@@ -408,6 +408,7 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
 }: ShuffleDiffRowProps) {
   const { theme, mode } = useTheme();
   const { colors, typography, spacing, radius, borderWidth, accessibility } = theme;
+  const [mediaSize, setMediaSize] = useState(72);
 
   const isReplaced =
     change !== undefined && change.originalExerciseId !== change.proposedExerciseId;
@@ -462,8 +463,8 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
           exerciseName={proposedName}
           frames={proposedExercise?.mediaFrames ?? []}
           highlightPrimaryMuscle
-          showFrameDots
-          size={48}
+          showFrameDots={false}
+          size={mediaSize}
           testID={`shuffle-diff-media-${index}`}
           themeMode={mode}
         />
@@ -471,6 +472,10 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
         <View
           accessible
           accessibilityLabel={rowA11yLabel}
+          onLayout={(evt) => {
+            const measured = Math.max(72, Math.min(96, Math.ceil(evt.nativeEvent.layout.height)));
+            setMediaSize((prev) => (Math.abs(measured - prev) >= 2 ? measured : prev));
+          }}
           style={[styles.diffTextColumn, { gap: 2 }]}
         >
           {isReplaced ? (
@@ -621,6 +626,7 @@ export default function ShuffleDiffScreen() {
   const routinesHydrated = useRoutineStore((state) => state.hydrated);
   const routineRepo = useRoutineStore((state) => state.repo);
   const hydrateRoutines = useRoutineStore((state) => state.hydrate);
+  const saveRoutine = useRoutineStore((state) => state.saveRoutine);
 
   const completedSessions = useHistoryStore((state) => state.completedSessions);
   const historyHydrated = useHistoryStore((state) => state.hydrated);
@@ -636,7 +642,7 @@ export default function ShuffleDiffScreen() {
   const shuffleAgain = useShuffleStore((state) => state.shuffleAgain);
   const setIntensity = useShuffleStore((state) => state.setIntensity);
   const togglePreviewLock = useShuffleStore((state) => state.togglePreviewLock);
-  const acceptForActiveWorkout = useShuffleStore((state) => state.acceptForActiveWorkout);
+  const acceptRoutineUpdate = useShuffleStore((state) => state.acceptRoutineUpdate);
   const cancelShuffle = useShuffleStore((state) => state.cancel);
 
   const [exercisesById, setExercisesById] = useState<Readonly<Record<string, Exercise>>>({});
@@ -644,6 +650,7 @@ export default function ShuffleDiffScreen() {
   const [deepLinkRoutine, setDeepLinkRoutine] = useState<Routine | null>(null);
   const [deepLinkCheckedId, setDeepLinkCheckedId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isAccepting, setIsAccepting] = useState(false);
 
   const mountedRef = useRef(true);
   const initiatedForRoutineIdRef = useRef<string | null>(null);
@@ -897,16 +904,29 @@ export default function ShuffleDiffScreen() {
     }
   }, [cancelShuffle, router]);
 
-  const handleAccept = useCallback(() => {
-    if (!routine || !proposal || isShuffling) {
+  const handleAccept = useCallback(async () => {
+    if (!routine || !proposal || isShuffling || isAccepting) {
       return;
     }
-    acceptedRef.current = true;
-    acceptForActiveWorkout();
-    router.replace(
-      `/workout/active?routineId=${encodeURIComponent(routine.id)}&fromShuffle=1` as Href,
-    );
-  }, [acceptForActiveWorkout, isShuffling, proposal, routine, router]);
+    setIsAccepting(true);
+    setErrorMessage(null);
+    const updatedRoutine: Routine = {
+      ...routine,
+      items: proposal.proposedItems.map((item, idx) => ({ ...item, orderIndex: idx })),
+      updatedAt: new Date().toISOString(),
+    };
+    try {
+      await saveRoutine(updatedRoutine);
+      acceptedRef.current = true;
+      acceptRoutineUpdate();
+      router.replace('/(tabs)/routines' as Href);
+    } catch {
+      if (mountedRef.current) {
+        setErrorMessage('Could not save shuffled routine. Please try again.');
+        setIsAccepting(false);
+      }
+    }
+  }, [acceptRoutineUpdate, isAccepting, isShuffling, proposal, routine, router, saveRoutine]);
 
   if (resolvingRoutine || !historyHydrated || !exercisesLoaded) {
     return (
@@ -1011,7 +1031,7 @@ export default function ShuffleDiffScreen() {
     );
   }
 
-  const actionsDisabled = isShuffling || !proposal;
+  const actionsDisabled = isShuffling || isAccepting || !proposal;
 
   return (
     <SafeAreaView
@@ -1029,12 +1049,12 @@ export default function ShuffleDiffScreen() {
       >
         <ScreenHeader
           title="Shuffle Preview"
-          subtitle={`${routine.name} · Today Only`}
+          subtitle={routine.name}
           testID="shuffle-diff-header"
         />
 
         <IntensitySegmentedControl
-          disabled={isShuffling}
+          disabled={isShuffling || isAccepting}
           onSelect={handleSelectIntensity}
           value={intensity}
         />
@@ -1142,6 +1162,7 @@ export default function ShuffleDiffScreen() {
         <View style={[styles.bottomActionsRow, { gap: spacing.sm }]}>
           <SecondaryButton
             accessibilityLabel="Cancel shuffle preview"
+            disabled={isAccepting}
             label="Cancel"
             onPress={handleCancel}
             style={[styles.cancelAction, { paddingHorizontal: spacing.md }]}
@@ -1156,10 +1177,12 @@ export default function ShuffleDiffScreen() {
             testID="shuffle-again-button"
           />
           <PrimaryButton
-            accessibilityLabel="Accept shuffled workout for today only"
+            accessibilityLabel="Accept shuffled exercises and update routine"
             disabled={actionsDisabled}
-            label="Accept"
-            onPress={handleAccept}
+            label={isAccepting ? 'Saving…' : 'Accept'}
+            onPress={() => {
+              void handleAccept();
+            }}
             style={[styles.acceptAction, { paddingHorizontal: spacing.md }]}
             testID="shuffle-accept-button"
           />

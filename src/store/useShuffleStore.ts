@@ -29,6 +29,7 @@ export interface ShuffleStoreState {
   readonly seedCounter: number;
   readonly isShuffling: boolean;
   readonly acceptedOneTimeDraft: AcceptedOneTimeShuffleDraft | null;
+  readonly pendingShuffleMetadataByRoutineId: Readonly<Record<string, ShuffleMetadata>>;
   readonly startShuffleSession: (
     routine: Routine,
     intensity: ShuffleIntensity,
@@ -48,6 +49,8 @@ export interface ShuffleStoreState {
   readonly togglePreviewLock: (slotId: string) => void;
   readonly acceptForActiveWorkout: () => void;
   readonly consumeAcceptedDraft: () => AcceptedOneTimeShuffleDraft | null;
+  readonly acceptRoutineUpdate: () => ShuffleMetadata | null;
+  readonly consumePendingShuffleMetadata: (routineId: string) => ShuffleMetadata | null;
   readonly cancel: () => void;
 }
 
@@ -82,6 +85,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
   return {
     ...PREVIEW_RESET_STATE,
     acceptedOneTimeDraft: null,
+    pendingShuffleMetadataByRoutineId: {},
 
     async startShuffleSession(routine, intensity, historyWindow, service, baseSeed) {
       const requestId = ++activeRequestId;
@@ -270,6 +274,46 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
       }
       set({ acceptedOneTimeDraft: null });
       return draft;
+    },
+
+    acceptRoutineUpdate() {
+      const { routineSnapshot, proposal, intensity, pendingShuffleMetadataByRoutineId } = get();
+      if (!routineSnapshot || !proposal) {
+        return null;
+      }
+
+      activeRequestId += 1;
+      activeBaseSeed = null;
+
+      const metadata: ShuffleMetadata = {
+        intensity,
+        seed: proposal.requestSeed,
+        engineSource: proposal.engineSource,
+        appliedScope: 'update_template',
+        changes: proposal.changes.map((change) => ({ ...change })),
+      };
+
+      set({
+        pendingShuffleMetadataByRoutineId: {
+          ...pendingShuffleMetadataByRoutineId,
+          [routineSnapshot.id]: metadata,
+        },
+        ...PREVIEW_RESET_STATE,
+      });
+
+      return metadata;
+    },
+
+    consumePendingShuffleMetadata(routineId) {
+      const currentMap = get().pendingShuffleMetadataByRoutineId;
+      if (!Object.prototype.hasOwnProperty.call(currentMap, routineId)) {
+        return null;
+      }
+      const metadata = currentMap[routineId] ?? null;
+      const nextMap = { ...currentMap };
+      delete nextMap[routineId];
+      set({ pendingShuffleMetadataByRoutineId: nextMap });
+      return metadata;
     },
 
     cancel() {

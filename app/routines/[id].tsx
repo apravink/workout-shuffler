@@ -2,9 +2,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Animated,
   FlatList,
   KeyboardAvoidingView,
   Modal,
+  PanResponder,
   Platform,
   Pressable,
   ScrollView,
@@ -35,6 +37,8 @@ import {
   SecondaryButton,
   ShuffleButton,
   SurfaceCard,
+  triggerDragStartHaptic,
+  triggerSetCheckHaptic,
 } from '../../src/ui';
 
 type NumericSlotField = 'targetSets' | 'repRangeMin' | 'repRangeMax' | 'restSeconds';
@@ -207,30 +211,15 @@ function MoreDotsIcon({ color }: { readonly color: string }) {
   );
 }
 
-function ChevronUpIcon({ color }: { readonly color: string }) {
+function GripDotsIcon({ color }: { readonly color: string }) {
   return (
     <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Path
-        d="M6 15L12 9L18 15"
-        stroke={color}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
-
-function ChevronDownIcon({ color }: { readonly color: string }) {
-  return (
-    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Path
-        d="M6 9L12 15L18 9"
-        stroke={color}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <Circle cx={7} cy={9} r={2} fill={color} />
+      <Circle cx={12} cy={9} r={2} fill={color} />
+      <Circle cx={17} cy={9} r={2} fill={color} />
+      <Circle cx={7} cy={15} r={2} fill={color} />
+      <Circle cx={12} cy={15} r={2} fill={color} />
+      <Circle cx={17} cy={15} r={2} fill={color} />
     </Svg>
   );
 }
@@ -527,6 +516,13 @@ interface RoutineSlotCardProps {
   readonly exercise: Exercise | undefined;
   readonly consecutiveUnshuffledSessions: number;
   readonly draftTexts: Readonly<Record<string, string>>;
+  readonly isDragging: boolean;
+  readonly isAnyDragging: boolean;
+  readonly dragY: Animated.Value;
+  readonly onCardLayout: (slotId: string, height: number) => void;
+  readonly onDragStart: (slotId: string) => void;
+  readonly onDragMove: (dy: number) => void;
+  readonly onDragEnd: () => void;
   readonly onMoveUp: (index: number) => void;
   readonly onMoveDown: (index: number) => void;
   readonly onToggleLock: (slotId: string) => void;
@@ -542,6 +538,13 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
   exercise,
   consecutiveUnshuffledSessions,
   draftTexts,
+  isDragging,
+  isAnyDragging,
+  dragY,
+  onCardLayout,
+  onDragStart,
+  onDragMove,
+  onDragEnd,
   onMoveUp,
   onMoveDown,
   onToggleLock,
@@ -551,239 +554,305 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
 }: RoutineSlotCardProps) {
   const { theme, mode } = useTheme();
   const { colors, typography, spacing, borderWidth, radius, accessibility } = theme;
+  const [mediaSize, setMediaSize] = useState(80);
+
+  const dragPropsRef = useRef({
+    slotId: item.slotId,
+    totalItems,
+    onDragStart,
+    onDragMove,
+    onDragEnd,
+  });
+  dragPropsRef.current = {
+    slotId: item.slotId,
+    totalItems,
+    onDragStart,
+    onDragMove,
+    onDragEnd,
+  };
+
+  // Created once per slotId key so mid-drag index swaps never drop the active gesture.
+  const panResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => dragPropsRef.current.totalItems > 1,
+        onStartShouldSetPanResponderCapture: () => dragPropsRef.current.totalItems > 1,
+        onMoveShouldSetPanResponder: () => dragPropsRef.current.totalItems > 1,
+        onMoveShouldSetPanResponderCapture: () => dragPropsRef.current.totalItems > 1,
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderGrant: () => {
+          dragPropsRef.current.onDragStart(dragPropsRef.current.slotId);
+        },
+        onPanResponderMove: (_evt, gesture) => {
+          dragPropsRef.current.onDragMove(gesture.dy);
+        },
+        onPanResponderRelease: () => {
+          dragPropsRef.current.onDragEnd();
+        },
+        onPanResponderTerminate: () => {
+          dragPropsRef.current.onDragEnd();
+        },
+      }),
+    [],
+  );
 
   const exerciseName = exercise?.name ?? item.exerciseId.replace(/_/g, ' ');
   const isFirst = index === 0;
   const isLast = index === totalItems - 1;
 
   return (
-    <SurfaceCard style={{ gap: spacing.md }} testID={`routine-slot-card-${index}`}>
-      <View style={[styles.slotHeaderRow, { gap: spacing.sm }]}>
-        <View style={styles.reorderColumn}>
+    <Animated.View
+      onLayout={(evt) => {
+        onCardLayout(item.slotId, evt.nativeEvent.layout.height);
+      }}
+      style={[
+        isDragging
+          ? {
+              zIndex: 100,
+              elevation: 8,
+              transform: [{ translateY: dragY }, { scale: 1.02 }],
+            }
+          : isAnyDragging
+            ? { opacity: 0.85 }
+            : undefined,
+      ]}
+    >
+      <SurfaceCard
+        elevated={isDragging}
+        style={[
+          { gap: spacing.md },
+          isDragging ? { borderColor: colors.border.strong } : undefined,
+        ]}
+        testID={`routine-slot-card-${index}`}
+      >
+        <View style={styles.slotTopRow}>
+          <View
+            accessible
+            accessibilityActions={[
+              ...(isFirst ? [] : [{ name: 'moveUp', label: 'Move up' }]),
+              ...(isLast ? [] : [{ name: 'moveDown', label: 'Move down' }]),
+            ]}
+            accessibilityHint="Press and drag vertically to reorder exercises"
+            accessibilityLabel={`Drag to reorder ${exerciseName}`}
+            accessibilityRole="button"
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+            onAccessibilityAction={(evt) => {
+              if (evt.nativeEvent.actionName === 'moveUp' && !isFirst) {
+                onMoveUp(index);
+              } else if (evt.nativeEvent.actionName === 'moveDown' && !isLast) {
+                onMoveDown(index);
+              }
+            }}
+            style={[
+              styles.dragHandleButton,
+              {
+                backgroundColor: isDragging ? colors.border.strong : colors.bg.surfaceElevated,
+                borderColor: colors.border.strong,
+                borderWidth: isDragging ? borderWidth.focus : borderWidth.hairline,
+                borderRadius: radius.sm,
+                minWidth: accessibility.minTouchTargetPt,
+                minHeight: 36,
+                paddingHorizontal: spacing.sm,
+                opacity: totalItems <= 1 ? 0.35 : 1,
+              },
+            ]}
+            testID={`routine-slot-drag-handle-${index}`}
+            {...panResponder.panHandlers}
+          >
+            <GripDotsIcon color={isDragging ? colors.text.primary : colors.icon.default} />
+          </View>
+
           <Pressable
             accessible
-            accessibilityRole="button"
-            accessibilityLabel={`Move ${exerciseName} up`}
-            accessibilityState={{ disabled: isFirst }}
-            disabled={isFirst}
-            hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }}
-            onPress={() => onMoveUp(index)}
-            testID={`routine-slot-move-up-${index}`}
+            accessibilityRole="switch"
+            accessibilityLabel={
+              item.isLockedByDefault
+                ? `Unlock ${exerciseName} for shuffle`
+                : `Lock ${exerciseName} during shuffle`
+            }
+            accessibilityState={{ checked: item.isLockedByDefault }}
+            onPress={() => onToggleLock(item.slotId)}
+            testID={`routine-slot-lock-${index}`}
             style={({ pressed }) => [
               styles.iconButton,
               {
-                minWidth: accessibility.minTouchTargetPt,
-                minHeight: accessibility.minTouchTargetPt,
-                borderRadius: radius.sm,
-                opacity: isFirst ? 0.3 : pressed ? 0.65 : 1,
+                minWidth: accessibility.minTouchTargetDp,
+                minHeight: accessibility.minTouchTargetDp,
+                borderRadius: radius.pill,
+                opacity: pressed ? 0.7 : 1,
               },
             ]}
           >
-            <ChevronUpIcon color={isFirst ? colors.icon.muted : colors.icon.default} />
-          </Pressable>
-
-          <Pressable
-            accessible
-            accessibilityRole="button"
-            accessibilityLabel={`Move ${exerciseName} down`}
-            accessibilityState={{ disabled: isLast }}
-            disabled={isLast}
-            hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }}
-            onPress={() => onMoveDown(index)}
-            testID={`routine-slot-move-down-${index}`}
-            style={({ pressed }) => [
-              styles.iconButton,
-              {
-                minWidth: accessibility.minTouchTargetPt,
-                minHeight: accessibility.minTouchTargetPt,
-                borderRadius: radius.sm,
-                opacity: isLast ? 0.3 : pressed ? 0.65 : 1,
-              },
-            ]}
-          >
-            <ChevronDownIcon color={isLast ? colors.icon.muted : colors.icon.default} />
+            <LockIcon
+              locked={item.isLockedByDefault}
+              color={item.isLockedByDefault ? colors.accent.primary : colors.icon.muted}
+            />
           </Pressable>
         </View>
 
-        <ExerciseMediaFrame
-          autoPlay
-          exerciseName={exerciseName}
-          frames={exercise?.mediaFrames ?? []}
-          highlightPrimaryMuscle
-          showFrameDots
-          size={48}
-          testID={`routine-slot-media-${index}`}
-          themeMode={mode}
-        />
-
-        <View style={[styles.slotTitleBlock, { gap: spacing.xs }]}>
-          <Text
-            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-            style={{
-              color: colors.text.primary,
-              fontSize: typography.scale.cardTitle.fontSize,
-              fontWeight: typography.scale.cardTitle.fontWeight,
-              lineHeight: typography.scale.cardTitle.lineHeight,
-              letterSpacing: typography.scale.cardTitle.letterSpacing,
-            }}
-            testID={`routine-slot-name-${index}`}
-          >
-            {exerciseName}
-          </Text>
-          <Text
-            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-            style={{
-              color: colors.text.muted,
-              fontSize: 13,
-              fontWeight: '500',
-              lineHeight: 18,
-              fontVariant: ['tabular-nums'],
-            }}
-            testID={`routine-slot-freshness-${index}`}
-          >
-            {formatUnshuffledStreak(consecutiveUnshuffledSessions)}
-          </Text>
-        </View>
-
-        <Pressable
-          accessible
-          accessibilityRole="switch"
-          accessibilityLabel={
-            item.isLockedByDefault
-              ? `Unlock ${exerciseName} for shuffle`
-              : `Lock ${exerciseName} during shuffle`
-          }
-          accessibilityState={{ checked: item.isLockedByDefault }}
-          onPress={() => onToggleLock(item.slotId)}
-          testID={`routine-slot-lock-${index}`}
-          style={({ pressed }) => [
-            styles.iconButton,
-            {
-              minWidth: accessibility.minTouchTargetDp,
-              minHeight: accessibility.minTouchTargetDp,
-              borderRadius: radius.pill,
-              opacity: pressed ? 0.7 : 1,
-            },
-          ]}
-        >
-          <LockIcon
-            locked={item.isLockedByDefault}
-            color={item.isLockedByDefault ? colors.accent.primary : colors.icon.muted}
+        <View style={[styles.slotHeaderRow, { gap: spacing.md }]}>
+          <ExerciseMediaFrame
+            autoPlay
+            exerciseName={exerciseName}
+            frames={exercise?.mediaFrames ?? []}
+            highlightPrimaryMuscle
+            showFrameDots={false}
+            size={mediaSize}
+            testID={`routine-slot-media-${index}`}
+            themeMode={mode}
           />
-        </Pressable>
-      </View>
 
-      <View
-        style={{
-          height: borderWidth.hairline,
-          backgroundColor: colors.border.hairline,
-        }}
-      />
-
-      <View style={[styles.steppersGrid, { gap: spacing.sm }]}>
-        <NumberStepperField
-          draftText={draftTexts[makeDraftKey(item.slotId, 'targetSets')]}
-          exerciseName={exerciseName}
-          field="targetSets"
-          index={index}
-          onChangeText={onChangeFieldText}
-          onStep={onStepField}
-          slotId={item.slotId}
-          value={item.targetSets}
-        />
-        <NumberStepperField
-          draftText={draftTexts[makeDraftKey(item.slotId, 'restSeconds')]}
-          exerciseName={exerciseName}
-          field="restSeconds"
-          index={index}
-          onChangeText={onChangeFieldText}
-          onStep={onStepField}
-          slotId={item.slotId}
-          value={item.restSeconds}
-        />
-        <NumberStepperField
-          draftText={draftTexts[makeDraftKey(item.slotId, 'repRangeMin')]}
-          exerciseName={exerciseName}
-          field="repRangeMin"
-          index={index}
-          onChangeText={onChangeFieldText}
-          onStep={onStepField}
-          slotId={item.slotId}
-          value={item.repRangeMin}
-        />
-        <NumberStepperField
-          draftText={draftTexts[makeDraftKey(item.slotId, 'repRangeMax')]}
-          exerciseName={exerciseName}
-          field="repRangeMax"
-          index={index}
-          onChangeText={onChangeFieldText}
-          onStep={onStepField}
-          slotId={item.slotId}
-          value={item.repRangeMax}
-        />
-      </View>
-
-      <View style={[styles.slotFooterRow, { gap: spacing.sm }]}>
-        <View
-          style={[
-            styles.summaryPill,
-            {
-              backgroundColor: colors.bg.surfaceElevated,
-              borderColor: colors.border.hairline,
-              borderWidth: borderWidth.hairline,
-              borderRadius: radius.pill,
-              paddingHorizontal: spacing.md,
-              paddingVertical: spacing.xs,
-            },
-          ]}
-        >
-          <Text
-            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-            style={{
-              color: colors.text.secondary,
-              fontSize: 13,
-              fontWeight: '500',
-              lineHeight: 18,
-              fontVariant: ['tabular-nums'],
+          <View
+            onLayout={(evt) => {
+              const measured = Math.max(
+                80,
+                Math.min(104, Math.ceil(evt.nativeEvent.layout.height)),
+              );
+              setMediaSize((prev) => (Math.abs(measured - prev) >= 2 ? measured : prev));
             }}
+            style={[styles.slotTitleBlock, { gap: spacing.xs }]}
           >
-            {formatSlotSummary(item)}
-          </Text>
+            <Text
+              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+              style={{
+                color: colors.text.primary,
+                fontSize: typography.scale.cardTitle.fontSize,
+                fontWeight: typography.scale.cardTitle.fontWeight,
+                lineHeight: typography.scale.cardTitle.lineHeight,
+                letterSpacing: typography.scale.cardTitle.letterSpacing,
+              }}
+              testID={`routine-slot-name-${index}`}
+            >
+              {exerciseName}
+            </Text>
+            <Text
+              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+              style={{
+                color: colors.text.muted,
+                fontSize: 13,
+                fontWeight: '500',
+                lineHeight: 18,
+                fontVariant: ['tabular-nums'],
+              }}
+              testID={`routine-slot-freshness-${index}`}
+            >
+              {formatUnshuffledStreak(consecutiveUnshuffledSessions)}
+            </Text>
+          </View>
         </View>
 
-        <Pressable
-          accessible
-          accessibilityRole="button"
-          accessibilityLabel={`Remove ${exerciseName} from routine`}
-          onPress={() => onRemove(item.slotId)}
-          testID={`routine-slot-remove-${index}`}
-          style={({ pressed }) => [
-            styles.removeButton,
-            {
-              minHeight: accessibility.minTouchTargetDp,
-              minWidth: accessibility.minTouchTargetDp,
-              paddingHorizontal: spacing.sm,
-              borderRadius: radius.pill,
-              gap: spacing.xs,
-              opacity: pressed ? 0.65 : 1,
-            },
-          ]}
-        >
-          <TrashIcon color={colors.icon.muted} />
-          <Text
-            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-            style={{
-              color: colors.text.secondary,
-              fontSize: typography.scale.body.fontSize - 1,
-              fontWeight: '500',
-              lineHeight: 18,
-            }}
+        <View
+          style={{
+            height: borderWidth.hairline,
+            backgroundColor: colors.border.hairline,
+          }}
+        />
+
+        <View style={[styles.steppersGrid, { gap: spacing.sm }]}>
+          <NumberStepperField
+            draftText={draftTexts[makeDraftKey(item.slotId, 'targetSets')]}
+            exerciseName={exerciseName}
+            field="targetSets"
+            index={index}
+            onChangeText={onChangeFieldText}
+            onStep={onStepField}
+            slotId={item.slotId}
+            value={item.targetSets}
+          />
+          <NumberStepperField
+            draftText={draftTexts[makeDraftKey(item.slotId, 'restSeconds')]}
+            exerciseName={exerciseName}
+            field="restSeconds"
+            index={index}
+            onChangeText={onChangeFieldText}
+            onStep={onStepField}
+            slotId={item.slotId}
+            value={item.restSeconds}
+          />
+          <NumberStepperField
+            draftText={draftTexts[makeDraftKey(item.slotId, 'repRangeMin')]}
+            exerciseName={exerciseName}
+            field="repRangeMin"
+            index={index}
+            onChangeText={onChangeFieldText}
+            onStep={onStepField}
+            slotId={item.slotId}
+            value={item.repRangeMin}
+          />
+          <NumberStepperField
+            draftText={draftTexts[makeDraftKey(item.slotId, 'repRangeMax')]}
+            exerciseName={exerciseName}
+            field="repRangeMax"
+            index={index}
+            onChangeText={onChangeFieldText}
+            onStep={onStepField}
+            slotId={item.slotId}
+            value={item.repRangeMax}
+          />
+        </View>
+
+        <View style={[styles.slotFooterRow, { gap: spacing.sm }]}>
+          <View
+            style={[
+              styles.summaryPill,
+              {
+                backgroundColor: colors.bg.surfaceElevated,
+                borderColor: colors.border.hairline,
+                borderWidth: borderWidth.hairline,
+                borderRadius: radius.pill,
+                paddingHorizontal: spacing.md,
+                paddingVertical: spacing.xs,
+              },
+            ]}
           >
-            Remove
-          </Text>
-        </Pressable>
-      </View>
-    </SurfaceCard>
+            <Text
+              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+              style={{
+                color: colors.text.secondary,
+                fontSize: 13,
+                fontWeight: '500',
+                lineHeight: 18,
+                fontVariant: ['tabular-nums'],
+              }}
+            >
+              {formatSlotSummary(item)}
+            </Text>
+          </View>
+
+          <Pressable
+            accessible
+            accessibilityRole="button"
+            accessibilityLabel={`Remove ${exerciseName} from routine`}
+            onPress={() => onRemove(item.slotId)}
+            testID={`routine-slot-remove-${index}`}
+            style={({ pressed }) => [
+              styles.removeButton,
+              {
+                minHeight: accessibility.minTouchTargetDp,
+                minWidth: accessibility.minTouchTargetDp,
+                paddingHorizontal: spacing.sm,
+                borderRadius: radius.pill,
+                gap: spacing.xs,
+                opacity: pressed ? 0.65 : 1,
+              },
+            ]}
+          >
+            <TrashIcon color={colors.icon.muted} />
+            <Text
+              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+              style={{
+                color: colors.text.secondary,
+                fontSize: typography.scale.body.fontSize - 1,
+                fontWeight: '500',
+                lineHeight: 18,
+              }}
+            >
+              Remove
+            </Text>
+          </Pressable>
+        </View>
+      </SurfaceCard>
+    </Animated.View>
   );
 });
 
@@ -832,6 +901,15 @@ export default function RoutineEditorScreen() {
   const [selectedPattern, setSelectedPattern] = useState<PatternFilter>('all');
   const [searchResults, setSearchResults] = useState<readonly Exercise[]>([]);
   const [searching, setSearching] = useState(false);
+
+  const [draggingSlotId, setDraggingSlotId] = useState<string | null>(null);
+  const dragY = useRef(new Animated.Value(0)).current;
+  const cardHeightsRef = useRef<Record<string, number>>({});
+  const dragStateRef = useRef<{ slotId: string; currentIndex: number; baseDy: number } | null>(
+    null,
+  );
+  const itemsRef = useRef<readonly RoutineExercise[]>([]);
+  itemsRef.current = draftRoutine?.items ?? [];
 
   const loadedIdRef = useRef<string | null>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1058,6 +1136,96 @@ export default function RoutineEditorScreen() {
       return { ...prev, items: reorderRoutineItems(prev.items, index, index + 1) };
     });
   }, []);
+
+  const handleCardLayout = useCallback((slotId: string, height: number) => {
+    if (height > 0) {
+      cardHeightsRef.current[slotId] = height;
+    }
+  }, []);
+
+  const handleDragStart = useCallback(
+    (slotId: string) => {
+      const idx = itemsRef.current.findIndex((item) => item.slotId === slotId);
+      if (idx === -1 || itemsRef.current.length <= 1) {
+        return;
+      }
+      dragY.stopAnimation();
+      dragY.setValue(0);
+      dragStateRef.current = { slotId, currentIndex: idx, baseDy: 0 };
+      setDraggingSlotId(slotId);
+      triggerDragStartHaptic();
+    },
+    [dragY],
+  );
+
+  const handleDragMove = useCallback(
+    (dy: number) => {
+      const state = dragStateRef.current;
+      if (!state) {
+        return;
+      }
+      const gap = spacing.layout.sectionGap;
+      let localDy = dy - state.baseDy;
+      let currentIndex = state.currentIndex;
+      let currentItems = itemsRef.current;
+      let baseDy = state.baseDy;
+      let didSwap = false;
+
+      // Cross neighbor midpoints one step at a time using measured card heights.
+      while (currentIndex < currentItems.length - 1) {
+        const nextItem = currentItems[currentIndex + 1];
+        const nextHeight = (nextItem ? cardHeightsRef.current[nextItem.slotId] : undefined) ?? 260;
+        const step = nextHeight + gap;
+        if (localDy > step / 2) {
+          currentItems = reorderRoutineItems(currentItems, currentIndex, currentIndex + 1);
+          currentIndex += 1;
+          baseDy += step;
+          localDy -= step;
+          didSwap = true;
+        } else {
+          break;
+        }
+      }
+
+      while (currentIndex > 0) {
+        const prevItem = currentItems[currentIndex - 1];
+        const prevHeight = (prevItem ? cardHeightsRef.current[prevItem.slotId] : undefined) ?? 260;
+        const step = prevHeight + gap;
+        if (localDy < -step / 2) {
+          currentItems = reorderRoutineItems(currentItems, currentIndex, currentIndex - 1);
+          currentIndex -= 1;
+          baseDy -= step;
+          localDy += step;
+          didSwap = true;
+        } else {
+          break;
+        }
+      }
+
+      if (didSwap) {
+        dragStateRef.current = { slotId: state.slotId, currentIndex, baseDy };
+        itemsRef.current = currentItems;
+        setActionError(null);
+        setDraftRoutine((prev) => (prev ? { ...prev, items: currentItems } : prev));
+        triggerSetCheckHaptic();
+      }
+      dragY.setValue(localDy);
+    },
+    [dragY, spacing.layout.sectionGap],
+  );
+
+  const handleDragEnd = useCallback(() => {
+    dragStateRef.current = null;
+    Animated.spring(dragY, {
+      toValue: 0,
+      speed: 24,
+      bounciness: 0,
+      useNativeDriver: false,
+    }).start(() => {
+      dragY.setValue(0);
+    });
+    setDraggingSlotId(null);
+  }, [dragY]);
 
   const handleToggleLock = useCallback((slotId: string) => {
     setActionError(null);
@@ -1316,8 +1484,8 @@ export default function RoutineEditorScreen() {
           exerciseName={exercise.name}
           frames={exercise.mediaFrames}
           highlightPrimaryMuscle
-          showFrameDots
-          size={48}
+          showFrameDots={false}
+          size={56}
           testID={`catalog-exercise-media-${exercise.id}`}
           themeMode={mode}
         />
@@ -1559,6 +1727,7 @@ export default function RoutineEditorScreen() {
             },
           ]}
           keyboardShouldPersistTaps="handled"
+          scrollEnabled={draggingSlotId === null}
           style={styles.flex}
         >
           {actionError ? (
@@ -1630,11 +1799,18 @@ export default function RoutineEditorScreen() {
                 consecutiveUnshuffledSessions={
                   unshuffledStreaksByExerciseId.get(item.exerciseId) ?? 0
                 }
+                dragY={dragY}
                 draftTexts={numericDrafts}
                 exercise={exercisesById[item.exerciseId]}
                 index={index}
+                isAnyDragging={draggingSlotId !== null}
+                isDragging={draggingSlotId === item.slotId}
                 item={item}
+                onCardLayout={handleCardLayout}
                 onChangeFieldText={handleChangeFieldText}
+                onDragEnd={handleDragEnd}
+                onDragMove={handleDragMove}
+                onDragStart={handleDragStart}
                 onMoveDown={handleMoveDown}
                 onMoveUp={handleMoveUp}
                 onRemove={handleRemoveSlot}
@@ -2108,14 +2284,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  slotTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  dragHandleButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   slotHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  reorderColumn: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 2,
   },
   slotTitleBlock: {
     flex: 1,

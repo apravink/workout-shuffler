@@ -1,6 +1,7 @@
 export { ExerciseMediaFrame, type ExerciseMediaFrameProps } from './ExerciseMediaFrame';
 export {
   cancelPendingHaptics,
+  triggerDragStartHaptic,
   triggerPrHitHaptic,
   triggerSetCheckHaptic,
   triggerSummaryPrHaptic,

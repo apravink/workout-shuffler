@@ -6,12 +6,12 @@ End-to-end flows for Workout Shuffler (`appId: com.workoutshuffler.app`) using [
 
 Flows run sequentially in filename order and share persistent SQLite state after Flow 01 clears app state:
 
-| Flow                               | Coverage                                                                                                                                             |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `01-onboarding-and-template.yaml`  | Clears state, completes onboarding (`LB` + medical disclaimer), filters starter templates, creates `Novice 5x5 — Day A` (`tpl-r01-a`).               |
-| `02-routine-edit-and-shuffle.yaml` | Renames the routine, locks slot 0, increments sets, adds `Barbell Curl`, saves, previews Shuffle (`Adventurous` + `Shuffle Again`), accepts/cancels. |
-| `03-active-workout-and-pr.yaml`    | Logs Session 1 (`100 lb x 5`, silent cold-start baseline, rest/pause controls), then logs Session 2 (`135 lb x 5`) verifying PR badge and spotlight. |
-| `04-history-and-backup.yaml`       | Opens latest session in History, edits/saves reps, tests delete cancel and confirm, verifies Export JSON modal, Import dry-run error, and credits.   |
+| Flow                               | Coverage                                                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01-onboarding-and-template.yaml`  | Clears state, completes onboarding (`LB` + medical disclaimer), filters starter templates, creates `Novice 5x5 — Day A` (`tpl-r01-a`).                        |
+| `02-routine-edit-and-shuffle.yaml` | Renames the routine, locks slot 0, increments sets, adds `Barbell Curl`, saves, previews Shuffle (`Adventurous` + `Shuffle Again`), accepts back to Routines. |
+| `03-active-workout-and-pr.yaml`    | Logs Session 1 (`100 lb x 5`, silent cold-start baseline, rest/pause controls), then logs Session 2 (`135 lb x 5`) verifying PR badge and spotlight.          |
+| `04-history-and-backup.yaml`       | Opens latest session in History, edits/saves reps, tests delete cancel and confirm, verifies Export JSON modal, Import dry-run error, and credits.            |
 
 Note: full valid JSON backup round-trip, merge, and destructive replace rollback semantics are verified deterministically by Vitest in `src/domain/__tests__/backup.test.ts` and `src/data/__tests__/backupService.test.ts` rather than pasting large multi-line JSON through simulator keyboards.
 

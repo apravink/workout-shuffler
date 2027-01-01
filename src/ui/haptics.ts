@@ -64,6 +64,14 @@ export function triggerSetCheckHaptic(): void {
 }
 
 /**
+ * Tactile medium impact feedback when starting a drag-to-reorder gesture.
+ * Silently no-ops on Web, Node/CI, or unsupported hardware.
+ */
+export function triggerDragStartHaptic(): void {
+  runSafely((haptics) => haptics.impactAsync(haptics.ImpactFeedbackStyle.Medium));
+}
+
+/**
  * Success notification feedback for a Track A in-session PR hit.
  * Silently no-ops on Web, Node/CI, or unsupported hardware.
  */

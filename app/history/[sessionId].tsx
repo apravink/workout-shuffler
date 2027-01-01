@@ -470,7 +470,7 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
           frames={exercise?.mediaFrames ?? []}
           highlightPrimaryMuscle
           showFrameDots={false}
-          size={48}
+          size={64}
           testID={`history-exercise-media-${exerciseIndex}`}
           themeMode={mode}
         />
