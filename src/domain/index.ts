@@ -8,3 +8,4 @@ export * from './catalog';
 export * from './routine';
 export * from './dynamicism';
 export * from './shuffle';
+export * from './workout';

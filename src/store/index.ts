@@ -14,3 +14,5 @@ export {
 export type { HistoryStoreState } from './useHistoryStore';
 export { useShuffleStore } from './useShuffleStore';
 export type { ShuffleStoreState } from './useShuffleStore';
+export { useActiveWorkoutStore } from './useActiveWorkoutStore';
+export type { ActiveWorkoutStoreState } from './useActiveWorkoutStore';

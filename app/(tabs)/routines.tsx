@@ -213,9 +213,8 @@ export default function RoutinesScreen() {
     router.push(`/shuffle/${routineId}` as Href);
   };
 
-  // Routes to the routine editor until Spec 04 wires the active workout logger route.
   const handleStartRoutine = (routineId: string) => {
-    router.push(`/routines/${routineId}` as Href);
+    router.push(`/workout/active?routineId=${encodeURIComponent(routineId)}` as Href);
   };
 
   return (
@@ -436,7 +435,7 @@ export default function RoutinesScreen() {
                     <PrimaryButton
                       label="Start"
                       onPress={() => handleStartRoutine(routine.id)}
-                      accessibilityLabel={`Start ${routine.name}`}
+                      accessibilityLabel={`Start workout for ${routine.name}`}
                       testID={`routine-start-button-${routine.id}`}
                       style={{
                         paddingHorizontal: spacing.lg,

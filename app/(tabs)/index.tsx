@@ -603,11 +603,14 @@ export default function DashboardScreen() {
                           paddingVertical: spacing.sm,
                         }}
                       />
-                      {/* Routes to routine editor until Spec 04 wires /workout/active. */}
                       <PrimaryButton
                         label="Start"
-                        accessibilityLabel={`Start ${routine.name}`}
-                        onPress={() => router.push(`/routines/${routine.id}` as Href)}
+                        accessibilityLabel={`Start workout for ${routine.name}`}
+                        onPress={() =>
+                          router.push(
+                            `/workout/active?routineId=${encodeURIComponent(routine.id)}` as Href,
+                          )
+                        }
                         testID={`dashboard-routine-start-${routine.id}`}
                         style={{
                           paddingHorizontal: spacing.lg,
