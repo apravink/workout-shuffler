@@ -233,6 +233,26 @@ function PlusIcon({ color }: { readonly color: string }) {
   );
 }
 
+function ChevronRightIcon({
+  color,
+  size = 16,
+}: {
+  readonly color: string;
+  readonly size?: number;
+}) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M9 6L15 12L9 18"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
 interface EditableSetRowProps {
   readonly sessionExerciseId: string;
   readonly exerciseIndex: number;
@@ -435,6 +455,7 @@ interface SessionExerciseCardProps {
   readonly onToggleCompleted: (sessionExerciseId: string, setId: string) => void;
   readonly onRemoveSet: (sessionExerciseId: string, setId: string) => void;
   readonly onAddSet: (sessionExerciseId: string) => void;
+  readonly onOpenExerciseDetail: (exerciseId: string) => void;
 }
 
 const SessionExerciseCard = memo(function SessionExerciseCard({
@@ -451,6 +472,7 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
   onToggleCompleted,
   onRemoveSet,
   onAddSet,
+  onOpenExerciseDetail,
 }: SessionExerciseCardProps) {
   const { theme, mode } = useTheme();
   const { colors, typography, spacing, borderWidth, radius, accessibility } = theme;
@@ -463,12 +485,23 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
 
   return (
     <SurfaceCard style={{ gap: spacing.md }} testID={`history-exercise-card-${exerciseIndex}`}>
-      <View style={[styles.exerciseHeader, { gap: spacing.md }]}>
+      <Pressable
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={`View details and history for ${exerciseName}`}
+        onPress={() => onOpenExerciseDetail(sessionExercise.exerciseId)}
+        style={({ pressed }) => [
+          styles.exerciseHeader,
+          { gap: spacing.md, opacity: pressed ? 0.72 : 1 },
+        ]}
+        testID={`history-exercise-detail-${exerciseIndex}`}
+      >
         <ExerciseMediaFrame
           autoPlay={false}
           exerciseName={exerciseName}
           frames={exercise?.mediaFrames ?? []}
           highlightPrimaryMuscle
+          interactive={false}
           showFrameDots={false}
           size={64}
           testID={`history-exercise-media-${exerciseIndex}`}
@@ -488,7 +521,8 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
         >
           {exerciseName}
         </Text>
-      </View>
+        <ChevronRightIcon color={colors.icon.muted} />
+      </Pressable>
 
       <View
         style={{
@@ -1101,6 +1135,13 @@ export default function HistorySessionDetailScreen() {
     }
   }, [bodyweightKg, busyAction, deleteSessionAndRecompute, router, session]);
 
+  const handleOpenExerciseDetail = useCallback(
+    (exerciseId: string) => {
+      router.push({ pathname: '/exercises/[id]', params: { id: exerciseId } });
+    },
+    [router],
+  );
+
   const isLoading =
     (!historyHydrated && !session) ||
     (storeSession === null && !fallbackChecked && !!resolvedSessionId);
@@ -1518,6 +1559,7 @@ export default function HistorySessionDetailScreen() {
                 onAddSet={handleAddSet}
                 onChangeReps={handleChangeReps}
                 onChangeWeight={handleChangeWeight}
+                onOpenExerciseDetail={handleOpenExerciseDetail}
                 onRemoveSet={handleRemoveSet}
                 onToggleCompleted={handleToggleCompleted}
                 repsDrafts={repsDrafts}

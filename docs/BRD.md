@@ -10,7 +10,7 @@
 | --- | --- |
 | **Product Name** | Workout Shuffler (working title) |
 | **Document ID** | `BRD-001` |
-| **Version** | `1.4.0` |
+| **Version** | `1.5.0` |
 | **Status** | Approved Baseline — Ready for Pre-Implementation Research & Design |
 | **Target Release** | MVP (`v1.0.0` — `P0` scope first, followed by `P1` fast-follow and `P2` post-MVP) |
 | **Target Platforms** | iOS `>= 15.0`, Android `>= API 26` (8.0 Oreo) via React Native + Expo + TypeScript |
@@ -30,6 +30,7 @@
 | `1.2.0-draft` | 2026-12-31 | Incorporated all 29 follow-up comments: added the **Dynamicism** metric (`FR-DYN-002`–`004`), rudimentary **Dashboard** (`FR-DYN-001`), and `RES-003` research doc unifying stagnation/plateau detection under Dynamicism; removed equipment profiles, injury/exercise exclusions, third persona, user-selected shuffle modes, per-pair rationales, tempo/technique cues, set-type selectors, and routine archive/restore; added multi-frame exercise media (`mediaFrames`), lean `P0` local catalog + `P1` online CDN catalog (`FR-LIB-005`) with install-size budget (`NFR-PERF-005`); simplified exercise detail view; demoted custom exercises and per-slot re-roll/revert to `P2`; added in-preview lock + reshuffle (`FR-SHF-003`, `FR-SHF-006`); deferred template-overwrite/save-as-new apply scopes to `P1` (`FR-SHF-007`); added mid-session `+ Add Exercise` / `+ Add Set` (`FR-LOG-006`); updated supersets (`FR-RTN-003`), silent fallback (`FR-SHF-010`), routine-deletion metric retention (`FR-DAT-004`), system-configured model advisor (`FR-SHF-009`, `FR-DAT-003`), and post-MVP circuit training scope (keeping pure cardio/GPS out of scope). |
 | `1.3.0` | 2026-12-31 | Loosened `NFR-PERF-005` install size budget to `<= 150 MB`; added pre-implementation UI design deliverable **`DES-001`** (user provides design inspiration → agent creates static PNG mocks of key `P0` screens for approval before UI implementation). |
 | `1.4.0` | 2027-01-01 | Incorporated all 7 `DES-001` mock review updates (Theme Kit `v1.1.0` + 7 revised PNG mocks): Dashboard Weekly Streak card (`M–S`) + compact stats tray rolling in numeric-only Avg Dynamicism (emerald `>= 50`, caution orange `< 50`) + full `Routines` list (`FR-DYN-001`); simplified Routines screen (user routines only, recency + Dynamicism) + dedicated `+ New` Starter Templates screen (`FR-RTN-001`, `FR-RTN-004`, `02-routines.png`, `02b-starter-templates.png`); Routine Editor exercise frame thumbnails, consecutive unshuffled session counts, and emerald/monochrome lock icons (`FR-RTN-002`); Shuffle Diff semantic red strikethrough on replaced exercises, emerald/monochrome lock states, and emerald-bordered `Shuffle` / `Shuffle Again` pills across screens (`FR-SHF-006`); Active Workout 5-column `SET \| BEST \| LB \| REPS \| ✓` grid + in-session PR animation cue (`FR-LOG-002`) + sticky bottom rest timer adjacent to `Pause`/`Finish` (`FR-LOG-003`); prominent PR spotlight on Summary (`FR-LOG-005`); **`DES-002`** (`docs/design/pr-animations-task.md`, `OD-08`) **locked to Option B / Sub-variant B2** (trophy stamp + strict-B1 `@shopify/react-native-skia` hardware-accelerated micro-burst, `.web.tsx`/Expo Go Reanimated+SVG fallback). Synced **`RES-001`–`003` PO review decisions**: **`OD-01` locked** — initially vendored Hybrid `95/97` (`WG ∪ EK` + `8` temporary `RepDB` fills, `270` files, `7.035 MB`), superseded same-day upon completion of **`DES-003`** and **`DES-004`** (`97/97` pure SVG, `287` `.svg` files, `0` `.webp`, `7,189,390 B` / `7.189 MB`; all `13` temporary `RepDB` WebPs retired), **`OD-02` approved** (`RES-001` `OC-01`–`OC-06` locked: `8` programs / `20` MVP days, `R17` in `P0`, `2–3f`, `sec/m-as-reps` e1RM exclusion, starter slots unlocked), on-device SLMs & generative cloud LLMs rejected with `P1` advisor upgrade `TBD` post-`P0` (`FR-SHF-009`, `OD-04`), silent `75.0 kg` default in `P0` + skippable Bodyweight onboarding in `P1` (`FR-PRF-001`, `OD-05`), and understated low-effort neutral badge copy (`FR-DYN-004`). **`DES-003`** (Option 1A clean-room SVGs for `10` missing lifts, zero `RepDB` AI reference) and **`DES-004`** (Surgical Emerald primary-muscle highlights across all `97` SVGs) **COMPLETE (`2027-01-01`)**. **`DES-001` v2 approved with real vendored `assets/exercises/*.svg` embedded** in `03`/`04`/`05`/`06` — **ready for `ADR-001`–`004` and `00-foundation-platform`.** |
+| `1.5.0` | 2027-01-01 | Deferred `FR-SHF-007` (Additional Shuffle Apply Scopes) from `P1` to `P2` per product review (summary counts updated to `25` P0, `9` P1, `4` P2); relocated Routines card `Edit` action into the `•••` tooltip dropdown alongside `Rename` and `Delete` (leaving `Shuffle` and `Start` side-by-side); kicked off `P1` execution with `01a-exercise-detail` (`FR-LIB-004`, Simplified Exercise Detail View). |
 
 ### 1.3 Requirement ID Taxonomy
 
@@ -115,7 +116,7 @@ As fast-follow (`P1`) phases mature, the app also adds online expandable exercis
 | Onboarding & Preferences | Zero-login start, `kg`/`lb` units, optional starter template pick (`FR-PRF-001`) | — |
 | Exercise Library & Media | Lean, size-budgeted local catalog covering `~20` bundled starter routines + swap candidates using SVG/WebP multi-frame assets (`FR-LIB-001`), multi-facet search/filter (`FR-LIB-002`) | Simplified Exercise Detail View: name, image frames & personal history (`FR-LIB-004`); online/CDN expandable full catalog (`120+` exercises) & cached media (`FR-LIB-005`) |
 | Routine Management | Blank + curated starter templates via `RES-001` (`FR-RTN-001`), edit exercises/sets/reps/rest & reorder (`FR-RTN-002`), rename/duplicate/delete preserving logs (`FR-RTN-004`), live muscle-group volume (`FR-RTN-005`) | Supersets — shuffle need not preserve & may replace a single lift with a superset at comparable effort (`FR-RTN-003`) |
-| One-Tap Shuffle Engine | Unified **Shuffle** button (`FR-SHF-001`), intensity control (`FR-SHF-002`), exercise locking in editor & preview (`FR-SHF-003`), core `ConstraintValidator` invariants (`FR-SHF-004`), history-aware anti-repetition & deterministic seed (`FR-SHF-005`), whole-workout diff with `Accept` (one-time) / Lock + `Shuffle Again` / `Cancel` (`FR-SHF-006`), silent retention when no substitute exists (`FR-SHF-010`) | Additional apply scopes: `Update Routine Template` & `Save as New Routine` (`FR-SHF-007`); system-configured model-assisted advisor TBD via `RES-002` (`FR-SHF-009`) |
+| One-Tap Shuffle Engine | Unified **Shuffle** button (`FR-SHF-001`), intensity control (`FR-SHF-002`), exercise locking in editor & preview (`FR-SHF-003`), core `ConstraintValidator` invariants (`FR-SHF-004`), history-aware anti-repetition & deterministic seed (`FR-SHF-005`), whole-workout diff with `Accept` (one-time) / Lock + `Shuffle Again` / `Cancel` (`FR-SHF-006`), silent retention when no substitute exists (`FR-SHF-010`) | System-configured model-assisted advisor TBD via `RES-002` (`FR-SHF-009`) |
 | Active Workout Logging | Start routine/shuffled/blank session (`FR-LOG-001`), fast weight/reps/optional RPE logging with no set-type selector (`FR-LOG-002`), background-resilient rest timer (`FR-LOG-003`), crash-safe persistence (`FR-LOG-004`), summary with elapsed time & Session Dynamicism Score (`FR-LOG-005`), mid-session **`+ Add Exercise`** & **`+ Add Set`** (`FR-LOG-006`) | — |
 | Dashboard, History & Dynamicism | Rudimentary **Dashboard**: Total Volume Lifted, Total Completed Sessions, Average Workout Dynamicism (`FR-DYN-001`); cross-shuffle Dynamicism scoring (`FR-DYN-002`); Workout History Browser & Editor (`FR-DYN-005`) | History-aware Dynamicism freshness & stagnation tracking (`FR-DYN-003`), actionable **Low Dynamicism** badges (`FR-DYN-004`), Exercise Progress Trends (`FR-DYN-006`) |
 | Data Portability, Privacy & Storage | Versioned JSON export/import (`FR-DAT-001`), lossless `kg`/`lb` switching (`FR-DAT-002`) | System model privacy disclosure & backend secret hygiene (`FR-DAT-003`), compact metric retention & session pruning on routine deletion (`FR-DAT-004`) |
@@ -127,6 +128,7 @@ As fast-follow (`P1`) phases mature, the app also adds online expandable exercis
 | Capability | Target Phase | Rationale |
 | --- | --- | --- |
 | Custom Exercise Creation & Editing (`FR-LIB-003`) | `P2` | Lean bundled + online expandable catalog covers MVP lifting needs |
+| Additional Shuffle Apply Scopes (One-Time Only / Save as New Routine) (`FR-SHF-007`) | `P2` | Default shuffle accept updates the routine directly; multi-scope apply options deferred post-P1 |
 | Mid-Workout Single-Exercise Quick Swap (`FR-SHF-008`) | `P2` | Users can already use `+ Add Exercise` (`FR-LOG-006`) in `P0` |
 | Per-Slot Re-roll & Individual Slot Revert (`FR-SHF-011`) | `P2` | In-preview Lock + `Shuffle Again` (`FR-SHF-003`, `FR-SHF-006`) handles `P0` control cleanly |
 | **Circuit Training** (e.g., boxing conditioning, kettlebell circuits, timed rounds) | `P2` / `v2.x` | Natural expansion after core lifting & Dynamicism model are validated |
@@ -364,7 +366,7 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
     1. **`Accept`**: Uses the shuffled plan **one-time-only for today's workout session** (launches `WorkoutSession` with `shuffleMetadata`; saved `Routine` stays untouched).
     2. **`Shuffle Again`**: Derives a new seed passing `avoidProposalFingerprints` and current preview `lockedSlotIds` to produce a fresh diff keeping locked exercises fixed.
     3. **`Cancel`**: Discards the proposal with zero mutations.
-  - *(Note: per-slot re-roll/revert are deferred to `FR-SHF-011` [`P2`]; additional template-overwrite / save-as-new apply scopes are deferred to `FR-SHF-007` [`P1`].)*
+  - *(Note: per-slot re-roll/revert are deferred to `FR-SHF-011` [`P2`]; additional template-overwrite / save-as-new apply scopes are deferred to `FR-SHF-007` [`P2`].)*
 - **Acceptance Criteria**:
   1. `P0` preview displays zero per-pair rationale blurbs and zero per-slot re-roll/revert controls.
   2. Replaced rows display the struck-off original name in `status.destructive`, locked rows display the filled `accent.primary` lock icon (unlocked rows monochrome), and `Shuffle` / `Shuffle Again` pills share consistent emerald-bordered styling across Dashboard, Routines, Routine Editor, and Shuffle Diff Preview.
@@ -373,8 +375,8 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 - **Verification**: `Unit`, `Component`, `E2E`, `Eval`
 
 #### `FR-SHF-007` — Additional Apply Scopes (`Update Routine` & `Save as New`)
-- **Priority**: `P1` *(deferred from `P0` per review; `P0` Accept is one-time-only)*
-- **Description**: Building on `P0`'s default one-time-only **Accept** (`FR-SHF-006`), `P1` SHOULD offer two optional apply choices:
+- **Priority**: `P2` *(deferred from `P1` per product review)*
+- **Description**: Building on `P0`'s default one-time-only **Accept** (`FR-SHF-006`), `P2` MAY offer two optional apply choices:
   1. **`Update Routine Template`**: Overwrites the routine's exercises/sets/reps/rest after brief confirmation with a single-step Undo banner.
   2. **`Save as New Routine`**: Saves `proposedItems` as a new routine leaving the original untouched.
 - **Acceptance Criteria**:
@@ -681,7 +683,7 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `FR-LIB-001` | `P0` | `01-exercise-library` | Unit, Integration |
 | `FR-LIB-002` | `P0` | `01-exercise-library` | Unit, Component |
 | `FR-LIB-003` | `P2` | `01b-custom-exercises` | Unit, Integration, Component |
-| `FR-LIB-004` | `P1` | `01-exercise-library` | Component, Integration |
+| `FR-LIB-004` | `P1` | `01a-exercise-detail` | Component, Integration |
 | `FR-LIB-005` | `P1` | `01c-online-catalog-media` | Integration, Component |
 | `FR-RTN-001` | `P0` | `03-routine-management` | Unit, Integration, Component, E2E |
 | `FR-RTN-002` | `P0` | `03-routine-management` | Unit, Integration, Component, E2E |
@@ -694,7 +696,7 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `FR-SHF-004` | `P0` | `06a-manual-shuffle` | Unit, Property, Integration, Eval |
 | `FR-SHF-005` | `P0` | `06a-manual-shuffle` | Unit, Property, Eval |
 | `FR-SHF-006` | `P0` | `06a-manual-shuffle` | Unit, Component, E2E, Eval |
-| `FR-SHF-007` | `P1` | `06b-shuffle-enhancements` | Integration, Component, E2E |
+| `FR-SHF-007` | `P2` | `09-post-mvp-shuffle-scopes` | Integration, Component, E2E |
 | `FR-SHF-008` | `P2` | `09-post-mvp-quick-swap` | Unit, Integration, Component, E2E |
 | `FR-SHF-009` | `P1` | `07-model-intelligence-layer` | Integration, Eval |
 | `FR-SHF-010` | `P0` | `06a-manual-shuffle` | Unit, Property, Component, Eval |
@@ -738,7 +740,7 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `NFR-PLAT-003` | `P0` | `00-foundation-platform` | Static/CI |
 | `NFR-PLAT-004` | `P0` | `00-foundation-platform` | Static/CI, Integration |
 
-*Summary counts: 38 Functional Requirements (`25` P0, `10` P1, `3` P2), 22 Non-Functional Requirements (`18` P0, `4` P1, `0` P2), 6 Evaluation Gates (`EVAL-*`), 3 Pre-Decision Research Deliverables (`RES-*`), 4 Pre-Implementation Design Deliverables (`DES-*`).*
+*Summary counts: 38 Functional Requirements (`25` P0, `9` P1, `4` P2), 22 Non-Functional Requirements (`18` P0, `4` P1, `0` P2), 6 Evaluation Gates (`EVAL-*`), 3 Pre-Decision Research Deliverables (`RES-*`), 4 Pre-Implementation Design Deliverables (`DES-*`).*
 
 ---
 
@@ -782,5 +784,5 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 5. **Scaffold & Phased Autonomous Spec-Driven Build**:
    - **Foundation (`00`)**: Repo scaffold, pure TS `domain`, ESLint boundary rules, Vitest + `fast-check`, asset-size CI check, `evals/` harness, GitHub Actions CI.
    - **Phase `P0` (Launch MVP)**: `01-exercise-library` → `02-onboarding-preferences` → `03-routine-management` → `04-workout-logging` → `05-dashboard-dynamicism` (`FR-DYN-001`, `002`, `005`) → `06a-manual-shuffle` → `08-data-portability` (`FR-DAT-001`, `002`).
-   - **Phase `P1` (Fast-Follow)**: `01-exercise-library` (`FR-LIB-004`), `01c-online-catalog-media` (`FR-LIB-005`), `03-routine-management` (`FR-RTN-003`), `05-dashboard-dynamicism` (`FR-DYN-003`, `004`, `006`), `06b-shuffle-enhancements` (`FR-SHF-007`), `07-model-intelligence-layer` (`FR-SHF-009`, `FR-DAT-003`), `08-data-portability` (`FR-DAT-004`).
-   - **Phase `P2` / `v2.0`**: Custom exercises (`01b`), Quick Swap (`09`), Per-Slot Re-roll/Revert (`09`), Circuit Training (boxing/kettlebell), and dedicated backend migration / accounts / sync.
+   - **Phase `P1` (Fast-Follow)**: `01a-exercise-detail` (`FR-LIB-004`), `01c-online-catalog-media` (`FR-LIB-005`), `03-routine-management` (`FR-RTN-003`), `05-dashboard-dynamicism` (`FR-DYN-003`, `004`, `006`), `07-model-intelligence-layer` (`FR-SHF-009`, `FR-DAT-003`), `08-data-portability` (`FR-DAT-004`).
+   - **Phase `P2` / `v2.0`**: Custom exercises (`01b`), Quick Swap (`09`), Per-Slot Re-roll/Revert (`09`), Additional Shuffle Apply Scopes (`09`, `FR-SHF-007`), Circuit Training (boxing/kettlebell), and dedicated backend migration / accounts / sync.

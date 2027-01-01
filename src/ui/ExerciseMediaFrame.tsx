@@ -21,6 +21,7 @@ export interface ExerciseMediaFrameProps {
   readonly reducedMotion?: boolean;
   readonly themeMode?: ThemeMode;
   readonly testID?: string;
+  readonly interactive?: boolean;
 }
 
 interface FrameCursor {
@@ -39,6 +40,7 @@ function ExerciseMediaFrameInner({
   reducedMotion,
   themeMode = 'dark',
   testID = DEFAULT_TEST_ID,
+  interactive = true,
 }: ExerciseMediaFrameProps) {
   const theme = getTheme(themeMode);
   const { colors, radius, borderWidth, accessibility } = theme;
@@ -166,7 +168,7 @@ function ExerciseMediaFrameInner({
 
   const minTouchTarget = Math.max(accessibility.minTouchTargetPt, accessibility.minTouchTargetDp);
   const hitSlop: Insets | undefined =
-    canAdvance && size < minTouchTarget
+    canAdvance && interactive && size < minTouchTarget
       ? {
           top: Math.ceil((minTouchTarget - size) / 2),
           bottom: Math.ceil((minTouchTarget - size) / 2),
@@ -243,7 +245,7 @@ function ExerciseMediaFrameInner({
     </>
   );
 
-  if (canAdvance) {
+  if (canAdvance && interactive) {
     return (
       <Pressable
         accessible

@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -11,9 +11,11 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
+  type GestureResponderEvent,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useAppData } from '../../src/data';
 import { formatRelativeDaysAgo, type Routine, type WorkoutSession } from '../../src/domain';
@@ -28,8 +30,24 @@ import {
 } from '../../src/ui';
 
 const MAX_MUSCLE_SUMMARY_COUNT = 3;
+const DROPDOWN_MENU_WIDTH = 188;
+const DROPDOWN_ESTIMATED_HEIGHT = 160;
+const DROPDOWN_GAP = 4;
+const DROPDOWN_VIEWPORT_MARGIN = 16;
+const DROPDOWN_CARET_WIDTH = 12;
+const DROPDOWN_CARET_HEIGHT = 7;
+const DROPDOWN_CARET_MIN_OFFSET = 14;
+const DROPDOWN_CARET_MAX_INSET = 26;
 
-type RoutineModalMode = 'none' | 'options' | 'rename' | 'delete';
+type RoutineModalMode = 'none' | 'rename' | 'delete';
+
+interface DropdownAnchor {
+  readonly routine: Routine;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
 
 function MoreDotsIcon({ color }: { readonly color: string }) {
   return (
@@ -37,6 +55,80 @@ function MoreDotsIcon({ color }: { readonly color: string }) {
       <Circle cx={5} cy={12} r={2} fill={color} />
       <Circle cx={12} cy={12} r={2} fill={color} />
       <Circle cx={19} cy={12} r={2} fill={color} />
+    </Svg>
+  );
+}
+
+function PencilIcon({ color }: { readonly color: string }) {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function RenameIcon({ color }: { readonly color: string }) {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M12 4v16M9 4h6M9 20h6M7 8H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h3M17 8h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function TrashIcon({ color }: { readonly color: string }) {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function TooltipCaret({
+  direction,
+  fillColor,
+  borderColor,
+  strokeWidth,
+}: {
+  readonly direction: 'up' | 'down';
+  readonly fillColor: string;
+  readonly borderColor: string;
+  readonly strokeWidth: number;
+}) {
+  const pathData = direction === 'up' ? 'M0.5 7 L6 1.2 L11.5 7' : 'M0.5 0 L6 5.8 L11.5 0';
+  return (
+    <Svg
+      width={DROPDOWN_CARET_WIDTH}
+      height={DROPDOWN_CARET_HEIGHT}
+      viewBox={`0 0 ${DROPDOWN_CARET_WIDTH} ${DROPDOWN_CARET_HEIGHT}`}
+      fill="none"
+      accessible={false}
+    >
+      <Path d={`${pathData} Z`} fill={fillColor} />
+      <Path
+        d={pathData}
+        fill="none"
+        stroke={borderColor}
+        strokeWidth={strokeWidth}
+        strokeLinejoin="round"
+      />
     </Svg>
   );
 }
@@ -168,7 +260,11 @@ export default function RoutinesScreen() {
   const exerciseRepo = useHistoryStore((state) => state.exerciseRepo);
   const hydrateHistory = useHistoryStore((state) => state.hydrate);
 
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  const menuButtonRefs = useRef<Record<string, ComponentRef<typeof View> | null>>({});
+
   const [nowIso, setNowIso] = useState(() => new Date().toISOString());
+  const [dropdownAnchor, setDropdownAnchor] = useState<DropdownAnchor | null>(null);
   const [activeRoutine, setActiveRoutine] = useState<Routine | null>(null);
   const [modalMode, setModalMode] = useState<RoutineModalMode>('none');
   const [renameDraft, setRenameDraft] = useState('');
@@ -201,6 +297,40 @@ export default function RoutinesScreen() {
     () => buildRoutineHistoryMetaById(completedSessions),
     [completedSessions],
   );
+
+  const dropdownPosition = useMemo(() => {
+    if (dropdownAnchor === null) {
+      return null;
+    }
+    const gutter = spacing.layout.screenGutter;
+    const left = Math.max(
+      gutter,
+      Math.min(
+        windowWidth - gutter - DROPDOWN_MENU_WIDTH,
+        dropdownAnchor.x + dropdownAnchor.width - DROPDOWN_MENU_WIDTH,
+      ),
+    );
+    const flipUpward =
+      dropdownAnchor.y +
+        dropdownAnchor.height +
+        DROPDOWN_ESTIMATED_HEIGHT +
+        DROPDOWN_VIEWPORT_MARGIN >
+      windowHeight;
+    const top = flipUpward
+      ? Math.max(
+          DROPDOWN_VIEWPORT_MARGIN,
+          dropdownAnchor.y - DROPDOWN_ESTIMATED_HEIGHT - DROPDOWN_GAP,
+        )
+      : dropdownAnchor.y + dropdownAnchor.height + DROPDOWN_GAP;
+    const caretOffset = Math.max(
+      DROPDOWN_CARET_MIN_OFFSET,
+      Math.min(
+        DROPDOWN_MENU_WIDTH - DROPDOWN_CARET_MAX_INSET,
+        dropdownAnchor.x + dropdownAnchor.width / 2 - left - DROPDOWN_CARET_WIDTH / 2,
+      ),
+    );
+    return { left, top, flipUpward, caretOffset };
+  }, [dropdownAnchor, spacing.layout.screenGutter, windowHeight, windowWidth]);
 
   useEffect(() => {
     const uniqueIds = Array.from(
@@ -248,10 +378,37 @@ export default function RoutinesScreen() {
     router.push(`/workout/active?routineId=${encodeURIComponent(routineId)}` as Href);
   };
 
-  const openOptions = (routine: Routine) => {
-    setActiveRoutine(routine);
-    setModalError(null);
-    setModalMode('options');
+  const openOptions = (routine: Routine, event: GestureResponderEvent) => {
+    const fallbackX = event.nativeEvent.pageX;
+    const fallbackY = event.nativeEvent.pageY;
+    const setFallbackAnchor = () => {
+      const size = accessibility.minTouchTargetDp;
+      setDropdownAnchor({
+        routine,
+        x: fallbackX - size / 2,
+        y: fallbackY - size / 2,
+        width: size,
+        height: size,
+      });
+    };
+
+    const node = menuButtonRefs.current[routine.id];
+    if (node && typeof node.measureInWindow === 'function') {
+      node.measureInWindow((x, y, width, height) => {
+        if (width > 0 && height > 0) {
+          setDropdownAnchor({ routine, x, y, width, height });
+        } else {
+          setFallbackAnchor();
+        }
+      });
+      return;
+    }
+
+    setFallbackAnchor();
+  };
+
+  const closeDropdown = () => {
+    setDropdownAnchor(null);
   };
 
   const closeModals = () => {
@@ -263,19 +420,34 @@ export default function RoutinesScreen() {
     setModalError(null);
   };
 
-  const openRename = () => {
-    if (!activeRoutine) {
+  const handleEditFromMenu = () => {
+    if (!dropdownAnchor) {
       return;
     }
-    setRenameDraft(activeRoutine.name);
+    const routineId = dropdownAnchor.routine.id;
+    closeDropdown();
+    handleOpenEditor(routineId);
+  };
+
+  const openRename = () => {
+    if (!dropdownAnchor) {
+      return;
+    }
+    const routine = dropdownAnchor.routine;
+    closeDropdown();
+    setActiveRoutine(routine);
+    setRenameDraft(routine.name);
     setModalError(null);
     setModalMode('rename');
   };
 
   const openDelete = () => {
-    if (!activeRoutine) {
+    if (!dropdownAnchor) {
       return;
     }
+    const routine = dropdownAnchor.routine;
+    closeDropdown();
+    setActiveRoutine(routine);
     setModalError(null);
     setModalMode('delete');
   };
@@ -519,40 +691,36 @@ export default function RoutinesScreen() {
                         </Text>
                       </View>
 
-                      <Pressable
-                        accessible
-                        accessibilityRole="button"
-                        accessibilityLabel={`Options for ${routine.name}`}
-                        onPress={() => openOptions(routine)}
-                        testID={`routine-menu-button-${routine.id}`}
-                        style={({ pressed }) => [
-                          styles.menuIconButton,
-                          {
-                            minWidth: accessibility.minTouchTargetDp,
-                            minHeight: accessibility.minTouchTargetDp,
-                            borderRadius: radius.pill,
-                            marginRight: -spacing.sm,
-                            opacity: pressed ? 0.65 : 1,
-                          },
-                        ]}
+                      <View
+                        collapsable={false}
+                        ref={(node) => {
+                          menuButtonRefs.current[routine.id] = node;
+                        }}
+                        style={{ marginRight: -spacing.sm }}
                       >
-                        <MoreDotsIcon color={colors.icon.default} />
-                      </Pressable>
+                        <Pressable
+                          accessible
+                          accessibilityRole="button"
+                          accessibilityLabel={`Options for ${routine.name}`}
+                          onPress={(event) => openOptions(routine, event)}
+                          testID={`routine-menu-button-${routine.id}`}
+                          style={({ pressed }) => [
+                            styles.menuIconButton,
+                            {
+                              minWidth: accessibility.minTouchTargetDp,
+                              minHeight: accessibility.minTouchTargetDp,
+                              borderRadius: radius.pill,
+                              opacity: pressed ? 0.65 : 1,
+                            },
+                          ]}
+                        >
+                          <MoreDotsIcon color={colors.icon.default} />
+                        </Pressable>
+                      </View>
                     </View>
                   </View>
 
                   <View style={[styles.actionsRow, { gap: spacing.sm }]}>
-                    <SecondaryButton
-                      label="Edit"
-                      onPress={() => handleOpenEditor(routine.id)}
-                      accessibilityLabel={`Edit ${routine.name}`}
-                      testID={`routine-edit-button-${routine.id}`}
-                      style={{
-                        marginRight: 'auto',
-                        paddingHorizontal: spacing.lg,
-                        paddingVertical: spacing.sm,
-                      }}
-                    />
                     <ShuffleButton
                       label="Shuffle"
                       onPress={() => handleOpenShuffle(routine.id)}
@@ -560,6 +728,7 @@ export default function RoutinesScreen() {
                       accessibilityLabel={`Shuffle ${routine.name}`}
                       testID={`routine-shuffle-button-${routine.id}`}
                       style={{
+                        flex: 1,
                         paddingHorizontal: spacing.lg,
                         paddingVertical: spacing.sm,
                       }}
@@ -570,6 +739,7 @@ export default function RoutinesScreen() {
                       accessibilityLabel={`Start workout for ${routine.name}`}
                       testID={`routine-start-button-${routine.id}`}
                       style={{
+                        flex: 1,
                         paddingHorizontal: spacing.lg,
                         paddingVertical: spacing.sm,
                       }}
@@ -582,81 +752,196 @@ export default function RoutinesScreen() {
         )}
       </ScrollView>
 
-      {/* Routine Options Menu Modal */}
+      {/* Routine Options Tooltip Dropdown */}
       <Modal
-        animationType="fade"
-        onRequestClose={closeModals}
+        animationType="none"
+        onRequestClose={closeDropdown}
         transparent
-        visible={modalMode === 'options' && activeRoutine !== null}
+        visible={dropdownAnchor !== null}
       >
-        <View style={styles.modalOverlay}>
+        <View style={styles.dropdownOverlay}>
           <Pressable
             accessible={false}
-            onPress={closeModals}
-            style={[styles.modalBackdrop, { backgroundColor: colors.bg.canvas }]}
+            onPress={closeDropdown}
+            style={StyleSheet.absoluteFill}
+            testID="routines-dropdown-backdrop"
           />
-          <SurfaceCard
-            elevated
-            style={[
-              styles.sheetCard,
-              {
-                borderColor: colors.border.strong,
-                gap: spacing.md,
-                marginHorizontal: spacing.layout.screenGutter,
-              },
-            ]}
-            testID="routines-options-modal"
-          >
-            <View style={{ gap: spacing.xs }}>
-              <Text
-                maxFontSizeMultiplier={maxFontScale}
-                style={{
-                  color: colors.text.muted,
-                  fontSize: typography.scale.microLabel.fontSize,
-                  fontWeight: typography.scale.microLabel.fontWeight,
-                  lineHeight: typography.scale.microLabel.lineHeight,
-                  letterSpacing: typography.scale.microLabel.letterSpacing,
-                  textTransform: typography.scale.microLabel.textTransform,
-                }}
+          {dropdownAnchor !== null && dropdownPosition !== null ? (
+            <View
+              style={[
+                styles.dropdownPositioner,
+                {
+                  left: dropdownPosition.left,
+                  top: dropdownPosition.top,
+                  width: DROPDOWN_MENU_WIDTH,
+                },
+              ]}
+            >
+              {!dropdownPosition.flipUpward ? (
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.dropdownCaret,
+                    {
+                      marginLeft: dropdownPosition.caretOffset,
+                      marginBottom: -borderWidth.hairline,
+                    },
+                  ]}
+                >
+                  <TooltipCaret
+                    borderColor={colors.border.strong}
+                    direction="up"
+                    fillColor={colors.bg.surfaceElevated}
+                    strokeWidth={borderWidth.hairline}
+                  />
+                </View>
+              ) : null}
+
+              <View
+                style={[
+                  styles.dropdownCard,
+                  {
+                    width: DROPDOWN_MENU_WIDTH,
+                    backgroundColor: colors.bg.surfaceElevated,
+                    borderColor: colors.border.strong,
+                    borderWidth: borderWidth.hairline,
+                    borderRadius: radius.input,
+                  },
+                ]}
+                testID="routines-options-dropdown"
               >
-                Routine Options
-              </Text>
-              <Text
-                accessibilityRole="header"
-                maxFontSizeMultiplier={maxFontScale}
-                style={{
-                  color: colors.text.primary,
-                  fontSize: typography.scale.cardTitle.fontSize,
-                  fontWeight: typography.scale.cardTitle.fontWeight,
-                  lineHeight: typography.scale.cardTitle.lineHeight,
-                }}
-              >
-                {activeRoutine?.name ?? ''}
-              </Text>
+                <Pressable
+                  accessible
+                  accessibilityLabel={`Edit ${dropdownAnchor.routine.name}`}
+                  accessibilityRole="button"
+                  onPress={handleEditFromMenu}
+                  testID="routines-menu-edit-button"
+                  style={({ pressed }) => [
+                    styles.dropdownRow,
+                    {
+                      minHeight: accessibility.minTouchTargetDp,
+                      paddingHorizontal: spacing.md,
+                      paddingVertical: spacing.xs,
+                      gap: spacing.sm,
+                      backgroundColor: pressed ? colors.bg.surface : colors.bg.surfaceElevated,
+                    },
+                  ]}
+                >
+                  <PencilIcon color={colors.icon.default} />
+                  <Text
+                    maxFontSizeMultiplier={maxFontScale}
+                    style={{
+                      color: colors.text.primary,
+                      fontSize: typography.scale.body.fontSize,
+                      fontWeight: typography.scale.body.fontWeight,
+                      lineHeight: typography.scale.body.lineHeight,
+                      flexShrink: 1,
+                    }}
+                  >
+                    Edit
+                  </Text>
+                </Pressable>
+
+                <View
+                  style={{
+                    height: borderWidth.hairline,
+                    backgroundColor: colors.border.hairline,
+                  }}
+                />
+
+                <Pressable
+                  accessible
+                  accessibilityLabel={`Rename ${dropdownAnchor.routine.name}`}
+                  accessibilityRole="button"
+                  onPress={openRename}
+                  testID="routines-menu-rename-button"
+                  style={({ pressed }) => [
+                    styles.dropdownRow,
+                    {
+                      minHeight: accessibility.minTouchTargetDp,
+                      paddingHorizontal: spacing.md,
+                      paddingVertical: spacing.xs,
+                      gap: spacing.sm,
+                      backgroundColor: pressed ? colors.bg.surface : colors.bg.surfaceElevated,
+                    },
+                  ]}
+                >
+                  <RenameIcon color={colors.icon.default} />
+                  <Text
+                    maxFontSizeMultiplier={maxFontScale}
+                    style={{
+                      color: colors.text.primary,
+                      fontSize: typography.scale.body.fontSize,
+                      fontWeight: typography.scale.body.fontWeight,
+                      lineHeight: typography.scale.body.lineHeight,
+                      flexShrink: 1,
+                    }}
+                  >
+                    Rename
+                  </Text>
+                </Pressable>
+
+                <View
+                  style={{
+                    height: borderWidth.hairline,
+                    backgroundColor: colors.border.hairline,
+                  }}
+                />
+
+                <Pressable
+                  accessible
+                  accessibilityLabel={`Delete ${dropdownAnchor.routine.name}`}
+                  accessibilityRole="button"
+                  onPress={openDelete}
+                  testID="routines-menu-delete-button"
+                  style={({ pressed }) => [
+                    styles.dropdownRow,
+                    {
+                      minHeight: accessibility.minTouchTargetDp,
+                      paddingHorizontal: spacing.md,
+                      paddingVertical: spacing.xs,
+                      gap: spacing.sm,
+                      backgroundColor: pressed ? colors.bg.surface : colors.bg.surfaceElevated,
+                    },
+                  ]}
+                >
+                  <TrashIcon color={colors.status.destructive} />
+                  <Text
+                    maxFontSizeMultiplier={maxFontScale}
+                    style={{
+                      color: colors.status.destructive,
+                      fontSize: typography.scale.body.fontSize,
+                      fontWeight: typography.scale.body.fontWeight,
+                      lineHeight: typography.scale.body.lineHeight,
+                      flexShrink: 1,
+                    }}
+                  >
+                    Delete
+                  </Text>
+                </Pressable>
+              </View>
+
+              {dropdownPosition.flipUpward ? (
+                <View
+                  pointerEvents="none"
+                  style={[
+                    styles.dropdownCaret,
+                    {
+                      marginLeft: dropdownPosition.caretOffset,
+                      marginTop: -borderWidth.hairline,
+                    },
+                  ]}
+                >
+                  <TooltipCaret
+                    borderColor={colors.border.strong}
+                    direction="down"
+                    fillColor={colors.bg.surfaceElevated}
+                    strokeWidth={borderWidth.hairline}
+                  />
+                </View>
+              ) : null}
             </View>
-            <SecondaryButton
-              disabled={busyAction}
-              fullWidth
-              label="Rename Routine"
-              onPress={openRename}
-              testID="routines-menu-rename-button"
-            />
-            <SecondaryButton
-              disabled={busyAction}
-              fullWidth
-              label="Delete Routine"
-              onPress={openDelete}
-              testID="routines-menu-delete-button"
-              variant="destructive"
-            />
-            <SecondaryButton
-              disabled={busyAction}
-              fullWidth
-              label="Cancel"
-              onPress={closeModals}
-              testID="routines-menu-cancel-button"
-            />
-          </SurfaceCard>
+          ) : null}
         </View>
       </Modal>
 
@@ -899,9 +1184,25 @@ const styles = StyleSheet.create({
   },
   actionsRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+  },
+  dropdownOverlay: {
+    flex: 1,
+  },
+  dropdownPositioner: {
+    position: 'absolute',
+  },
+  dropdownCaret: {
+    zIndex: 2,
+    elevation: 8,
+  },
+  dropdownCard: {
+    overflow: 'hidden',
+    elevation: 8,
+  },
+  dropdownRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   modalOverlay: {
     flex: 1,

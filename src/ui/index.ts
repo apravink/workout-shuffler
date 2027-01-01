@@ -1,3 +1,4 @@
+export { ExerciseDetailView, type ExerciseDetailViewProps } from './ExerciseDetailView';
 export { ExerciseMediaFrame, type ExerciseMediaFrameProps } from './ExerciseMediaFrame';
 export {
   cancelPendingHaptics,

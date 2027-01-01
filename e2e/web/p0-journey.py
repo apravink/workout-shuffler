@@ -211,6 +211,38 @@ def run_journey() -> None:
                 f"Expected drag restore to put '{slot0_orig_name}' back at slot 0, got '{restored_0}'",
             )
 
+            # Verify Exercise Detail View empty state & frame controls from Routine Editor (FR-LIB-004).
+            tid(page, "routine-slot-detail-0").click()
+            tid(page, "exercise-detail-name").wait_for(state="visible", timeout=10000)
+            detail_name = tid(page, "exercise-detail-name").inner_text().strip()
+            assert_true(
+                detail_name == slot0_orig_name,
+                f"Expected detail name '{slot0_orig_name}', got '{detail_name}'",
+            )
+            detail_media_card = tid(page, "exercise-detail-media-card")
+            assert_true(
+                detail_media_card.locator("svg").count() >= 1,
+                "Expected SVG inside exercise-detail-media-card",
+            )
+            tid(page, "exercise-detail-thumb-1").click()
+            page.wait_for_timeout(150)
+            frame_counter = tid(page, "exercise-detail-frame-counter").inner_text().strip().upper()
+            assert_true(
+                frame_counter.startswith("FRAME 2 /"),
+                f"Expected frame counter starting with 'FRAME 2 /', got '{frame_counter}'",
+            )
+            tid(page, "exercise-detail-play-toggle").click()
+            page.wait_for_timeout(100)
+            tid(page, "exercise-detail-play-toggle").click()
+            empty_history_text = tid(page, "exercise-detail-empty-history").inner_text().strip()
+            assert_true(
+                "No workouts logged yet" in empty_history_text,
+                f"Expected 'No workouts logged yet', got '{empty_history_text}'",
+            )
+            save_shot(page, "07-exercise-detail-empty.png")
+            tid(page, "exercise-detail-back").click()
+            tid(page, "routine-slot-card-0").wait_for(state="visible", timeout=10000)
+
             # Lock slot 0 so Shuffle must preserve it.
             tid(page, "routine-slot-lock-0").click()
             page.wait_for_timeout(200)
@@ -218,17 +250,46 @@ def run_journey() -> None:
             page.wait_for_timeout(400)
             save_shot(page, "03-routine-editor.png")
 
-            # Navigate back to Routines tab to capture populated 02-routines.png and test 3-dot menu.
+            # Navigate back to Routines tab to capture populated 02-routines.png and test 3-dot tooltip dropdown.
             tid(page, "routine-editor-back-button").click()
             tid(page, "routines-list").wait_for(state="visible", timeout=10000)
             page.wait_for_timeout(300)
+            assert_true(
+                tid_prefix(page, "routine-edit-button-").count() == 0,
+                "Expected standalone Edit button to be removed from routine cards",
+            )
             save_shot(page, "02-routines.png")
 
+            menu_btn_box = tid_prefix(page, "routine-menu-button-").first.bounding_box()
             tid_prefix(page, "routine-menu-button-").first.click()
-            tid(page, "routines-options-modal").wait_for(state="visible", timeout=8000)
+            tid(page, "routines-options-dropdown").wait_for(state="visible", timeout=8000)
             page.wait_for_timeout(200)
+            dropdown_box = tid(page, "routines-options-dropdown").bounding_box()
+            assert_true(
+                dropdown_box is not None and dropdown_box["width"] < 240,
+                f"Expected compact tooltip dropdown width < 240px, got {dropdown_box}",
+            )
+            if menu_btn_box is not None and dropdown_box is not None:
+                assert_true(
+                    abs((dropdown_box["x"] + dropdown_box["width"]) - (menu_btn_box["x"] + menu_btn_box["width"])) < 32,
+                    f"Expected dropdown right-aligned near menu button: menu={menu_btn_box}, dropdown={dropdown_box}",
+                )
+            assert_true(
+                tid(page, "routines-menu-edit-button").is_visible()
+                and tid(page, "routines-menu-rename-button").is_visible()
+                and tid(page, "routines-menu-delete-button").is_visible(),
+                "Expected Edit, Rename, and Delete rows inside routines-options-dropdown",
+            )
             save_shot(page, "02c-routines-menu.png")
 
+            # Verify Edit inside dropdown navigates to Routine Editor cleanly.
+            tid(page, "routines-menu-edit-button").click()
+            tid(page, "routine-slot-card-0").wait_for(state="visible", timeout=10000)
+            tid(page, "routine-editor-back-button").click()
+            tid(page, "routines-list").wait_for(state="visible", timeout=10000)
+
+            tid_prefix(page, "routine-menu-button-").first.click()
+            tid(page, "routines-options-dropdown").wait_for(state="visible", timeout=8000)
             tid(page, "routines-menu-rename-button").click()
             tid(page, "routines-rename-modal").wait_for(state="visible", timeout=8000)
             tid(page, "routines-rename-input").fill("Novice 5x5 — Renamed")
@@ -301,11 +362,22 @@ def run_journey() -> None:
             page.wait_for_timeout(300)
             save_shot(page, "05-active-workout.png")
 
-            # Test + Add Exercise modal opens and closes cleanly.
+            # Test + Add Exercise modal opens, inline Exercise Detail works, and closes cleanly.
             tid(page, "active-workout-add-exercise-button").click()
+            tid(page, "add-exercise-modal").wait_for(state="visible", timeout=8000)
+            tid_prefix(page, "add-exercise-info-").first.click()
+            tid(page, "exercise-detail-name").wait_for(state="visible", timeout=8000)
+            tid(page, "exercise-detail-back").click()
             tid(page, "add-exercise-modal").wait_for(state="visible", timeout=8000)
             tid(page, "add-exercise-modal-close").click()
             page.wait_for_timeout(200)
+
+            # Test mid-workout Exercise Detail navigation preserves active workout state.
+            tid_prefix(page, "active-exercise-detail-").first.click()
+            tid(page, "exercise-detail-name").wait_for(state="visible", timeout=10000)
+            tid(page, "exercise-detail-back").click()
+            tid(page, "active-workout-dock").wait_for(state="visible", timeout=10000)
+            tid(page, "rest-timer-display").wait_for(state="visible", timeout=10000)
 
             tid(page, "active-workout-finish-button").click()
             tid(page, "workout-summary-screen").wait_for(state="visible", timeout=10000)
@@ -351,6 +423,21 @@ def run_journey() -> None:
             tid(page, "history-set-weight-0-0").fill("160")
             tid(page, "history-detail-save-button").click()
             tid(page, "history-detail-saved-banner").wait_for(state="visible", timeout=10000)
+
+            # Verify populated Exercise Detail View personal history (FR-LIB-004).
+            tid(page, "history-exercise-detail-0").click()
+            tid(page, "exercise-detail-name").wait_for(state="visible", timeout=10000)
+            tid(page, "exercise-history-session-0").wait_for(state="visible", timeout=10000)
+            hist_session_0 = tid(page, "exercise-history-session-0").inner_text()
+            assert_true(
+                "160" in hist_session_0,
+                f"Expected updated set weight '160' in Exercise Detail history, got '{hist_session_0}'",
+            )
+            page.wait_for_timeout(250)
+            save_shot(page, "07b-exercise-detail-history.png")
+            tid(page, "exercise-detail-back").click()
+            tid(page, "history-detail-screen").wait_for(state="visible", timeout=10000)
+
             tid(page, "history-detail-back-button").click()
             tid(page, "history-screen").wait_for(state="visible", timeout=10000)
 
@@ -389,7 +476,7 @@ def run_journey() -> None:
             tid(page, "tab-routines").click()
             tid(page, "routines-list").wait_for(state="visible", timeout=10000)
             tid_prefix(page, "routine-menu-button-").first.click()
-            tid(page, "routines-options-modal").wait_for(state="visible", timeout=8000)
+            tid(page, "routines-options-dropdown").wait_for(state="visible", timeout=8000)
             tid(page, "routines-menu-delete-button").click()
             tid(page, "routines-delete-modal").wait_for(state="visible", timeout=8000)
             tid(page, "routines-delete-confirm").click()

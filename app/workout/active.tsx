@@ -52,6 +52,7 @@ import {
 import { getDynamicismColor, useTheme } from '../../src/theme';
 import {
   cancelPendingHaptics,
+  ExerciseDetailView,
   ExerciseMediaFrame,
   PrCelebration,
   PrimaryButton,
@@ -296,6 +297,36 @@ function SearchIcon({ color }: { readonly color: string }) {
     <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
       <Circle cx="11" cy="11" r="7" stroke={color} strokeWidth="2" />
       <Path d="M20 20L16.2 16.2" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function ChevronRightIcon({
+  color,
+  size = 16,
+}: {
+  readonly color: string;
+  readonly size?: number;
+}) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M9 6L15 12L9 18"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+function InfoCircleIcon({ color, size = 20 }: { readonly color: string; readonly size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.75" />
+      <Circle cx="12" cy="8" r="1" fill={color} />
+      <Path d="M12 11.5V16.5" stroke={color} strokeWidth="1.75" strokeLinecap="round" />
     </Svg>
   );
 }
@@ -660,6 +691,7 @@ interface ActiveExerciseCardProps {
   readonly onRevealRemoveRow: (setId: string) => void;
   readonly onDeleteSet: (sessionExerciseId: string, setId: string) => void;
   readonly onAddSet: (sessionExerciseId: string) => void;
+  readonly onOpenExerciseDetail: (exerciseId: string) => void;
 }
 
 const ActiveExerciseCard = memo(function ActiveExerciseCard({
@@ -681,6 +713,7 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
   onRevealRemoveRow,
   onDeleteSet,
   onAddSet,
+  onOpenExerciseDetail,
 }: ActiveExerciseCardProps) {
   const { theme } = useTheme();
   const { colors, typography, spacing, radius, accessibility } = theme;
@@ -697,12 +730,23 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
       style={{ gap: spacing.sm, paddingVertical: spacing.md }}
       testID={`exercise-card-${sessionExercise.id}`}
     >
-      <View style={[styles.exerciseHeader, { gap: spacing.md }]}>
+      <Pressable
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={`View details and history for ${exerciseName}`}
+        onPress={() => onOpenExerciseDetail(sessionExercise.exerciseId)}
+        style={({ pressed }) => [
+          styles.exerciseHeader,
+          { gap: spacing.md, opacity: pressed ? 0.72 : 1 },
+        ]}
+        testID={`active-exercise-detail-${sessionExercise.id}`}
+      >
         <ExerciseMediaFrame
           autoPlay
           exerciseName={exerciseName}
           frames={exercise?.mediaFrames ?? []}
           highlightPrimaryMuscle
+          interactive={false}
           showFrameDots={false}
           size={68}
           testID={`active-exercise-media-${sessionExercise.id}`}
@@ -722,7 +766,8 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
         >
           {exerciseName}
         </Text>
-      </View>
+        <ChevronRightIcon color={colors.icon.muted} />
+      </Pressable>
 
       <View
         style={[
@@ -936,6 +981,7 @@ export default function ActiveWorkoutScreen() {
   const [isFinishing, setIsFinishing] = useState(false);
 
   const [catalogVisible, setCatalogVisible] = useState(false);
+  const [inspectedExerciseId, setInspectedExerciseId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<readonly Exercise[]>([]);
   const [searching, setSearching] = useState(false);
@@ -1517,6 +1563,7 @@ export default function ActiveWorkoutScreen() {
   const handleSelectCatalogExercise = useCallback(
     (exercise: Exercise) => {
       setActionError(null);
+      setInspectedExerciseId(null);
       setCatalogVisible(false);
       setSearchQuery('');
       setExercisesById((prev) =>
@@ -1529,6 +1576,13 @@ export default function ActiveWorkoutScreen() {
       });
     },
     [addExercise],
+  );
+
+  const handleOpenExerciseDetail = useCallback(
+    (exerciseId: string) => {
+      router.push({ pathname: '/exercises/[id]', params: { id: exerciseId } });
+    },
+    [router],
   );
 
   const handleAdjustRest = useCallback(
@@ -2156,6 +2210,7 @@ export default function ActiveWorkoutScreen() {
                 exercise={exercisesById[sessionExercise.exerciseId]}
                 onAddSet={handleAddSet}
                 onDeleteSet={handleDeleteSet}
+                onOpenExerciseDetail={handleOpenExerciseDetail}
                 onRepsBlur={handleRepsBlur}
                 onRepsChange={handleRepsChange}
                 onRevealRemoveRow={handleRevealRemoveRow}
@@ -2485,7 +2540,10 @@ export default function ActiveWorkoutScreen() {
       {/* Add Exercise Catalog Search Modal (FR-LOG-006) */}
       <Modal
         animationType="slide"
-        onRequestClose={() => setCatalogVisible(false)}
+        onRequestClose={() => {
+          setInspectedExerciseId(null);
+          setCatalogVisible(false);
+        }}
         visible={catalogVisible}
       >
         <SafeAreaView
@@ -2493,179 +2551,224 @@ export default function ActiveWorkoutScreen() {
           style={[styles.screen, { backgroundColor: colors.bg.canvas }]}
           testID="add-exercise-modal"
         >
-          <View
-            style={[
-              styles.catalogHeader,
-              {
-                paddingHorizontal: spacing.layout.screenGutter,
-                paddingVertical: spacing.sm,
-                borderBottomColor: colors.border.hairline,
-                borderBottomWidth: borderWidth.hairline,
-                gap: spacing.sm,
-              },
-            ]}
-          >
-            <Text
-              accessibilityRole="header"
-              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-              style={{
-                flex: 1,
-                color: colors.text.primary,
-                fontSize: typography.scale.screenTitle.fontSize,
-                fontWeight: typography.scale.screenTitle.fontWeight,
-              }}
-            >
-              Add Exercise
-            </Text>
-            <Pressable
-              accessible
-              accessibilityRole="button"
-              accessibilityLabel="Close exercise picker"
-              onPress={() => setCatalogVisible(false)}
-              style={({ pressed }) => [
-                styles.cancelIconButton,
-                {
-                  minWidth: accessibility.minTouchTargetDp,
-                  minHeight: accessibility.minTouchTargetDp,
-                  borderRadius: radius.pill,
-                  backgroundColor: pressed ? colors.bg.surfaceElevated : 'transparent',
-                },
-              ]}
-              testID="add-exercise-modal-close"
-            >
-              <CloseIcon color={colors.text.primary} />
-            </Pressable>
-          </View>
-
-          <View
-            style={{
-              paddingHorizontal: spacing.layout.screenGutter,
-              paddingVertical: spacing.md,
-            }}
-          >
-            <View
-              style={[
-                styles.searchInputRow,
-                {
-                  backgroundColor: colors.bg.surfaceElevated,
-                  borderColor: colors.border.strong,
-                  borderWidth: borderWidth.hairline,
-                  borderRadius: radius.input,
-                  paddingHorizontal: spacing.md,
-                  minHeight: accessibility.minTouchTargetDp,
-                  gap: spacing.sm,
-                },
-              ]}
-            >
-              <SearchIcon color={colors.text.muted} />
-              <TextInput
-                accessibilityLabel="Search exercises"
-                autoCapitalize="none"
-                autoCorrect={false}
-                clearButtonMode="while-editing"
-                maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-                onChangeText={setSearchQuery}
-                placeholder="Search exercises…"
-                placeholderTextColor={colors.text.muted}
-                returnKeyType="search"
+          {inspectedExerciseId !== null ? (
+            <ExerciseDetailView
+              exerciseId={inspectedExerciseId}
+              onBack={() => setInspectedExerciseId(null)}
+            />
+          ) : (
+            <>
+              <View
                 style={[
-                  styles.searchInput,
+                  styles.catalogHeader,
                   {
-                    color: colors.text.primary,
-                    fontSize: typography.scale.body.fontSize,
-                    minHeight: accessibility.minTouchTargetPt,
+                    paddingHorizontal: spacing.layout.screenGutter,
+                    paddingVertical: spacing.sm,
+                    borderBottomColor: colors.border.hairline,
+                    borderBottomWidth: borderWidth.hairline,
+                    gap: spacing.sm,
                   },
                 ]}
-                testID="add-exercise-search-input"
-                value={searchQuery}
-              />
-            </View>
-          </View>
-
-          {searching ? (
-            <View style={styles.centerState}>
-              <ActivityIndicator color={colors.text.primary} size="small" />
-            </View>
-          ) : (
-            <FlatList
-              contentContainerStyle={{
-                paddingHorizontal: spacing.layout.screenGutter,
-                paddingBottom: spacing['2xl'],
-                gap: spacing.sm,
-              }}
-              data={searchResults}
-              keyboardShouldPersistTaps="handled"
-              keyExtractor={(item) => item.id}
-              ListEmptyComponent={
-                <View style={[styles.centerState, { paddingVertical: spacing['3xl'] }]}>
-                  <Text
-                    maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-                    style={{
-                      color: colors.text.secondary,
-                      fontSize: typography.scale.body.fontSize,
-                    }}
-                  >
-                    No matching exercises found.
-                  </Text>
-                </View>
-              }
-              renderItem={({ item }) => (
+              >
+                <Text
+                  accessibilityRole="header"
+                  maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                  style={{
+                    flex: 1,
+                    color: colors.text.primary,
+                    fontSize: typography.scale.screenTitle.fontSize,
+                    fontWeight: typography.scale.screenTitle.fontWeight,
+                  }}
+                >
+                  Add Exercise
+                </Text>
                 <Pressable
                   accessible
                   accessibilityRole="button"
-                  accessibilityLabel={`Add ${item.name} to workout`}
-                  onPress={() => handleSelectCatalogExercise(item)}
+                  accessibilityLabel="Close exercise picker"
+                  onPress={() => {
+                    setInspectedExerciseId(null);
+                    setCatalogVisible(false);
+                  }}
                   style={({ pressed }) => [
-                    styles.catalogRow,
+                    styles.cancelIconButton,
                     {
-                      backgroundColor: pressed ? colors.bg.surfaceElevated : colors.bg.surface,
-                      borderColor: colors.border.hairline,
-                      borderWidth: borderWidth.hairline,
-                      borderRadius: radius.card,
-                      padding: spacing.md,
-                      minHeight: 68,
-                      gap: spacing.md,
+                      minWidth: accessibility.minTouchTargetDp,
+                      minHeight: accessibility.minTouchTargetDp,
+                      borderRadius: radius.pill,
+                      backgroundColor: pressed ? colors.bg.surfaceElevated : 'transparent',
                     },
                   ]}
-                  testID={`add-exercise-option-${item.id}`}
+                  testID="add-exercise-modal-close"
                 >
-                  <ExerciseMediaFrame
-                    autoPlay={false}
-                    exerciseName={item.name}
-                    frames={item.mediaFrames}
-                    highlightPrimaryMuscle
-                    showFrameDots={false}
-                    size={56}
-                    testID={`catalog-media-${item.id}`}
-                    themeMode={mode}
-                  />
-                  <View style={styles.flex}>
-                    <Text
-                      maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-                      style={{
-                        color: colors.text.primary,
-                        fontSize: typography.scale.cardTitle.fontSize,
-                        fontWeight: typography.scale.cardTitle.fontWeight,
-                        lineHeight: typography.scale.cardTitle.lineHeight,
-                      }}
-                    >
-                      {item.name}
-                    </Text>
-                    <Text
-                      maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-                      style={{
-                        color: colors.text.secondary,
-                        fontSize: typography.scale.body.fontSize - 2,
-                        marginTop: 2,
-                      }}
-                    >
-                      {formatExerciseMeta(item)}
-                    </Text>
-                  </View>
-                  <PlusIcon color={colors.text.primary} size={18} />
+                  <CloseIcon color={colors.text.primary} />
                 </Pressable>
+              </View>
+
+              <View
+                style={{
+                  paddingHorizontal: spacing.layout.screenGutter,
+                  paddingVertical: spacing.md,
+                }}
+              >
+                <View
+                  style={[
+                    styles.searchInputRow,
+                    {
+                      backgroundColor: colors.bg.surfaceElevated,
+                      borderColor: colors.border.strong,
+                      borderWidth: borderWidth.hairline,
+                      borderRadius: radius.input,
+                      paddingHorizontal: spacing.md,
+                      minHeight: accessibility.minTouchTargetDp,
+                      gap: spacing.sm,
+                    },
+                  ]}
+                >
+                  <SearchIcon color={colors.text.muted} />
+                  <TextInput
+                    accessibilityLabel="Search exercises"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    clearButtonMode="while-editing"
+                    maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                    onChangeText={setSearchQuery}
+                    placeholder="Search exercises…"
+                    placeholderTextColor={colors.text.muted}
+                    returnKeyType="search"
+                    style={[
+                      styles.searchInput,
+                      {
+                        color: colors.text.primary,
+                        fontSize: typography.scale.body.fontSize,
+                        minHeight: accessibility.minTouchTargetPt,
+                      },
+                    ]}
+                    testID="add-exercise-search-input"
+                    value={searchQuery}
+                  />
+                </View>
+              </View>
+
+              {searching ? (
+                <View style={styles.centerState}>
+                  <ActivityIndicator color={colors.text.primary} size="small" />
+                </View>
+              ) : (
+                <FlatList
+                  contentContainerStyle={{
+                    paddingHorizontal: spacing.layout.screenGutter,
+                    paddingBottom: spacing['2xl'],
+                    gap: spacing.sm,
+                  }}
+                  data={searchResults}
+                  keyboardShouldPersistTaps="handled"
+                  keyExtractor={(item) => item.id}
+                  ListEmptyComponent={
+                    <View style={[styles.centerState, { paddingVertical: spacing['3xl'] }]}>
+                      <Text
+                        maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                        style={{
+                          color: colors.text.secondary,
+                          fontSize: typography.scale.body.fontSize,
+                        }}
+                      >
+                        No matching exercises found.
+                      </Text>
+                    </View>
+                  }
+                  renderItem={({ item }) => (
+                    <View
+                      style={[
+                        styles.catalogRow,
+                        {
+                          backgroundColor: colors.bg.surface,
+                          borderColor: colors.border.hairline,
+                          borderWidth: borderWidth.hairline,
+                          borderRadius: radius.card,
+                          minHeight: 68,
+                          overflow: 'hidden',
+                        },
+                      ]}
+                    >
+                      <Pressable
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel={`Add ${item.name} to workout`}
+                        onPress={() => handleSelectCatalogExercise(item)}
+                        style={({ pressed }) => [
+                          styles.catalogRowMain,
+                          {
+                            flex: 1,
+                            minWidth: 0,
+                            backgroundColor: pressed ? colors.bg.surfaceElevated : 'transparent',
+                            padding: spacing.md,
+                            minHeight: 68,
+                            gap: spacing.md,
+                          },
+                        ]}
+                        testID={`add-exercise-option-${item.id}`}
+                      >
+                        <ExerciseMediaFrame
+                          autoPlay={false}
+                          exerciseName={item.name}
+                          frames={item.mediaFrames}
+                          highlightPrimaryMuscle
+                          interactive={false}
+                          showFrameDots={false}
+                          size={56}
+                          testID={`catalog-media-${item.id}`}
+                          themeMode={mode}
+                        />
+                        <View style={styles.flex}>
+                          <Text
+                            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                            style={{
+                              color: colors.text.primary,
+                              fontSize: typography.scale.cardTitle.fontSize,
+                              fontWeight: typography.scale.cardTitle.fontWeight,
+                              lineHeight: typography.scale.cardTitle.lineHeight,
+                            }}
+                          >
+                            {item.name}
+                          </Text>
+                          <Text
+                            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                            style={{
+                              color: colors.text.secondary,
+                              fontSize: typography.scale.body.fontSize - 2,
+                              marginTop: 2,
+                            }}
+                          >
+                            {formatExerciseMeta(item)}
+                          </Text>
+                        </View>
+                        <PlusIcon color={colors.text.primary} size={18} />
+                      </Pressable>
+                      <Pressable
+                        accessible
+                        accessibilityRole="button"
+                        accessibilityLabel={`View details for ${item.name}`}
+                        onPress={() => setInspectedExerciseId(item.id)}
+                        style={({ pressed }) => [
+                          styles.cancelIconButton,
+                          {
+                            minWidth: accessibility.minTouchTargetDp,
+                            minHeight: accessibility.minTouchTargetDp,
+                            marginRight: spacing.xs,
+                            borderRadius: radius.pill,
+                            backgroundColor: pressed ? colors.bg.surfaceElevated : 'transparent',
+                          },
+                        ]}
+                        testID={`add-exercise-info-${item.id}`}
+                      >
+                        <InfoCircleIcon color={colors.icon.default} />
+                      </Pressable>
+                    </View>
+                  )}
+                />
               )}
-            />
+            </>
           )}
         </SafeAreaView>
       </Modal>
@@ -2903,6 +3006,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   catalogRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  catalogRowMain: {
     flexDirection: 'row',
     alignItems: 'center',
   },

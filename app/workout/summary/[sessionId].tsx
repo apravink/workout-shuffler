@@ -1050,13 +1050,16 @@ export default function WorkoutSummaryScreen() {
                 const isLast = index === earnedPrs.length - 1;
 
                 return (
-                  <View
+                  <Pressable
                     key={`${pr.sessionExerciseId}-${pr.setIndex}`}
                     accessible
-                    accessibilityRole="text"
-                    accessibilityLabel={`${exerciseName}, ${winningSetLabel}, ${deltaLabel}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${exerciseName}, ${winningSetLabel}, ${deltaLabel}. View details and history`}
+                    onPress={() =>
+                      router.push({ pathname: '/exercises/[id]', params: { id: pr.exerciseId } })
+                    }
                     testID={`summary-pr-row-${index}`}
-                    style={[
+                    style={({ pressed }) => [
                       styles.prRow,
                       {
                         paddingHorizontal: spacing.layout.cardPadding,
@@ -1064,6 +1067,7 @@ export default function WorkoutSummaryScreen() {
                         gap: spacing.md,
                         borderBottomColor: colors.border.hairline,
                         borderBottomWidth: isLast ? 0 : borderWidth.hairline,
+                        opacity: pressed ? 0.78 : 1,
                       },
                     ]}
                   >
@@ -1074,6 +1078,7 @@ export default function WorkoutSummaryScreen() {
                       autoPlay={false}
                       showFrameDots={false}
                       highlightPrimaryMuscle={false}
+                      interactive={false}
                       themeMode={mode}
                       testID={`summary-pr-media-${index}`}
                     />
@@ -1124,7 +1129,7 @@ export default function WorkoutSummaryScreen() {
                         {deltaLabel}
                       </Text>
                     </View>
-                  </View>
+                  </Pressable>
                 );
               })}
             </View>

@@ -17,8 +17,14 @@ appId: com.workoutshuffler.app
       id: 'routines-screen'
     timeout: 10000
 - tapOn:
-    id: 'routine-edit-button-.*'
+    id: 'routine-menu-button-.*'
     index: 0
+- extendedWaitUntil:
+    visible:
+      id: 'routines-options-dropdown'
+    timeout: 5000
+- tapOn:
+    id: 'routines-menu-edit-button'
 
 - extendedWaitUntil:
     visible:

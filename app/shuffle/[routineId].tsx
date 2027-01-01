@@ -128,6 +128,20 @@ function LockIcon({
   );
 }
 
+function ChevronRightIcon({ color }: { readonly color: string }) {
+  return (
+    <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M9 6L15 12L9 18"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
 interface IntensitySegmentedControlProps {
   readonly value: ShuffleIntensity;
   readonly disabled: boolean;
@@ -394,6 +408,7 @@ interface ShuffleDiffRowProps {
   readonly isLocked: boolean;
   readonly proposedExercise: Exercise | undefined;
   readonly originalExercise: Exercise | undefined;
+  readonly onOpenDetail: (exerciseId: string) => void;
   readonly onToggleLock: (slotId: string) => void;
 }
 
@@ -404,6 +419,7 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
   isLocked,
   proposedExercise,
   originalExercise,
+  onOpenDetail,
   onToggleLock,
 }: ShuffleDiffRowProps) {
   const { theme, mode } = useTheme();
@@ -458,109 +474,68 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
           },
         ]}
       >
-        <ExerciseMediaFrame
-          autoPlay
-          exerciseName={proposedName}
-          frames={proposedExercise?.mediaFrames ?? []}
-          highlightPrimaryMuscle
-          showFrameDots={false}
-          size={mediaSize}
-          testID={`shuffle-diff-media-${index}`}
-          themeMode={mode}
-        />
-
-        <View
+        <Pressable
           accessible
-          accessibilityLabel={rowA11yLabel}
-          onLayout={(evt) => {
-            const measured = Math.max(72, Math.min(96, Math.ceil(evt.nativeEvent.layout.height)));
-            setMediaSize((prev) => (Math.abs(measured - prev) >= 2 ? measured : prev));
-          }}
-          style={[styles.diffTextColumn, { gap: 2 }]}
+          accessibilityRole="button"
+          accessibilityLabel={`${rowA11yLabel}. View details and history`}
+          onPress={() => onOpenDetail(item.exerciseId)}
+          style={({ pressed }) => [
+            styles.diffDetailButton,
+            { gap: spacing.md, opacity: pressed ? 0.72 : 1 },
+          ]}
+          testID={`shuffle-diff-detail-${index}`}
         >
-          {isReplaced ? (
-            <Text
-              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-              style={{
-                color: colors.status.destructive,
-                textDecorationLine: 'line-through',
-                textDecorationColor: colors.status.destructive,
-                fontSize: 14,
-                fontWeight: '500',
-                lineHeight: 19,
-              }}
-              testID={`shuffle-diff-old-name-${index}`}
-            >
-              {originalName}
-            </Text>
-          ) : null}
+          <ExerciseMediaFrame
+            autoPlay
+            exerciseName={proposedName}
+            frames={proposedExercise?.mediaFrames ?? []}
+            highlightPrimaryMuscle
+            interactive={false}
+            showFrameDots={false}
+            size={mediaSize}
+            testID={`shuffle-diff-media-${index}`}
+            themeMode={mode}
+          />
 
-          <Text
-            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-            style={{
-              color: colors.text.primary,
-              fontSize: typography.scale.cardTitle.fontSize,
-              fontWeight: typography.scale.cardTitle.fontWeight,
-              lineHeight: typography.scale.cardTitle.lineHeight,
-              letterSpacing: typography.scale.cardTitle.letterSpacing,
+          <View
+            onLayout={(evt) => {
+              const measured = Math.max(72, Math.min(96, Math.ceil(evt.nativeEvent.layout.height)));
+              setMediaSize((prev) => (Math.abs(measured - prev) >= 2 ? measured : prev));
             }}
-            testID={`shuffle-diff-name-${index}`}
+            style={[styles.diffTextColumn, { gap: 2 }]}
           >
-            {proposedName}
-          </Text>
-
-          <View style={[styles.diffMetaRow, { gap: spacing.sm, marginTop: 2 }]}>
-            <Text
-              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-              style={{
-                color: colors.text.muted,
-                fontSize: 13,
-                fontWeight: '500',
-                lineHeight: 18,
-                fontVariant: ['tabular-nums'],
-              }}
-            >
-              {isReplaced ? prescription : `${prescription} · ${statusText}`}
-            </Text>
-
             {isReplaced ? (
-              <View
-                style={[
-                  styles.swappedPill,
-                  {
-                    backgroundColor: colors.accent.subtleBg,
-                    borderRadius: radius.pill,
-                    paddingHorizontal: spacing.sm,
-                    paddingVertical: 2,
-                    gap: 5,
-                  },
-                ]}
-                testID={`shuffle-diff-badge-${index}`}
+              <Text
+                maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                style={{
+                  color: colors.status.destructive,
+                  textDecorationLine: 'line-through',
+                  textDecorationColor: colors.status.destructive,
+                  fontSize: 14,
+                  fontWeight: '500',
+                  lineHeight: 19,
+                }}
+                testID={`shuffle-diff-old-name-${index}`}
               >
-                <View
-                  style={[
-                    styles.swappedDot,
-                    {
-                      backgroundColor: colors.accent.primary,
-                      borderRadius: radius.pill,
-                    },
-                  ]}
-                />
-                <Text
-                  maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
-                  style={{
-                    color: colors.accent.primary,
-                    fontSize: 12,
-                    fontWeight: '600',
-                    lineHeight: 16,
-                  }}
-                >
-                  Swapped
-                </Text>
-              </View>
+                {originalName}
+              </Text>
             ) : null}
 
-            {isReplaced && isLocked ? (
+            <Text
+              maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+              style={{
+                color: colors.text.primary,
+                fontSize: typography.scale.cardTitle.fontSize,
+                fontWeight: typography.scale.cardTitle.fontWeight,
+                lineHeight: typography.scale.cardTitle.lineHeight,
+                letterSpacing: typography.scale.cardTitle.letterSpacing,
+              }}
+              testID={`shuffle-diff-name-${index}`}
+            >
+              {proposedName}
+            </Text>
+
+            <View style={[styles.diffMetaRow, { gap: spacing.sm, marginTop: 2 }]}>
               <Text
                 maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
                 style={{
@@ -568,13 +543,67 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
                   fontSize: 13,
                   fontWeight: '500',
                   lineHeight: 18,
+                  fontVariant: ['tabular-nums'],
                 }}
               >
-                · Locked
+                {isReplaced ? prescription : `${prescription} · ${statusText}`}
               </Text>
-            ) : null}
+
+              {isReplaced ? (
+                <View
+                  style={[
+                    styles.swappedPill,
+                    {
+                      backgroundColor: colors.accent.subtleBg,
+                      borderRadius: radius.pill,
+                      paddingHorizontal: spacing.sm,
+                      paddingVertical: 2,
+                      gap: 5,
+                    },
+                  ]}
+                  testID={`shuffle-diff-badge-${index}`}
+                >
+                  <View
+                    style={[
+                      styles.swappedDot,
+                      {
+                        backgroundColor: colors.accent.primary,
+                        borderRadius: radius.pill,
+                      },
+                    ]}
+                  />
+                  <Text
+                    maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                    style={{
+                      color: colors.accent.primary,
+                      fontSize: 12,
+                      fontWeight: '600',
+                      lineHeight: 16,
+                    }}
+                  >
+                    Swapped
+                  </Text>
+                </View>
+              ) : null}
+
+              {isReplaced && isLocked ? (
+                <Text
+                  maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                  style={{
+                    color: colors.text.muted,
+                    fontSize: 13,
+                    fontWeight: '500',
+                    lineHeight: 18,
+                  }}
+                >
+                  · Locked
+                </Text>
+              ) : null}
+            </View>
           </View>
-        </View>
+
+          <ChevronRightIcon color={colors.icon.muted} />
+        </Pressable>
 
         <Pressable
           accessible
@@ -887,6 +916,13 @@ export default function ShuffleDiffScreen() {
     startShuffleSession,
   ]);
 
+  const handleOpenExerciseDetail = useCallback(
+    (exerciseId: string) => {
+      router.push({ pathname: '/exercises/[id]', params: { id: exerciseId } });
+    },
+    [router],
+  );
+
   const handleToggleLock = useCallback(
     (slotId: string) => {
       togglePreviewLock(slotId);
@@ -1118,6 +1154,7 @@ export default function ShuffleDiffScreen() {
                     index={index}
                     isLocked={lockedSet.has(item.slotId)}
                     item={item}
+                    onOpenDetail={handleOpenExerciseDetail}
                     onToggleLock={handleToggleLock}
                     originalExercise={change ? exercisesById[change.originalExerciseId] : undefined}
                     proposedExercise={exercisesById[item.exerciseId]}
@@ -1247,6 +1284,12 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  diffDetailButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minWidth: 0,
   },
   diffTextColumn: {
     flex: 1,
