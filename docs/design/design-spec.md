@@ -1,9 +1,9 @@
 # Design Specification — Workout Shuffler (`DES-001`)
 
 **Theme**: **B1 — Stealth + Surgical Emerald**  
-**Status**: Theme Kit `v1.1.0` — 7 Updated `P0` Static Mocks Ready for Review (`DES-002` tracks PR animations)  
+**Status**: **Approved Baseline — Theme Kit `v1.1.0`, Real Vendored SVGs Embedded in v2 Mocks, `DES-002` Option B Locked** *(Open `P0` asset tasks: [`DES-003`](svg-missing-exercises-task.md) & [`DES-004`](svg-muscle-highlights-task.md))*  
 **Machine-Readable Tokens**: [`docs/design/tokens.json`](tokens.json) (`$schemaVersion: "1.1.0"`)  
-**Requirements & Task References**: [`docs/BRD.md`](../BRD.md) (`v1.4.0`, `DES-001`, `DES-002`, `NFR-A11Y-001`–`004`) · [`docs/design/pr-animations-task.md`](pr-animations-task.md) (`DES-002`)
+**Requirements & Task References**: [`docs/BRD.md`](../BRD.md) (`v1.4.0`, `DES-001`–`004`, `NFR-A11Y-001`–`004`) · [`docs/design/pr-animations-task.md`](pr-animations-task.md) (`DES-002`, **Approved — Option B**) · [`docs/design/svg-missing-exercises-task.md`](svg-missing-exercises-task.md) (`DES-003`, Open `P0`) · [`docs/design/svg-muscle-highlights-task.md`](svg-muscle-highlights-task.md) (`DES-004`, Open `P0`)
 
 ---
 
@@ -29,7 +29,7 @@ Workout Shuffler uses a **Minimalist / Utilitarian** athletic aesthetic tuned fo
 | `shuffleSwappedMarker` — Thin `3px` vertical left accent stripe and `Swapped` dot denoting replaced exercises in Shuffle Diff Preview | Exercise names, routine headers, subtitles, `+ Add Set`, `+ Add Exercise`, `Cancel`, `FINISH`, `-15s`/`+15s`/`Skip`, filter chips |
 | `shuffleButtonBorder` — Crisp `1–1.5px` emerald outline on `Shuffle` and `Shuffle Again` pills across Dashboard, Routines, Routine Editor, and Shuffle Diff Preview | **Set-row backgrounds** (never tint an entire set row green or orange), bottom tab chrome, inactive icons, card borders (except PR spotlight card) |
 | `lockedExerciseIcon` — Filled emerald closed padlock for locked exercises in Routine Editor and Shuffle Diff Preview | **Unlocked** padlock icons (remain monochrome open padlock outlines using `icon.muted` / `text.muted`) |
-| `prHighlight` — Prominent PR cues: subtle emerald `PR` badge/sparkle beside a PR-beating set checkmark in Active Workout and emerald-bordered PR spotlight card on Completion Summary (animation selection tracked in `DES-002`) | Secondary outlined pills (`Cancel`, `FINISH`, `+ Add Exercise`), history metadata, template read-only tags |
+| `prHighlight` — Prominent PR cues: subtle emerald `PR` badge/sparkle beside a PR-beating set checkmark in Active Workout and emerald-bordered PR spotlight card on Completion Summary (locked to `DES-002` **Option B**; implementation pending under `04-workout-logging`) | Secondary outlined pills (`Cancel`, `FINISH`, `+ Add Exercise`), history metadata, template read-only tags |
 
 **Semantic Status Exceptions (Strictly Scoped — NOT General Accent Colors)**:
 - **Caution Orange (`status.caution`)**: `#F97316` Dark / `#B9430B` Light (with `onCaution` foreground and `cautionSubtleBg` whisper-subtle pill tint only; never full row fill). Reserved strictly for **low-Dynamicism warning states (`score < 50`)** — e.g., numeric `AVG DYNAMICISM` on Dashboard or a stale routine's Dynamicism score on Routines (`44` on `Leg Day A`).
@@ -142,10 +142,10 @@ All UI components MUST consume typed tokens derived from [`tokens.json`](tokens.
    - **Zero per-pair rationale prose** and **zero per-slot re-roll/revert** in `P0`.
    - Docked bottom bar: monochrome outlined `Cancel` · dark-fill emerald-bordered `Shuffle Again` (`1–1.5px accent.primary`) · stark primary `Accept`.
 6. **Active Workout Logger & Unified Sticky Bottom Dock** (`FR-LOG-002`, `FR-LOG-003`, `FR-LOG-006`):
-   - **5-column tabular set grid**: Card with exercise title, **`SET | BEST | LB | REPS | ✓`** `microLabel` header (NO set-type selector), tight `48 dp` min-height rows, `tabular-nums` inputs, and trailing circular checkmark (`Checkbox-Only Highlight`: `icon.muted` ring unchecked → filled `accent.primary` circle with `accent.onPrimary` checkmark when logged; **zero full-row tint fill**). Logging a set that beats `BEST` triggers a subtle emerald `PR` cue beside the checkmark (`prHighlight`; animation selection tracked in `DES-002`). Subtle `+ Add Set` lives inside the card bottom; `+ Add Exercise` outlined pill sits beneath the exercise stack with an open canvas gap above the sticky dock.
+   - **5-column tabular set grid**: Card with exercise title, **`SET | BEST | LB | REPS | ✓`** `microLabel` header (NO set-type selector), tight `48 dp` min-height rows, `tabular-nums` inputs, and trailing circular checkmark (`Checkbox-Only Highlight`: `icon.muted` ring unchecked → filled `accent.primary` circle with `accent.onPrimary` checkmark when logged; **zero full-row tint fill**). Logging a set that beats `BEST` triggers a subtle emerald `PR` cue beside the checkmark (`prHighlight`; locked to `DES-002` **Option B**, implementation pending under `04-workout-logging`). Subtle `+ Add Set` lives inside the card bottom; `+ Add Exercise` outlined pill sits beneath the exercise stack with an open canvas gap above the sticky dock.
    - **Unified Sticky Bottom Dock**: Full-width `bg.surfaceElevated` footer pinned flush to the bottom safe area (`1px border.strong` top border), housing the inline rest timer (**`REST 01:15`** with `-15s`, `+15s`, `Skip` pills) directly above a `1px border.hairline` divider and the `PAUSE` (stark primary) | `FINISH` (monochrome outlined) action row.
 7. **Workout Completion Summary & History** (`FR-LOG-005`, `FR-DYN-005`):
-   - **Prominent PR Spotlight Card**: `bg.surface` card with crisp `1.5px accent.primary` border and subtle emerald trophy/sparkle cue (`prHighlight`; animation selection tracked in `DES-002`) listing PRs earned in the session directly below the 3-col summary tray (`DURATION`, `VOLUME`, `DYNAMICISM`) and **above** the full-width stark primary `Done` pill and `RECENT HISTORY` list.
+   - **Prominent PR Spotlight Card**: `bg.surface` card with crisp `1.5px accent.primary` border and subtle emerald trophy/sparkle cue (`prHighlight`; locked to `DES-002` **Option B**, implementation pending under `04-workout-logging`) listing PRs earned in the session directly below the 3-col summary tray (`DURATION`, `VOLUME`, `DYNAMICISM`) and **above** the full-width stark primary `Done` pill and `RECENT HISTORY` list.
 8. **Bottom Tab Navigation**: Docked edge-to-edge monochrome tab bar (`Dashboard | Routines | History | Settings`). Active tab uses `text.primary`; inactive tabs use `text.muted`. No emerald highlight on tab icons.
 
 ---
@@ -157,7 +157,7 @@ All UI components MUST consume typed tokens derived from [`tokens.json`](tokens.
 - Verify contrast and `testID` / `accessibilityLabel` / `accessibilityRole` (`NFR-A11Y-003`) on every interactive control.
 - Keep `>= 48dp` hit targets (via container height or `hitSlop`) on checkboxes, locks, rest controls, and `+` buttons.
 - Preserve `fontVariant: ["tabular-nums"]` on all numerical readouts and timers.
-- Respect OS `Reduce Motion` on PR hit and celebration animations (tracked in `DES-002`).
+- Respect OS `Reduce Motion` on PR hit and celebration animations (`DES-002` **Option B** static fallback; implementation pending under `04-workout-logging`).
 
 ### Don't
 - **NEVER** hardcode raw `#hex` or `rgba(...)` color strings inside React Native screen or component files.
@@ -174,20 +174,21 @@ All UI components MUST consume typed tokens derived from [`tokens.json`](tokens.
 
 ## 8. Reference `P0` Screen Mocks (`docs/design/mocks/`)
 
-**Confirmed Mock Decisions (`v1.1.0`)**:
+**Confirmed Mock Decisions (`v1.1.0` — v2 Real Vendored SVGs & `DES-002` Locked)**:
 1. **Routines & Starter Templates**: Split into two dedicated screens — [`mocks/02-routines.png`](mocks/02-routines.png) (user routines only, no `Templates` tab or inline templates) and [`mocks/02b-starter-templates.png`](mocks/02b-starter-templates.png) (opened from `+ New`).
-2. **Completion Summary & History**: Single combined mock ([`mocks/06-summary-history.png`](mocks/06-summary-history.png)) with prominent PR spotlight card (`DES-002`).
+2. **Completion Summary & History**: Single combined mock ([`mocks/06-summary-history.png`](mocks/06-summary-history.png)) with prominent PR spotlight card (`DES-002` **Option B**).
 3. **Active Workout Rest Timer**: Unified sticky bottom dock housing `REST 01:15 -15s +15s Skip` directly above `PAUSE | FINISH` ([`mocks/05-active-workout.png`](mocks/05-active-workout.png)).
-4. **PR Celebrations**: Motion/celebration direction tracked separately in [`docs/design/pr-animations-task.md`](pr-animations-task.md) (`DES-002`).
+4. **PR Celebrations**: Locked to **`DES-002` Option B — Trophy Stamp + Particle/Confetti Micro-Burst** (strict B1 palette, `2027-01-01`; implementation pending under `04-workout-logging`) — see [`docs/design/pr-animations-task.md`](pr-animations-task.md).
+5. **Real Vendored SVG Artwork (v2 Mocks)**: `03-routine-editor.png`, `04-shuffle-diff.png`, `05-active-workout.png`, and `06-summary-history.png` embed real vendored `assets/exercises/*.svg` artwork (`barbell_bench_press`, `incline_db_bench`, `overhead_tricep_ext`, `landmine_press`, `cable_lateral_raise`). Remaining media gaps and primary-muscle highlights are tracked as open `P0` tasks in [`DES-003`](svg-missing-exercises-task.md) and [`DES-004`](svg-muscle-highlights-task.md).
 
-| File | Screen | Covered `FR-*` IDs | Surgical Emerald (`#22C55E`) / Status Touchpoints |
+| File | Screen | Covered `FR-*` IDs | Surgical Emerald (`#22C55E`) / Status Touchpoints & Embedded v2 SVG Assets |
 | --- | --- | --- | --- |
 | [`mocks/01-dashboard.png`](mocks/01-dashboard.png) | Dashboard | `FR-DYN-001`, `FR-DYN-002` | Weekly Streak completed days (`M/W/F/S`), rolled-in numeric `AVG DYNAMICISM` (`84` + icon, no full-width bar card), and `Shuffle` pill borders on all routine cards |
 | [`mocks/02-routines.png`](mocks/02-routines.png) | Routines (simplified, no `Templates` tab) | `FR-RTN-004` | Emerald Dynamicism scores (`86`, `82`), **Caution Orange (`#F97316`)** low-Dynamicism score (`44` on `Leg Day A`), and emerald-bordered `Shuffle` pills; stark white `+ New` pill |
 | [`mocks/02b-starter-templates.png`](mocks/02b-starter-templates.png) | Starter Templates (`+ New` flow) | `FR-RTN-001` | None (pure monochrome `Create Blank Routine` + read-only filter chips + bundled starter template cards) |
-| [`mocks/03-routine-editor.png`](mocks/03-routine-editor.png) | Routine Editor | `FR-RTN-002`, `FR-RTN-005`, `FR-SHF-003` | Filled emerald closed padlock on locked exercise (monochrome open lock on unlocked) and emerald-bordered `Shuffle` pill; `48×48` exercise motion thumbnails + unshuffled session counts |
-| [`mocks/04-shuffle-diff.png`](mocks/04-shuffle-diff.png) | Shuffle Whole-Workout Diff Preview | `FR-SHF-001`–`006` | `3px` emerald left stripe + `Swapped` dot on changed rows, filled emerald lock on locked row, emerald-bordered `Shuffle Again` pill; **Semantic Red (`#EF4444`)** strikethrough on replaced exercise names (zero per-pair rationale prose) |
-| [`mocks/05-active-workout.png`](mocks/05-active-workout.png) | Active Workout Logger (sticky rest + controls dock) | `FR-LOG-001`–`006` | Filled progress segments (`3 / 6`), `DYNAMICISM` icon + `86`, completed set checkmark circles (checkbox-only highlight), and subtle emerald `PR` cue beside set 2 (`DES-002`) |
-| [`mocks/06-summary-history.png`](mocks/06-summary-history.png) | Workout Completion Summary & History (combined) | `FR-LOG-005`, `FR-DYN-005` | Session Dynamicism (`86`), emerald-bordered prominent PR spotlight card with sparkle/trophy cue (`DES-002`) above `Done` pill, and past-session micro-scores (`87`, `82`) |
+| [`mocks/03-routine-editor.png`](mocks/03-routine-editor.png) | Routine Editor (v2 SVG) | `FR-RTN-002`, `FR-RTN-005`, `FR-SHF-003` | Filled emerald closed padlock on locked exercise (monochrome open lock on unlocked) and emerald-bordered `Shuffle` pill; `48×48` real vendored `assets/exercises/*.svg` thumbnails (`barbell_bench_press`, `incline_db_bench`, `overhead_tricep_ext`) + unshuffled session counts |
+| [`mocks/04-shuffle-diff.png`](mocks/04-shuffle-diff.png) | Shuffle Whole-Workout Diff Preview (v2 SVG) | `FR-SHF-001`–`006` | `3px` emerald left stripe + `Swapped` dot on changed rows, filled emerald lock on locked row, emerald-bordered `Shuffle Again` pill; **Semantic Red (`#EF4444`)** strikethrough on replaced exercise names (zero per-pair rationale prose); real vendored `assets/exercises/*.svg` thumbnails (`barbell_bench_press`, `incline_db_bench`, `landmine_press`, `cable_lateral_raise`) |
+| [`mocks/05-active-workout.png`](mocks/05-active-workout.png) | Active Workout Logger (v2 SVG, sticky rest + controls dock) | `FR-LOG-001`–`006` | Filled progress segments (`3 / 6`), `DYNAMICISM` icon + `86`, completed set checkmark circles (checkbox-only highlight), subtle emerald `PR` cue beside set 2 (`DES-002` **Option B**; impl. pending), and real vendored `assets/exercises/*.svg` thumbnail (`incline_db_bench`) |
+| [`mocks/06-summary-history.png`](mocks/06-summary-history.png) | Workout Completion Summary & History (v2 SVG, combined) | `FR-LOG-005`, `FR-DYN-005` | Session Dynamicism (`86`), emerald-bordered prominent PR spotlight card with sparkle/trophy cue (`DES-002` **Option B**; impl. pending) above `Done` pill, real vendored `assets/exercises/*.svg` thumbnails (`incline_db_bench`, `landmine_press`), and past-session micro-scores (`87`, `82`) |
 
 *Note: On `05-active-workout.png`, the scrollable exercise card and `+ Add Exercise` pill sit above an open black canvas gap separating them from the unified sticky bottom dock (`REST 01:15 -15s +15s Skip` directly above `PAUSE | FINISH`).*

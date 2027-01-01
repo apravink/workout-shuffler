@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Workout Shuffler",
+    "slug": "workout-shuffler",
+    "scheme": "workout-shuffler",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.workoutshuffler.app",
+      "infoPlist": {
+        "MinimumOSVersion": "15.0"
+      }
+    },
+    "android": {
+      "package": "com.workoutshuffler.app"
+    },
+    "plugins": ["expo-router"]
+  }
+}

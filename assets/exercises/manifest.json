@@ -1,0 +1,2699 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogSize": 97,
+  "coveredCount": 95,
+  "missingCount": 2,
+  "missingSlugs": [
+    "safety_bar_squat",
+    "trap_bar_carry"
+  ],
+  "totalMediaFiles": 270,
+  "totalBytes": 7035388,
+  "exercises": {
+    "ab_wheel_rollout": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "ab-wheel",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "ab_wheel_rollout/frame-1.svg",
+          "format": "svg",
+          "bytes": 14716
+        },
+        {
+          "frameIndex": 2,
+          "path": "ab_wheel_rollout/frame-2.svg",
+          "format": "svg",
+          "bytes": 13568
+        },
+        {
+          "frameIndex": 3,
+          "path": "ab_wheel_rollout/frame-3.svg",
+          "format": "svg",
+          "bytes": 11265
+        }
+      ]
+    },
+    "arnold_press": {
+      "group": "s_swap",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "arnold-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "arnold_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 19415
+        },
+        {
+          "frameIndex": 2,
+          "path": "arnold_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 25191
+        },
+        {
+          "frameIndex": 3,
+          "path": "arnold_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 54799
+        }
+      ]
+    },
+    "assisted_pull_up": {
+      "group": "s_swap",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "assisted-pull-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "assisted_pull_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 27405
+        },
+        {
+          "frameIndex": 2,
+          "path": "assisted_pull_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 73808
+        },
+        {
+          "frameIndex": 3,
+          "path": "assisted_pull_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 76949
+        }
+      ]
+    },
+    "back_extension": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "back-extension",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "back_extension/frame-1.svg",
+          "format": "svg",
+          "bytes": 10622
+        },
+        {
+          "frameIndex": 2,
+          "path": "back_extension/frame-2.svg",
+          "format": "svg",
+          "bytes": 10297
+        },
+        {
+          "frameIndex": 3,
+          "path": "back_extension/frame-3.svg",
+          "format": "svg",
+          "bytes": 8458
+        }
+      ]
+    },
+    "band_pull_apart": {
+      "group": "s_swap",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "band-pull-apart",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "band_pull_apart/frame-1.svg",
+          "format": "svg",
+          "bytes": 16379
+        },
+        {
+          "frameIndex": 2,
+          "path": "band_pull_apart/frame-2.svg",
+          "format": "svg",
+          "bytes": 27476
+        },
+        {
+          "frameIndex": 3,
+          "path": "band_pull_apart/frame-3.svg",
+          "format": "svg",
+          "bytes": 42488
+        }
+      ]
+    },
+    "barbell_back_squat": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_back_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 14978
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_back_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 19206
+        },
+        {
+          "frameIndex": 3,
+          "path": "barbell_back_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 14427
+        }
+      ]
+    },
+    "barbell_bench_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "bench-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_bench_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 20294
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_bench_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 47484
+        },
+        {
+          "frameIndex": 3,
+          "path": "barbell_bench_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 20688
+        }
+      ]
+    },
+    "barbell_bent_over_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "barbell-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_bent_over_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 13717
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_bent_over_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 14553
+        },
+        {
+          "frameIndex": 3,
+          "path": "barbell_bent_over_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 14381
+        }
+      ]
+    },
+    "barbell_curl": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "everkinetic",
+      "upstreamId": "0211",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": true,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 12719
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 11917
+        }
+      ]
+    },
+    "barbell_front_squat": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "front-squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_front_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 14212
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_front_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 14518
+        },
+        {
+          "frameIndex": 3,
+          "path": "barbell_front_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 13451
+        }
+      ]
+    },
+    "barbell_hip_thrust": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "hip-thrust",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "barbell_hip_thrust/frame-1.svg",
+          "format": "svg",
+          "bytes": 20952
+        },
+        {
+          "frameIndex": 2,
+          "path": "barbell_hip_thrust/frame-2.svg",
+          "format": "svg",
+          "bytes": 53046
+        },
+        {
+          "frameIndex": 3,
+          "path": "barbell_hip_thrust/frame-3.svg",
+          "format": "svg",
+          "bytes": 18596
+        }
+      ]
+    },
+    "bodyweight_reverse_lunge": {
+      "group": "u_mvp",
+      "pattern": "lunge",
+      "source": "workout_guide",
+      "upstreamId": "reverse-lunge",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "bodyweight_reverse_lunge/frame-1.svg",
+          "format": "svg",
+          "bytes": 15822
+        },
+        {
+          "frameIndex": 2,
+          "path": "bodyweight_reverse_lunge/frame-2.svg",
+          "format": "svg",
+          "bytes": 15546
+        },
+        {
+          "frameIndex": 3,
+          "path": "bodyweight_reverse_lunge/frame-3.svg",
+          "format": "svg",
+          "bytes": 15864
+        }
+      ]
+    },
+    "bulgarian_split_squat": {
+      "group": "u_mvp",
+      "pattern": "lunge",
+      "source": "workout_guide",
+      "upstreamId": "bulgarian-split-squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "bulgarian_split_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 18571
+        },
+        {
+          "frameIndex": 2,
+          "path": "bulgarian_split_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 24368
+        },
+        {
+          "frameIndex": 3,
+          "path": "bulgarian_split_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 40711
+        }
+      ]
+    },
+    "cable_chest_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "repdb",
+      "upstreamId": "cable-chest-press",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_chest_press/frame-1.webp",
+          "format": "webp",
+          "bytes": 19758
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_chest_press/frame-2.webp",
+          "format": "webp",
+          "bytes": 19914
+        }
+      ]
+    },
+    "cable_crunch": {
+      "group": "s_swap",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "cable-crunch",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_crunch/frame-1.svg",
+          "format": "svg",
+          "bytes": 8159
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_crunch/frame-2.svg",
+          "format": "svg",
+          "bytes": 46270
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_crunch/frame-3.svg",
+          "format": "svg",
+          "bytes": 11765
+        }
+      ]
+    },
+    "cable_face_pull": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "face-pull",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_face_pull/frame-1.svg",
+          "format": "svg",
+          "bytes": 31401
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_face_pull/frame-2.svg",
+          "format": "svg",
+          "bytes": 61721
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_face_pull/frame-3.svg",
+          "format": "svg",
+          "bytes": 81231
+        }
+      ]
+    },
+    "cable_fly": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "cable-fly",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_fly/frame-1.svg",
+          "format": "svg",
+          "bytes": 14322
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_fly/frame-2.svg",
+          "format": "svg",
+          "bytes": 22764
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_fly/frame-3.svg",
+          "format": "svg",
+          "bytes": 13953
+        }
+      ]
+    },
+    "cable_lateral_raise": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "cable-lateral-raise",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_lateral_raise/frame-1.svg",
+          "format": "svg",
+          "bytes": 19499
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_lateral_raise/frame-2.svg",
+          "format": "svg",
+          "bytes": 38411
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_lateral_raise/frame-3.svg",
+          "format": "svg",
+          "bytes": 68315
+        }
+      ]
+    },
+    "cable_pull_through": {
+      "group": "s_swap",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "cable-pull-through",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_pull_through/frame-1.svg",
+          "format": "svg",
+          "bytes": 23709
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_pull_through/frame-2.svg",
+          "format": "svg",
+          "bytes": 55013
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_pull_through/frame-3.svg",
+          "format": "svg",
+          "bytes": 60264
+        }
+      ]
+    },
+    "cable_woodchopper": {
+      "group": "s_swap",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "cable-woodchop",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "cable_woodchopper/frame-1.svg",
+          "format": "svg",
+          "bytes": 29836
+        },
+        {
+          "frameIndex": 2,
+          "path": "cable_woodchopper/frame-2.svg",
+          "format": "svg",
+          "bytes": 35759
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_woodchopper/frame-3.svg",
+          "format": "svg",
+          "bytes": 90914
+        }
+      ]
+    },
+    "chest_supported_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "chest-supported-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "chest_supported_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 27097
+        },
+        {
+          "frameIndex": 2,
+          "path": "chest_supported_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 104152
+        },
+        {
+          "frameIndex": 3,
+          "path": "chest_supported_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 34047
+        }
+      ]
+    },
+    "chin_up": {
+      "group": "u_mvp",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "chin-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "chin_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 11213
+        },
+        {
+          "frameIndex": 2,
+          "path": "chin_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 11800
+        },
+        {
+          "frameIndex": 3,
+          "path": "chin_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 14262
+        }
+      ]
+    },
+    "close_grip_bench": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "close-grip-bench-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "close_grip_bench/frame-1.svg",
+          "format": "svg",
+          "bytes": 15990
+        },
+        {
+          "frameIndex": 2,
+          "path": "close_grip_bench/frame-2.svg",
+          "format": "svg",
+          "bytes": 22050
+        },
+        {
+          "frameIndex": 3,
+          "path": "close_grip_bench/frame-3.svg",
+          "format": "svg",
+          "bytes": 15561
+        }
+      ]
+    },
+    "conventional_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "conventional_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 11493
+        },
+        {
+          "frameIndex": 2,
+          "path": "conventional_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 14841
+        },
+        {
+          "frameIndex": 3,
+          "path": "conventional_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 12315
+        }
+      ]
+    },
+    "db_bench_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "dumbbell-bench-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_bench_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 16878
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_bench_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 22834
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_bench_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 17842
+        }
+      ]
+    },
+    "db_curl": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "bicep-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 13078
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 14438
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 17083
+        }
+      ]
+    },
+    "db_lateral_raise": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "lateral-raise",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_lateral_raise/frame-1.svg",
+          "format": "svg",
+          "bytes": 14906
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_lateral_raise/frame-2.svg",
+          "format": "svg",
+          "bytes": 20058
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_lateral_raise/frame-3.svg",
+          "format": "svg",
+          "bytes": 14707
+        }
+      ]
+    },
+    "db_romanian_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "dumbbell-romanian-deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_romanian_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 16790
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_romanian_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 13344
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_romanian_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 19303
+        }
+      ]
+    },
+    "db_shoulder_press": {
+      "group": "u_mvp",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "seated-dumbbell-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_shoulder_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 23640
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_shoulder_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 54722
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_shoulder_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 56885
+        }
+      ]
+    },
+    "db_shrug": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "dumbbell-shrug",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "db_shrug/frame-1.svg",
+          "format": "svg",
+          "bytes": 16773
+        },
+        {
+          "frameIndex": 2,
+          "path": "db_shrug/frame-2.svg",
+          "format": "svg",
+          "bytes": 18667
+        },
+        {
+          "frameIndex": 3,
+          "path": "db_shrug/frame-3.svg",
+          "format": "svg",
+          "bytes": 16844
+        }
+      ]
+    },
+    "dead_bug": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "dead-bug",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "dead_bug/frame-1.svg",
+          "format": "svg",
+          "bytes": 13704
+        },
+        {
+          "frameIndex": 2,
+          "path": "dead_bug/frame-2.svg",
+          "format": "svg",
+          "bytes": 18480
+        },
+        {
+          "frameIndex": 3,
+          "path": "dead_bug/frame-3.svg",
+          "format": "svg",
+          "bytes": 21359
+        }
+      ]
+    },
+    "deficit_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "deficit_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 11493
+        },
+        {
+          "frameIndex": 2,
+          "path": "deficit_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 14841
+        },
+        {
+          "frameIndex": 3,
+          "path": "deficit_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 12315
+        }
+      ]
+    },
+    "dip": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "dip",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "dip/frame-1.svg",
+          "format": "svg",
+          "bytes": 15092
+        },
+        {
+          "frameIndex": 2,
+          "path": "dip/frame-2.svg",
+          "format": "svg",
+          "bytes": 12391
+        },
+        {
+          "frameIndex": 3,
+          "path": "dip/frame-3.svg",
+          "format": "svg",
+          "bytes": 13963
+        }
+      ]
+    },
+    "farmers_carry": {
+      "group": "u_mvp",
+      "pattern": "carry",
+      "source": "workout_guide",
+      "upstreamId": "farmer-carry",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "farmers_carry/frame-1.svg",
+          "format": "svg",
+          "bytes": 17835
+        },
+        {
+          "frameIndex": 2,
+          "path": "farmers_carry/frame-2.svg",
+          "format": "svg",
+          "bytes": 47506
+        },
+        {
+          "frameIndex": 3,
+          "path": "farmers_carry/frame-3.svg",
+          "format": "svg",
+          "bytes": 69047
+        }
+      ]
+    },
+    "floor_press": {
+      "group": "s_swap",
+      "pattern": "horizontal_push",
+      "source": "everkinetic",
+      "upstreamId": "0070",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": true,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "floor_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 7939
+        },
+        {
+          "frameIndex": 2,
+          "path": "floor_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 7958
+        }
+      ]
+    },
+    "goblet_squat": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "goblet-squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "goblet_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 14251
+        },
+        {
+          "frameIndex": 2,
+          "path": "goblet_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 29578
+        },
+        {
+          "frameIndex": 3,
+          "path": "goblet_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 14777
+        }
+      ]
+    },
+    "good_morning": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "good-morning",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "good_morning/frame-1.svg",
+          "format": "svg",
+          "bytes": 11168
+        },
+        {
+          "frameIndex": 2,
+          "path": "good_morning/frame-2.svg",
+          "format": "svg",
+          "bytes": 12339
+        },
+        {
+          "frameIndex": 3,
+          "path": "good_morning/frame-3.svg",
+          "format": "svg",
+          "bytes": 13709
+        }
+      ]
+    },
+    "hack_squat": {
+      "group": "s_swap",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "hack-squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "hack_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 12567
+        },
+        {
+          "frameIndex": 2,
+          "path": "hack_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 22516
+        },
+        {
+          "frameIndex": 3,
+          "path": "hack_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 13803
+        }
+      ]
+    },
+    "half_kneeling_landmine_press": {
+      "group": "s_swap",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "landmine-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "half_kneeling_landmine_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 18291
+        },
+        {
+          "frameIndex": 2,
+          "path": "half_kneeling_landmine_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 66400
+        },
+        {
+          "frameIndex": 3,
+          "path": "half_kneeling_landmine_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 33541
+        }
+      ]
+    },
+    "hammer_curl": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "hammer-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "hammer_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 13430
+        },
+        {
+          "frameIndex": 2,
+          "path": "hammer_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 17602
+        },
+        {
+          "frameIndex": 3,
+          "path": "hammer_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 16130
+        }
+      ]
+    },
+    "hang_power_clean": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "repdb",
+      "upstreamId": "hang-power-clean",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "hang_power_clean/frame-1.webp",
+          "format": "webp",
+          "bytes": 11364
+        },
+        {
+          "frameIndex": 2,
+          "path": "hang_power_clean/frame-2.webp",
+          "format": "webp",
+          "bytes": 9902
+        }
+      ]
+    },
+    "hanging_leg_raise": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "hanging-leg-raise",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "hanging_leg_raise/frame-1.svg",
+          "format": "svg",
+          "bytes": 20062
+        },
+        {
+          "frameIndex": 2,
+          "path": "hanging_leg_raise/frame-2.svg",
+          "format": "svg",
+          "bytes": 89395
+        },
+        {
+          "frameIndex": 3,
+          "path": "hanging_leg_raise/frame-3.svg",
+          "format": "svg",
+          "bytes": 22173
+        }
+      ]
+    },
+    "high_bar_pause_squat": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "squat",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "high_bar_pause_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 14978
+        },
+        {
+          "frameIndex": 2,
+          "path": "high_bar_pause_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 19206
+        },
+        {
+          "frameIndex": 3,
+          "path": "high_bar_pause_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 14427
+        }
+      ]
+    },
+    "incline_barbell_bench": {
+      "group": "s_swap",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "incline-bench-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "incline_barbell_bench/frame-1.svg",
+          "format": "svg",
+          "bytes": 18971
+        },
+        {
+          "frameIndex": 2,
+          "path": "incline_barbell_bench/frame-2.svg",
+          "format": "svg",
+          "bytes": 46829
+        },
+        {
+          "frameIndex": 3,
+          "path": "incline_barbell_bench/frame-3.svg",
+          "format": "svg",
+          "bytes": 19522
+        }
+      ]
+    },
+    "incline_db_bench": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "incline-dumbbell-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "incline_db_bench/frame-1.svg",
+          "format": "svg",
+          "bytes": 15476
+        },
+        {
+          "frameIndex": 2,
+          "path": "incline_db_bench/frame-2.svg",
+          "format": "svg",
+          "bytes": 18021
+        },
+        {
+          "frameIndex": 3,
+          "path": "incline_db_bench/frame-3.svg",
+          "format": "svg",
+          "bytes": 17674
+        }
+      ]
+    },
+    "incline_db_curl": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "incline-dumbbell-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "incline_db_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 12466
+        },
+        {
+          "frameIndex": 2,
+          "path": "incline_db_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 14119
+        },
+        {
+          "frameIndex": 3,
+          "path": "incline_db_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 15956
+        }
+      ]
+    },
+    "inverted_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "inverted-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "inverted_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 14780
+        },
+        {
+          "frameIndex": 2,
+          "path": "inverted_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 16714
+        },
+        {
+          "frameIndex": 3,
+          "path": "inverted_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 14737
+        }
+      ]
+    },
+    "kb_rack_carry": {
+      "group": "s_swap",
+      "pattern": "carry",
+      "source": "repdb",
+      "upstreamId": "kettlebell-rack-hold",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "kb_rack_carry/frame-1.webp",
+          "format": "webp",
+          "bytes": 10330
+        }
+      ]
+    },
+    "kettlebell_swing": {
+      "group": "s_swap",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "kettlebell-swing",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "kettlebell_swing/frame-1.svg",
+          "format": "svg",
+          "bytes": 15206
+        },
+        {
+          "frameIndex": 2,
+          "path": "kettlebell_swing/frame-2.svg",
+          "format": "svg",
+          "bytes": 15886
+        },
+        {
+          "frameIndex": 3,
+          "path": "kettlebell_swing/frame-3.svg",
+          "format": "svg",
+          "bytes": 14336
+        }
+      ]
+    },
+    "landmine_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "landmine-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "landmine_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 18291
+        },
+        {
+          "frameIndex": 2,
+          "path": "landmine_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 66400
+        },
+        {
+          "frameIndex": 3,
+          "path": "landmine_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 33541
+        }
+      ]
+    },
+    "lat_pulldown": {
+      "group": "u_mvp",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "lat-pulldown",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "lat_pulldown/frame-1.svg",
+          "format": "svg",
+          "bytes": 12780
+        },
+        {
+          "frameIndex": 2,
+          "path": "lat_pulldown/frame-2.svg",
+          "format": "svg",
+          "bytes": 14269
+        },
+        {
+          "frameIndex": 3,
+          "path": "lat_pulldown/frame-3.svg",
+          "format": "svg",
+          "bytes": 14989
+        }
+      ]
+    },
+    "leg_extension": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "leg-extension",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "leg_extension/frame-1.svg",
+          "format": "svg",
+          "bytes": 15047
+        },
+        {
+          "frameIndex": 2,
+          "path": "leg_extension/frame-2.svg",
+          "format": "svg",
+          "bytes": 16447
+        },
+        {
+          "frameIndex": 3,
+          "path": "leg_extension/frame-3.svg",
+          "format": "svg",
+          "bytes": 14622
+        }
+      ]
+    },
+    "leg_press": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "workout_guide",
+      "upstreamId": "leg-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "leg_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 15454
+        },
+        {
+          "frameIndex": 2,
+          "path": "leg_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 14999
+        },
+        {
+          "frameIndex": 3,
+          "path": "leg_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 14666
+        }
+      ]
+    },
+    "lying_leg_curl": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "lying-leg-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "lying_leg_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 12457
+        },
+        {
+          "frameIndex": 2,
+          "path": "lying_leg_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 14603
+        },
+        {
+          "frameIndex": 3,
+          "path": "lying_leg_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 14048
+        }
+      ]
+    },
+    "machine_chest_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "machine-chest-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "machine_chest_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 15851
+        },
+        {
+          "frameIndex": 2,
+          "path": "machine_chest_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 23770
+        },
+        {
+          "frameIndex": 3,
+          "path": "machine_chest_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 16779
+        }
+      ]
+    },
+    "machine_row": {
+      "group": "s_swap",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "machine-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "machine_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 33660
+        },
+        {
+          "frameIndex": 2,
+          "path": "machine_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 68908
+        },
+        {
+          "frameIndex": 3,
+          "path": "machine_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 47505
+        }
+      ]
+    },
+    "machine_shoulder_press": {
+      "group": "s_swap",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "machine-shoulder-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "machine_shoulder_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 40600
+        },
+        {
+          "frameIndex": 2,
+          "path": "machine_shoulder_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 60834
+        },
+        {
+          "frameIndex": 3,
+          "path": "machine_shoulder_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 77852
+        }
+      ]
+    },
+    "med_ball_rotational_slam": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "repdb",
+      "upstreamId": "medicine-ball-slam",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "med_ball_rotational_slam/frame-1.webp",
+          "format": "webp",
+          "bytes": 11084
+        },
+        {
+          "frameIndex": 2,
+          "path": "med_ball_rotational_slam/frame-2.webp",
+          "format": "webp",
+          "bytes": 15000
+        }
+      ]
+    },
+    "med_ball_slam": {
+      "group": "s_swap",
+      "pattern": "core",
+      "source": "repdb",
+      "upstreamId": "medicine-ball-slam",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "med_ball_slam/frame-1.webp",
+          "format": "webp",
+          "bytes": 11084
+        },
+        {
+          "frameIndex": 2,
+          "path": "med_ball_slam/frame-2.webp",
+          "format": "webp",
+          "bytes": 15000
+        }
+      ]
+    },
+    "neutral_grip_pulldown": {
+      "group": "s_swap",
+      "pattern": "vertical_pull",
+      "source": "everkinetic",
+      "upstreamId": "0096",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": true,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "neutral_grip_pulldown/frame-1.svg",
+          "format": "svg",
+          "bytes": 9577
+        },
+        {
+          "frameIndex": 2,
+          "path": "neutral_grip_pulldown/frame-2.svg",
+          "format": "svg",
+          "bytes": 8091
+        }
+      ]
+    },
+    "nordic_hamstring_curl": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "nordic-hamstring-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "nordic_hamstring_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 18426
+        },
+        {
+          "frameIndex": 2,
+          "path": "nordic_hamstring_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 34689
+        },
+        {
+          "frameIndex": 3,
+          "path": "nordic_hamstring_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 71057
+        }
+      ]
+    },
+    "overhead_press": {
+      "group": "u_mvp",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "overhead-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "overhead_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 19211
+        },
+        {
+          "frameIndex": 2,
+          "path": "overhead_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 20622
+        },
+        {
+          "frameIndex": 3,
+          "path": "overhead_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 26721
+        }
+      ]
+    },
+    "overhead_tricep_ext": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "overhead-tricep-extension",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "overhead_tricep_ext/frame-1.svg",
+          "format": "svg",
+          "bytes": 20629
+        },
+        {
+          "frameIndex": 2,
+          "path": "overhead_tricep_ext/frame-2.svg",
+          "format": "svg",
+          "bytes": 41371
+        },
+        {
+          "frameIndex": 3,
+          "path": "overhead_tricep_ext/frame-3.svg",
+          "format": "svg",
+          "bytes": 67930
+        }
+      ]
+    },
+    "pallof_press": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "pallof-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "pallof_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 30822
+        },
+        {
+          "frameIndex": 2,
+          "path": "pallof_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 62129
+        },
+        {
+          "frameIndex": 3,
+          "path": "pallof_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 55340
+        }
+      ]
+    },
+    "pause_bench_press": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "bench-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "pause_bench_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 20294
+        },
+        {
+          "frameIndex": 2,
+          "path": "pause_bench_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 47484
+        },
+        {
+          "frameIndex": 3,
+          "path": "pause_bench_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 20688
+        }
+      ]
+    },
+    "pec_deck": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "pec-deck",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "pec_deck/frame-1.svg",
+          "format": "svg",
+          "bytes": 35377
+        },
+        {
+          "frameIndex": 2,
+          "path": "pec_deck/frame-2.svg",
+          "format": "svg",
+          "bytes": 71305
+        },
+        {
+          "frameIndex": 3,
+          "path": "pec_deck/frame-3.svg",
+          "format": "svg",
+          "bytes": 67583
+        }
+      ]
+    },
+    "pendlay_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "pendlay-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "pendlay_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 17613
+        },
+        {
+          "frameIndex": 2,
+          "path": "pendlay_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 18207
+        },
+        {
+          "frameIndex": 3,
+          "path": "pendlay_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 41419
+        }
+      ]
+    },
+    "plank": {
+      "group": "u_mvp",
+      "pattern": "core",
+      "source": "workout_guide",
+      "upstreamId": "plank",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "plank/frame-1.svg",
+          "format": "svg",
+          "bytes": 12483
+        },
+        {
+          "frameIndex": 2,
+          "path": "plank/frame-2.svg",
+          "format": "svg",
+          "bytes": 21517
+        },
+        {
+          "frameIndex": 3,
+          "path": "plank/frame-3.svg",
+          "format": "svg",
+          "bytes": 14665
+        }
+      ]
+    },
+    "pull_up": {
+      "group": "u_mvp",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "pull-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "pull_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 12974
+        },
+        {
+          "frameIndex": 2,
+          "path": "pull_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 13580
+        },
+        {
+          "frameIndex": 3,
+          "path": "pull_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 14655
+        }
+      ]
+    },
+    "push_press": {
+      "group": "u_mvp",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "push-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "push_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 20046
+        },
+        {
+          "frameIndex": 2,
+          "path": "push_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 74316
+        },
+        {
+          "frameIndex": 3,
+          "path": "push_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 51110
+        }
+      ]
+    },
+    "push_up": {
+      "group": "u_mvp",
+      "pattern": "horizontal_push",
+      "source": "workout_guide",
+      "upstreamId": "push-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "push_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 12615
+        },
+        {
+          "frameIndex": 2,
+          "path": "push_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 12212
+        },
+        {
+          "frameIndex": 3,
+          "path": "push_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 10808
+        }
+      ]
+    },
+    "rear_delt_fly": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "rear-delt-fly",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "rear_delt_fly/frame-1.svg",
+          "format": "svg",
+          "bytes": 18588
+        },
+        {
+          "frameIndex": 2,
+          "path": "rear_delt_fly/frame-2.svg",
+          "format": "svg",
+          "bytes": 19056
+        },
+        {
+          "frameIndex": 3,
+          "path": "rear_delt_fly/frame-3.svg",
+          "format": "svg",
+          "bytes": 20455
+        }
+      ]
+    },
+    "reverse_lunge": {
+      "group": "s_swap",
+      "pattern": "lunge",
+      "source": "workout_guide",
+      "upstreamId": "reverse-lunge",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "reverse_lunge/frame-1.svg",
+          "format": "svg",
+          "bytes": 15822
+        },
+        {
+          "frameIndex": 2,
+          "path": "reverse_lunge/frame-2.svg",
+          "format": "svg",
+          "bytes": 15546
+        },
+        {
+          "frameIndex": 3,
+          "path": "reverse_lunge/frame-3.svg",
+          "format": "svg",
+          "bytes": 15864
+        }
+      ]
+    },
+    "reverse_pec_deck": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "reverse-pec-deck",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "reverse_pec_deck/frame-1.svg",
+          "format": "svg",
+          "bytes": 28550
+        },
+        {
+          "frameIndex": 2,
+          "path": "reverse_pec_deck/frame-2.svg",
+          "format": "svg",
+          "bytes": 112370
+        },
+        {
+          "frameIndex": 3,
+          "path": "reverse_pec_deck/frame-3.svg",
+          "format": "svg",
+          "bytes": 113598
+        }
+      ]
+    },
+    "romanian_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "romanian-deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "romanian_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 11965
+        },
+        {
+          "frameIndex": 2,
+          "path": "romanian_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 10369
+        },
+        {
+          "frameIndex": 3,
+          "path": "romanian_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 12063
+        }
+      ]
+    },
+    "safety_bar_squat": {
+      "group": "s_swap",
+      "pattern": "squat",
+      "source": null,
+      "upstreamId": null,
+      "license": null,
+      "matchQuality": "missing",
+      "modified": false,
+      "frames": []
+    },
+    "seated_cable_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "seated-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "seated_cable_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 12359
+        },
+        {
+          "frameIndex": 2,
+          "path": "seated_cable_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 10566
+        },
+        {
+          "frameIndex": 3,
+          "path": "seated_cable_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 14051
+        }
+      ]
+    },
+    "seated_calf_raise": {
+      "group": "s_swap",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "seated-calf-raise",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "seated_calf_raise/frame-1.svg",
+          "format": "svg",
+          "bytes": 13624
+        },
+        {
+          "frameIndex": 2,
+          "path": "seated_calf_raise/frame-2.svg",
+          "format": "svg",
+          "bytes": 14051
+        },
+        {
+          "frameIndex": 3,
+          "path": "seated_calf_raise/frame-3.svg",
+          "format": "svg",
+          "bytes": 14191
+        }
+      ]
+    },
+    "seated_leg_curl": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "seated-leg-curl",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "seated_leg_curl/frame-1.svg",
+          "format": "svg",
+          "bytes": 15379
+        },
+        {
+          "frameIndex": 2,
+          "path": "seated_leg_curl/frame-2.svg",
+          "format": "svg",
+          "bytes": 24472
+        },
+        {
+          "frameIndex": 3,
+          "path": "seated_leg_curl/frame-3.svg",
+          "format": "svg",
+          "bytes": 16193
+        }
+      ]
+    },
+    "single_arm_db_row": {
+      "group": "u_mvp",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "one-arm-dumbbell-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "single_arm_db_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 19510
+        },
+        {
+          "frameIndex": 2,
+          "path": "single_arm_db_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 20446
+        },
+        {
+          "frameIndex": 3,
+          "path": "single_arm_db_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 18119
+        }
+      ]
+    },
+    "single_leg_rdl": {
+      "group": "s_swap",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "single-leg-romanian-deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "single_leg_rdl/frame-1.svg",
+          "format": "svg",
+          "bytes": 14854
+        },
+        {
+          "frameIndex": 2,
+          "path": "single_leg_rdl/frame-2.svg",
+          "format": "svg",
+          "bytes": 75195
+        },
+        {
+          "frameIndex": 3,
+          "path": "single_leg_rdl/frame-3.svg",
+          "format": "svg",
+          "bytes": 62242
+        }
+      ]
+    },
+    "skull_crusher": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "skull-crusher",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "skull_crusher/frame-1.svg",
+          "format": "svg",
+          "bytes": 15979
+        },
+        {
+          "frameIndex": 2,
+          "path": "skull_crusher/frame-2.svg",
+          "format": "svg",
+          "bytes": 17864
+        },
+        {
+          "frameIndex": 3,
+          "path": "skull_crusher/frame-3.svg",
+          "format": "svg",
+          "bytes": 17302
+        }
+      ]
+    },
+    "standing_calf_raise": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "standing-calf-raise",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "standing_calf_raise/frame-1.svg",
+          "format": "svg",
+          "bytes": 17508
+        },
+        {
+          "frameIndex": 2,
+          "path": "standing_calf_raise/frame-2.svg",
+          "format": "svg",
+          "bytes": 39245
+        },
+        {
+          "frameIndex": 3,
+          "path": "standing_calf_raise/frame-3.svg",
+          "format": "svg",
+          "bytes": 15742
+        }
+      ]
+    },
+    "standing_db_press": {
+      "group": "u_mvp",
+      "pattern": "vertical_push",
+      "source": "workout_guide",
+      "upstreamId": "standing-dumbbell-press",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "standing_db_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 18052
+        },
+        {
+          "frameIndex": 2,
+          "path": "standing_db_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 34096
+        },
+        {
+          "frameIndex": 3,
+          "path": "standing_db_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 23905
+        }
+      ]
+    },
+    "step_up": {
+      "group": "s_swap",
+      "pattern": "lunge",
+      "source": "workout_guide",
+      "upstreamId": "step-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "step_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 13995
+        },
+        {
+          "frameIndex": 2,
+          "path": "step_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 18488
+        },
+        {
+          "frameIndex": 3,
+          "path": "step_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 14978
+        }
+      ]
+    },
+    "stiff_leg_deadlift": {
+      "group": "s_swap",
+      "pattern": "hinge",
+      "source": "repdb",
+      "upstreamId": "stiff-leg-deadlift",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "stiff_leg_deadlift/frame-1.webp",
+          "format": "webp",
+          "bytes": 15724
+        },
+        {
+          "frameIndex": 2,
+          "path": "stiff_leg_deadlift/frame-2.webp",
+          "format": "webp",
+          "bytes": 15534
+        }
+      ]
+    },
+    "straight_arm_pulldown": {
+      "group": "s_swap",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "straight-arm-pulldown",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "straight_arm_pulldown/frame-1.svg",
+          "format": "svg",
+          "bytes": 11474
+        },
+        {
+          "frameIndex": 2,
+          "path": "straight_arm_pulldown/frame-2.svg",
+          "format": "svg",
+          "bytes": 11278
+        },
+        {
+          "frameIndex": 3,
+          "path": "straight_arm_pulldown/frame-3.svg",
+          "format": "svg",
+          "bytes": 13528
+        }
+      ]
+    },
+    "suitcase_carry": {
+      "group": "u_mvp",
+      "pattern": "carry",
+      "source": "repdb",
+      "upstreamId": "suitcase-carry",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "suitcase_carry/frame-1.webp",
+          "format": "webp",
+          "bytes": 13922
+        }
+      ]
+    },
+    "sumo_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "sumo-deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "sumo_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 21939
+        },
+        {
+          "frameIndex": 2,
+          "path": "sumo_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 82253
+        },
+        {
+          "frameIndex": 3,
+          "path": "sumo_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 117877
+        }
+      ]
+    },
+    "t_bar_row": {
+      "group": "s_swap",
+      "pattern": "horizontal_pull",
+      "source": "workout_guide",
+      "upstreamId": "t-bar-row",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "t_bar_row/frame-1.svg",
+          "format": "svg",
+          "bytes": 20635
+        },
+        {
+          "frameIndex": 2,
+          "path": "t_bar_row/frame-2.svg",
+          "format": "svg",
+          "bytes": 21302
+        },
+        {
+          "frameIndex": 3,
+          "path": "t_bar_row/frame-3.svg",
+          "format": "svg",
+          "bytes": 21471
+        }
+      ]
+    },
+    "trap_bar_carry": {
+      "group": "s_swap",
+      "pattern": "carry",
+      "source": null,
+      "upstreamId": null,
+      "license": null,
+      "matchQuality": "missing",
+      "modified": false,
+      "frames": []
+    },
+    "trap_bar_deadlift": {
+      "group": "u_mvp",
+      "pattern": "hinge",
+      "source": "workout_guide",
+      "upstreamId": "trap-bar-deadlift",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "trap_bar_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 22436
+        },
+        {
+          "frameIndex": 2,
+          "path": "trap_bar_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 85001
+        },
+        {
+          "frameIndex": 3,
+          "path": "trap_bar_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 110620
+        }
+      ]
+    },
+    "tricep_rope_pushdown": {
+      "group": "u_mvp",
+      "pattern": "isolation",
+      "source": "workout_guide",
+      "upstreamId": "rope-tricep-pushdown",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "tricep_rope_pushdown/frame-1.svg",
+          "format": "svg",
+          "bytes": 15091
+        },
+        {
+          "frameIndex": 2,
+          "path": "tricep_rope_pushdown/frame-2.svg",
+          "format": "svg",
+          "bytes": 13731
+        },
+        {
+          "frameIndex": 3,
+          "path": "tricep_rope_pushdown/frame-3.svg",
+          "format": "svg",
+          "bytes": 12922
+        }
+      ]
+    },
+    "walking_lunge": {
+      "group": "s_swap",
+      "pattern": "lunge",
+      "source": "workout_guide",
+      "upstreamId": "walking-lunge",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "walking_lunge/frame-1.svg",
+          "format": "svg",
+          "bytes": 15975
+        },
+        {
+          "frameIndex": 2,
+          "path": "walking_lunge/frame-2.svg",
+          "format": "svg",
+          "bytes": 14173
+        },
+        {
+          "frameIndex": 3,
+          "path": "walking_lunge/frame-3.svg",
+          "format": "svg",
+          "bytes": 16520
+        }
+      ]
+    },
+    "weighted_pull_up": {
+      "group": "u_mvp",
+      "pattern": "vertical_pull",
+      "source": "workout_guide",
+      "upstreamId": "weighted-pull-up",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "weighted_pull_up/frame-1.svg",
+          "format": "svg",
+          "bytes": 24138
+        },
+        {
+          "frameIndex": 2,
+          "path": "weighted_pull_up/frame-2.svg",
+          "format": "svg",
+          "bytes": 47916
+        },
+        {
+          "frameIndex": 3,
+          "path": "weighted_pull_up/frame-3.svg",
+          "format": "svg",
+          "bytes": 23740
+        }
+      ]
+    },
+    "zercher_carry": {
+      "group": "s_swap",
+      "pattern": "carry",
+      "source": "repdb",
+      "upstreamId": "barbell-zercher-hold",
+      "license": "RepDB Free Tier License v1.0",
+      "matchQuality": "close",
+      "modified": false,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "zercher_carry/frame-1.webp",
+          "format": "webp",
+          "bytes": 14190
+        }
+      ]
+    },
+    "zercher_squat": {
+      "group": "u_mvp",
+      "pattern": "squat",
+      "source": "everkinetic",
+      "upstreamId": "0161",
+      "license": "CC BY-SA 4.0",
+      "matchQuality": "exact",
+      "modified": true,
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "zercher_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 9852
+        },
+        {
+          "frameIndex": 2,
+          "path": "zercher_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 11385
+        }
+      ]
+    }
+  }
+}

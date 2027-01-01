@@ -1,16 +1,17 @@
 # Personal Record Animation & Celebration Task Tracker (`DES-002`)
 
 **Deliverable ID**: `DES-002`  
-**Status**: `OPEN — Pending Design Decision (Blocks PR celebration polish in 04-workout-logging)`  
+**Status**: **`APPROVED — Option B (Trophy Stamp + Particle/Confetti Micro-Burst)`** *(approved `2027-01-01`; implementation pending under `04-workout-logging`)*  
 **Theme Kit Reference**: `B1 — Stealth + Surgical Emerald` (Theme Kit `v1.1.0` — [`tokens.json`](tokens.json), [`design-spec.md`](design-spec.md))  
 **Date Opened**: `2027-01-01`  
-**Owner**: Product Owner (sign-off) · Frontend Engineering (`04-workout-logging`)
+**Date Approved**: `2027-01-01`  
+**Owner**: Product Owner (sign-off complete) · Frontend Engineering (`04-workout-logging`, implementation pending)
 
 ---
 
 ## 1. Purpose & Linked Traceability
 
-This tracker documents the open design decision (`OD-08`) governing **Personal Record (PR) celebration motion, haptics, and accessible fallbacks** before UI polish proceeds in `04-workout-logging`. Basic static PR detection and visual placeholders defined in `DES-001` mocks are NOT blocked from architectural scaffolding, **but final PR celebration animation code in `04-workout-logging` is blocked until the Product Owner completes Section 8 Sign-Off.**
+This tracker records the **approved design decision (`OD-08` — Option B, approved `2027-01-01`)** governing **Personal Record (PR) celebration motion, haptics, and accessible fallbacks** for `04-workout-logging`. Product Owner sign-off in Section 8 is complete; **PR celebration code implementation remains pending under `04-workout-logging`.**
 
 | Linked ID | Role / Constraint |
 | --- | --- |
@@ -26,6 +27,18 @@ This tracker documents the open design decision (`OD-08`) governing **Personal R
 | `NFR-A11Y-004` | Dynamic Type / OS font scaling up to **`150%`** without clipping **plus OS `Reduce Motion` static fallback**. |
 
 **Theme Token Discipline**: UI implementations MUST reference typed theme tokens generated from [`tokens.json`](tokens.json) (`accent.primary`, `accent.onPrimary`, `accent.subtleBg`, `bg.surface`, `bg.surfaceElevated`, `border.hairline`, `text.primary`, `text.secondary`, `text.muted`) — **zero hardcoded hex literals** and **zero multi-hue neon rainbows**. Note the Theme Kit `v1.1.0` `prHighlight` role sits inside the `accentBudget` (`maxChromaticAccents: 1`, `maxAccentScreenCoveragePct: 10`).
+
+### 1.1 Locked Decision Summary (`2027-01-01`)
+
+| Decision Dimension | Locked Requirement |
+| --- | --- |
+| **Approved Direction** | **Option B — Trophy Stamp + Particle/Confetti Micro-Burst** for both **Track A** (`FR-LOG-002`) and **Track B** (`FR-LOG-005`) |
+| **Strict B1 Palette** | **Surgical Emerald** (`#22C55E` Dark / `#147538` Light via `accent.primary`) + **silver/white monochrome particles** (`text.primary`, `text.muted`) **only** — **zero neon, rainbow, or gold confetti**; peak coverage stays inside `accentBudget <= 10%` |
+| **Asset & Size Budget (`NFR-PERF-005`)** | Lightweight **Lottie JSON** (`~15–60 KB` vector asset, `~0.4–1.5 MB` native runtime; preferred) **or** **Skia** programmatic GPU particles (`~3–6 MB` native runtime delta) — both stay well within the **`<= 150 MB`** `P0` install-size cap (final library selection confirmed during `04-workout-logging`) |
+| **Performance Budget (`NFR-PERF-004`)** | **`>= 60fps`** UI-thread animation budget with particle caps (`<= 24` Track A / `<= 60` Track B), `<= 50ms` set check-off response, and full animation cleanup on unmount/backgrounding |
+| **Haptics (`expo-haptics`)** | Progressive **`<= 3`-pulse crescendo (`< 300 ms`)** per §5 (iOS 3+ PRs: `Impact(Medium)` → `Impact(Heavy)` → `Notification(Success)`; Android distinct 2-pulse ceiling; silent no-op when disabled/unavailable/in CI) |
+| **Accessibility (`NFR-A11Y-003`/`004`)** | OS **`Reduce Motion`** static fallback (skip overshoot & particles; immediate crisp `★ PR` badge / Spotlight Card at `opacity: 1`), deduplicated `accessibilityLiveRegion="polite"` / `AccessibilityInfo.announceForAccessibility(...)` announcements, and `150%` Dynamic Type wrapping |
+| **Implementation Status** | **Pending** under `04-workout-logging` (design sign-off complete; animation code not yet implemented) |
 
 ---
 
@@ -60,7 +73,7 @@ Track A and Track B MAY select the **same** option or a **paired** combination (
 - **Strengths**: Zero added assets, rock-solid `60–120 fps` on iOS and Android API 26+, purest B1 stealth aesthetic, smallest maintenance surface.
 - **Trade-offs**: Subtle celebratory energy on Track B — may feel understated to users expecting a bigger payoff after hitting a multi-PR session.
 
-### Option B — Trophy Stamp + Particle / Confetti Micro-Burst
+### Option B — Trophy Stamp + Particle / Confetti Micro-Burst *(Approved — `2027-01-01`)*
 *Stack*: **Sub-variant B1**: `lottie-react-native` (`~15–60 KB` vector JSON assets) · **Sub-variant B2**: `@shopify/react-native-skia` (programmatic GPU particles)
 
 - **Track A (In-Session)**: Mini star/stamp pop beside the checkmark accompanied by `8–12` tiny emerald + white/silver radial sparks (`accent.primary`, `text.primary`, `text.muted`) radiating outward for ~550 ms and vanishing cleanly without spilling across numeric inputs.
@@ -132,7 +145,7 @@ Detect via `useReducedMotion()` (`react-native-reanimated`) / `AccessibilityInfo
 Before merging final PR celebration polish in `04-workout-logging`, specs and tests MUST cover:
 1. **Uncheck → Re-check spam prevention**: Fire Track A only on a qualifying `false → true` transition; debounce rapid toggles.
 2. **Multiple PRs on the same exercise in one session**: If set 2 beats `BEST` and set 3 beats set 2, Track A fires cleanly for the new peak on set 3; Track B displays each distinct PR cleanly without duplicate rows for the same superseded set.
-3. **Cold-start baseline (`0` prior sessions)**: Confirm whether the very first logged set ever performed on an exercise counts as a silent baseline or fires PR celebration (open checkbox in §8).
+3. **Cold-start baseline (`0` prior sessions)**: Confirm whether the very first logged set ever performed on an exercise counts as a silent baseline or fires PR celebration (confirmed in §8: silent baseline default; finalize edge-case tests in `04-workout-logging`).
 4. **Unit-switch invariance (`FR-DAT-002`)**: Evaluate PRs exclusively against canonical `weightKg` so toggling `kg ↔ lb` never triggers phantom PR animations.
 5. **Lifecycle cleanup**: Cancel active worklets, timers, and Lottie frames on unmount, modal close, or app backgrounding; zero JS-thread leaks.
 6. **Test coverage**: Unit tests for PR detection thresholds; Component tests verifying both standard and `Reduce Motion` static rendering + `testID`/`accessibilityLiveRegion`; manual/profiling `>= 60fps` check on mid-tier Android/iOS; CI build-size check confirming `<= 150 MB` (`NFR-PERF-005`).
@@ -141,20 +154,21 @@ Before merging final PR celebration polish in `04-workout-logging`, specs and te
 
 ## 8. Product Owner Sign-Off Checklist
 
-Complete all items to transition `DES-002` from `OPEN` to `APPROVED` and unblock PR celebration polish in `04-workout-logging`:
+All items completed on **`2027-01-01`**. `DES-002` is **`APPROVED — Option B (Trophy Stamp + Particle/Confetti Micro-Burst)`** *(implementation pending under `04-workout-logging`)*:
 
-- [ ] **Track A Selection (In-Session PR Hit, `FR-LOG-002`)**: Select one: `Option A` / `Option B (Lottie)` / `Option B (Skia)` / `Option C` / `Paired (A + C)`.
-- [ ] **Track B Selection (Completion Summary Showcase, `FR-LOG-005`)**: Select one: `Option A` / `Option B (Lottie <= 60 KB)` / `Option B (Skia)` / `Option C`.
-- [ ] **Cold-Start Baseline Rule**: Confirm whether the first-ever logged session of an exercise sets a silent `BEST` baseline (`recommended — avoids false PR spam on Day 1`) or triggers PR animations.
-- [ ] **Haptic Policy**: Confirm `expo-haptics` mapping in §5 (including multi-PR crescendo cap of `<= 3` pulses) and whether to expose a Settings mute toggle or follow OS haptics only.
-- [ ] **B1 Restraint Confirmation**: Confirm **zero** rainbow/gold/multi-hue confetti; any burst/accent strictly uses `accent.primary` + monochrome `text.primary`/`text.muted` within `accentBudget <= 10%`.
-- [ ] **Accessibility & `Reduce Motion` Sign-Off**: Confirm static fallback behavior (§6), `accessibilityLiveRegion` copy, and `150%` Dynamic Type wrapping.
-- [ ] **Install-Size Approval**: Confirm any new native library choice (`lottie-react-native` vs. `@shopify/react-native-skia`) stays inside `NFR-PERF-005 <= 150 MB`.
-- [ ] **Spec Unblock**: Authorize updating `OD-08` in [`docs/BRD.md`](../BRD.md) and finalizing animation requirements in `specs/04-workout-logging/spec.md` + `test-plan.md`.
+- [x] **Track A Selection (In-Session PR Hit, `FR-LOG-002`)**: **`Option B`** — Trophy Stamp + Particle/Confetti Micro-Burst (Lottie JSON `~15–60 KB` preferred or Skia particles; strict B1 palette).
+- [x] **Track B Selection (Completion Summary Showcase, `FR-LOG-005`)**: **`Option B`** — Trophy Stamp + Particle/Confetti Micro-Burst (Lottie JSON `~15–60 KB` preferred or Skia particles; strict B1 palette).
+- [x] **Cold-Start Baseline Rule**: Silent `BEST` baseline on the first-ever logged session of an exercise *(recommended default — avoids false PR spam on Day 1)*.
+- [x] **Haptic Policy**: Confirmed `expo-haptics` mapping in §5 (multi-PR crescendo capped at `<= 3` pulses total, `< 300 ms`; follows OS haptics with silent no-op when disabled/unsupported/in CI).
+- [x] **B1 Restraint Confirmation**: Confirmed **zero** neon/rainbow/gold confetti; particles strictly use **Surgical Emerald** (`#22C55E` Dark / `#147538` Light via `accent.primary`) + silver/white monochrome (`text.primary`/`text.muted`) within `accentBudget <= 10%`.
+- [x] **Accessibility & `Reduce Motion` Sign-Off**: Confirmed OS `Reduce Motion` static fallback (§6), deduplicated `accessibilityLiveRegion="polite"` / `AccessibilityInfo.announceForAccessibility(...)` copy, and `150%` Dynamic Type wrapping.
+- [x] **Install-Size & Frame-Rate Approval**: Confirmed lightweight Lottie JSON (`~15–60 KB`) or Skia particles stay inside `NFR-PERF-005 <= 150 MB` and `>= 60fps` UI-thread budget (`NFR-PERF-004`).
+- [x] **Spec Unblock**: Design decision `OD-08` locked to **`Option B`** (`2027-01-01`); **implementation remains pending under `04-workout-logging`** (downstream `docs/BRD.md` and `specs/04-workout-logging/` updates handled outside this tracker edit).
 
 | Sign-Off Field | Value |
 | --- | --- |
-| **Approved Track A** | _TBD_ |
-| **Approved Track B** | _TBD_ |
-| **Decision Date** | _TBD_ |
-| **Approver** | _Product Owner_ |
+| **Status** | `APPROVED` *(implementation pending under `04-workout-logging`)* |
+| **Approved Track A** | `Option B — Trophy Stamp + Particle/Confetti Micro-Burst (strict B1 palette; Lottie ~15–60 KB or Skia)` |
+| **Approved Track B** | `Option B — Trophy Stamp + Particle/Confetti Micro-Burst (strict B1 palette; Lottie ~15–60 KB or Skia)` |
+| **Decision Date** | `2027-01-01` |
+| **Approver** | `Product Owner` |
