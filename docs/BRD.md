@@ -10,7 +10,7 @@
 | --- | --- |
 | **Product Name** | Workout Shuffler (working title) |
 | **Document ID** | `BRD-001` |
-| **Version** | `1.3.0` |
+| **Version** | `1.4.0` |
 | **Status** | Approved Baseline — Ready for Pre-Implementation Research & Design |
 | **Target Release** | MVP (`v1.0.0` — `P0` scope first, followed by `P1` fast-follow and `P2` post-MVP) |
 | **Target Platforms** | iOS `>= 15.0`, Android `>= API 26` (8.0 Oreo) via React Native + Expo + TypeScript |
@@ -18,7 +18,7 @@
 | **Intelligence Model** | Deterministic rules engine (`P0` baseline) + system-configured pluggable advisor layer (`P1+`, architecture TBD via `RES-002` evaluating deterministic rules, calibrated decision classifiers like **Jev**, embedding/ML rankers, on-device SLMs, cloud LLMs, and hybrids) |
 | **Core Differentiators** | (1) One-tap **Manual Shuffle** with in-preview locking & whole-workout diff; (2) **Dynamicism** metric tracking cross-shuffle effort equivalence & progression |
 | **Development Methodology** | Spec-Driven Development (SDD) + Pre-Decision Research + Static UI Design Mocks + Automated Multi-Layer Tests + Golden Eval Harness |
-| **Authoring Date** | 2026-12-31 |
+| **Authoring Date** | 2027-01-01 |
 | **Repository Location** | `docs/BRD.md` |
 
 ### 1.2 Revision History
@@ -29,6 +29,7 @@
 | `1.1.0-draft` | 2026-12-31 | Incorporated Sections 1–3 review: simplified shuffle diff UX, model-agnostic advisor pending evaluation (`RES-002`), backend-pivot readiness (`NFR-PLAT-004`), and multi-dimensional starter routine research (`RES-001`). |
 | `1.2.0-draft` | 2026-12-31 | Incorporated all 29 follow-up comments: added the **Dynamicism** metric (`FR-DYN-002`–`004`), rudimentary **Dashboard** (`FR-DYN-001`), and `RES-003` research doc unifying stagnation/plateau detection under Dynamicism; removed equipment profiles, injury/exercise exclusions, third persona, user-selected shuffle modes, per-pair rationales, tempo/technique cues, set-type selectors, and routine archive/restore; added multi-frame exercise media (`mediaFrames`), lean `P0` local catalog + `P1` online CDN catalog (`FR-LIB-005`) with install-size budget (`NFR-PERF-005`); simplified exercise detail view; demoted custom exercises and per-slot re-roll/revert to `P2`; added in-preview lock + reshuffle (`FR-SHF-003`, `FR-SHF-006`); deferred template-overwrite/save-as-new apply scopes to `P1` (`FR-SHF-007`); added mid-session `+ Add Exercise` / `+ Add Set` (`FR-LOG-006`); updated supersets (`FR-RTN-003`), silent fallback (`FR-SHF-010`), routine-deletion metric retention (`FR-DAT-004`), system-configured model advisor (`FR-SHF-009`, `FR-DAT-003`), and post-MVP circuit training scope (keeping pure cardio/GPS out of scope). |
 | `1.3.0` | 2026-12-31 | Loosened `NFR-PERF-005` install size budget to `<= 150 MB`; added pre-implementation UI design deliverable **`DES-001`** (user provides design inspiration → agent creates static PNG mocks of key `P0` screens for approval before UI implementation). |
+| `1.4.0` | 2027-01-01 | Incorporated all 7 `DES-001` mock review updates (Theme Kit `v1.1.0` + 7 revised PNG mocks): Dashboard Weekly Streak card (`M–S`) + compact stats tray rolling in numeric-only Avg Dynamicism (emerald `>= 50`, caution orange `< 50`) + full `Routines` list (`FR-DYN-001`); simplified Routines screen (user routines only, recency + Dynamicism) + dedicated `+ New` Starter Templates screen (`FR-RTN-001`, `FR-RTN-004`, `02-routines.png`, `02b-starter-templates.png`); Routine Editor exercise frame thumbnails, consecutive unshuffled session counts, and emerald/monochrome lock icons (`FR-RTN-002`); Shuffle Diff semantic red strikethrough on replaced exercises, emerald/monochrome lock states, and emerald-bordered `Shuffle` / `Shuffle Again` pills across screens (`FR-SHF-006`); Active Workout 5-column `SET \| BEST \| LB \| REPS \| ✓` grid + in-session PR animation cue (`FR-LOG-002`) + sticky bottom rest timer adjacent to `Pause`/`Finish` (`FR-LOG-003`); prominent PR spotlight on Summary (`FR-LOG-005`); added **`DES-002`** (`docs/design/pr-animations-task.md`) PR animation decision tracker and **`OD-08`**. Synced **`RES-001`–`003` PO review decisions**: prefer existing free open-source workout SVG/WebP libraries backed by live `C_P0 = 97` audit (`OD-01`), on-device SLMs & generative cloud LLMs rejected with `P1` advisor upgrade `TBD` post-`P0` (`FR-SHF-009`, `OD-04`), silent `75.0 kg` default in `P0` + skippable Bodyweight onboarding in `P1` (`FR-PRF-001`, `OD-05`), and understated low-effort neutral badge copy (`FR-DYN-004`). |
 
 ### 1.3 Requirement ID Taxonomy
 
@@ -119,7 +120,7 @@ As fast-follow (`P1`) phases mature, the app also adds online expandable exercis
 | Dashboard, History & Dynamicism | Rudimentary **Dashboard**: Total Volume Lifted, Total Completed Sessions, Average Workout Dynamicism (`FR-DYN-001`); cross-shuffle Dynamicism scoring (`FR-DYN-002`); Workout History Browser & Editor (`FR-DYN-005`) | History-aware Dynamicism freshness & stagnation tracking (`FR-DYN-003`), actionable **Low Dynamicism** badges (`FR-DYN-004`), Exercise Progress Trends (`FR-DYN-006`) |
 | Data Portability, Privacy & Storage | Versioned JSON export/import (`FR-DAT-001`), lossless `kg`/`lb` switching (`FR-DAT-002`) | System model privacy disclosure & backend secret hygiene (`FR-DAT-003`), compact metric retention & session pruning on routine deletion (`FR-DAT-004`) |
 | Pre-Decision Research | `RES-001` (`starter-routines-catalog.md`) before `FR-RTN-001`; **`RES-003` (`dynamicism-metric-design.md`)** before `FR-DYN-002` | `RES-002` (`model-architecture-eval.md`) before `ADR-004` / `FR-SHF-009`; `RES-003` adaptation-window decay validation for `FR-DYN-003` |
-| Pre-Implementation Design | **`DES-001`** (`docs/design/mocks/*.png` & `docs/design/design-spec.md`) — user supplies design inspiration; agent generates static PNG mocks of key `P0` screens for sign-off before UI implementation | Incremental static PNG mocks for `P1` screens (Low-Dynamicism badges, Exercise Detail View, Progress Trends) as needed |
+| Pre-Implementation Design | **`DES-001`** (`docs/design/tokens.json` v1.1.0, `docs/design/design-spec.md`, and **7** `P0` static PNG mocks incl. `02-routines.png` and `02b-starter-templates.png`) AND **`DES-002`** (`docs/design/pr-animations-task.md` — open PR animation decision tracker gating celebration polish in `04-workout-logging`, `OD-08`) | Incremental static PNG mocks for `P1` screens (Low-Dynamicism badges, Exercise Detail View, Progress Trends) as needed |
 
 ### 4.2 Post-MVP / Out of Scope (`P2` / `v2+`)
 
@@ -186,10 +187,11 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-PRF-001` — Zero-Login Start & Quick Setup
 - **Priority**: `P0`
-- **Description**: In MVP (`v1.0`), the app MUST launch directly into a usable state without requiring account creation, email, login, or network connectivity. On first launch, the user SHOULD be offered a skippable quick setup (`<= 2` screens) to choose unit system (`kg` or `lb`) and optionally pick a starter template (selected from `RES-001`).
+- **Description**: In MVP (`v1.0`), the app MUST launch directly into a usable state without requiring account creation, email, login, or network connectivity. On first launch, the user SHOULD be offered a skippable quick setup (`<= 2` screens) to choose unit system (`kg` or `lb`) and optionally pick a starter template (selected from `RES-001`). Per the **`RES-003` Product-Owner decision (`OD-05`)**, **`P0` uses a silent `75.0 kg` bodyweight default** (`REF_BODYWEIGHT_KG`, editable optionally in Settings) for zero onboarding friction; **`P1`** adds a lightweight, skippable **Bodyweight onboarding screen** for optional Dynamicism personalization.
 - **Acceptance Criteria**:
   1. Given a fresh install with no network connectivity, when the user opens the app, then the Dashboard / Routines workspace is reachable in `<= 2` taps with no sign-in prompt or network error.
-  2. Skipping quick setup applies valid defaults (`lb` for US locale or `kg` otherwise, `defaultShuffleIntensity = 'balanced'`) and persists them via `PreferencesRepository`.
+  2. Skipping quick setup applies valid defaults (`lb` for US locale or `kg` otherwise, `defaultShuffleIntensity = 'balanced'`, silent `75.0 kg` reference bodyweight in `P0`) and persists them via `PreferencesRepository`.
+  3. In `P1`, the added Bodyweight onboarding screen is skippable in 1 tap (retaining `75.0 kg` fallback when skipped) and editable later in Settings.
 - **Verification**: `Component`, `E2E`
 
 ---
@@ -243,23 +245,29 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-RTN-001` — Create Routine from Blank or Pre-Created Starter Templates
 - **Priority**: `P0`
-- **Description**: Users MUST be able to create a new routine either from scratch or from **up to ~20 curated bundled starter templates** (exact lineup finalized via **`RES-001`**). Pre-created starter templates carry **read-only discovery tags** across two dimensions:
+- **Description**: Users MUST be able to create a new routine either from scratch or from **up to ~20 curated bundled starter templates** (exact lineup finalized via **`RES-001`**). Starter Templates MUST live on a **dedicated screen opened only when tapping `+ New`** on the Routines screen (alongside **`Create Blank Routine`** — per `02b-starter-templates.png`), **NOT** as a tab or inline section on the main Routines screen (`02-routines.png`). Pre-created starter templates carry **read-only discovery tags** across two dimensions:
   1. **Experience**: `Beginner`, `Intermediate`, `Advanced`
   2. **Specialization**: `Strength`, `Hypertrophy`, `Endurance`, `Sport-Specific` (e.g., Wrestling/Grappling, Field/Court Athletics — resistance/strength-conditioning movements compatible with sets/reps/load logging)
 
   User-created custom routines MUST NOT require or display manual Experience or Specialization input fields.
 - **Acceptance Criteria**:
-  1. Template gallery supports browsing and filtering pre-created starter templates by Experience and Specialization.
-  2. Creating a routine from a template copies all exercises, sets, reps, and rest times into an independent editable routine without mutating the template.
-  3. Creating a blank routine requires only a non-empty name (zero Experience/Specialization form fields).
+  1. The main Routines screen displays zero `Templates` tab and zero inline Starter Templates section; tapping `+ New` opens the dedicated `New Routine` screen housing both `Create Blank Routine` and the Starter Templates gallery.
+  2. The dedicated Starter Templates screen supports browsing and filtering pre-created starter templates by Experience and Specialization.
+  3. Creating a routine from a template copies all exercises, sets, reps, and rest times into an independent editable routine without mutating the template.
+  4. Creating a blank routine requires only a non-empty name (zero Experience/Specialization form fields).
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-RTN-002` — Edit Routine Exercises, Sets, Reps, Rest & Ordering
 - **Priority**: `P0`
-- **Description**: Users MUST be able to add, remove, reorder (drag or move up/down), and edit any exercise slot in a routine: target sets (`1–20`), rep range (`min <= max`, `1–100`), rest seconds (`0–600`), optional `targetRpe`/`targetRir`, default lock state (`isLockedByDefault`), and notes. *(No tempo or technique-cue fields.)*
+- **Description**: Users MUST be able to add, remove, reorder (drag or move up/down), and edit any exercise slot in a routine: target sets (`1–20`), rep range (`min <= max`, `1–100`), rest seconds (`0–600`), optional `targetRpe`/`targetRir`, default lock state (`isLockedByDefault`), and notes. Each exercise card in the Routine Editor (`03-routine-editor.png`) MUST display:
+  - A **multi-frame exercise thumbnail/animation** positioned on the left immediately right of the reorder drag handle (consuming `mediaFrames[]` from `FR-LIB-001`).
+  - The **consecutive unshuffled session count** for that exercise (e.g., `12 consecutive sessions · unshuffled` or `1 session since shuffle`).
+  - A trailing lock toggle rendered as a **filled Surgical Emerald (`accent.primary`) closed lock icon** when locked and a **monochrome open lock outline** when unlocked (`lockedExerciseIcon`).
+  *(No tempo or technique-cue fields.)*
 - **Acceptance Criteria**:
   1. Invalid inputs (e.g., `repRangeMin > repRangeMax`, `targetSets < 1`, `targetRpe` outside `1–10`) are rejected inline with clear error messages and never persisted.
   2. Reordering persists across app restarts in exact `orderIndex` sequence.
+  3. Each exercise card renders its `mediaFrames[]` thumbnail immediately right of the drag handle, accurate consecutive unshuffled session count derived from `WorkoutSession` history, and filled `accent.primary` vs. monochrome open lock icon state.
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-RTN-003` — Superset / Paired Exercise Grouping
@@ -272,12 +280,13 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-RTN-004` — Routine Lifecycle Management (Rename, Duplicate, Delete)
 - **Priority**: `P0`
-- **Description**: Users MUST be able to rename, duplicate, and permanently delete routines (with confirmation). **Routine archive/restore is excluded from scope.**
+- **Description**: The main **Routines** screen (`02-routines.png`) MUST list **existing user routines only** (no Starter Templates tab or inline gallery; `+ New` opens `FR-RTN-001`'s dedicated screen). Each routine card MUST surface **time since last session**, **time since last shuffle**, and its **Dynamicism score** (rendered in Surgical Emerald `accent.primary` when `>= 50` and Caution Orange `status.caution` when `< 50`), plus emerald-bordered `Shuffle` (`shuffleButtonBorder`) and primary `Start` pills. Users MUST be able to rename, duplicate, and permanently delete routines (with confirmation). **Routine archive/restore is excluded from scope.**
   - **Duplicate** copies *only* the routine's exercises, target sets, reps, and rest times (never workout history or how often the routine was performed).
   - **Delete (`P0`)** removes the routine from the routine list while leaving completed historical `WorkoutSession` records intact. *(In `P1`, `FR-DAT-004` adds compact metric retention and raw-session pruning to prevent device storage bloat.)*
 - **Acceptance Criteria**:
-  1. Duplicating a routine with 10 completed sessions creates a copy with identical exercises/sets/reps/rest, `" (Copy)"` appended to the name, and `0` linked sessions.
-  2. Deleting a routine after confirmation removes it from the list while preserving completed sessions in `P0`.
+  1. Each card on the main Routines screen displays time since last session (or `"Never"` if unperformed), time since last shuffle (or `"Never"`), and Dynamicism score colored `accent.primary` (`>= 50`) or `status.caution` (`< 50`).
+  2. Duplicating a routine with 10 completed sessions creates a copy with identical exercises/sets/reps/rest, `" (Copy)"` appended to the name, and `0` linked sessions.
+  3. Deleting a routine after confirmation removes it from the list while preserving completed sessions in `P0`.
 - **Verification**: `Integration`, `Component`, `E2E`
 
 #### `FR-RTN-005` — Live Muscle-Group Volume Summary
@@ -345,7 +354,10 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 #### `FR-SHF-006` — Whole-Workout Diff Preview (`Accept` / Lock + `Shuffle Again` / `Cancel`)
 - **Priority**: `P0`
 - **Description**: Tapping **Shuffle** MUST display a clean **whole-workout before/after diff** before starting the workout. The `P0` preview MUST include:
-  - Before-vs-after exercise list clearly marking `Changed`, `Locked`, and `Kept` rows (with a simple lock toggle on each row so the user can pin exercises mid-preview before reshuffling per `FR-SHF-003`).
+  - Before-vs-after exercise list clearly marking `Changed`, `Locked`, and `Kept` rows (with a simple lock toggle on each row so the user can pin exercises mid-preview before reshuffling per `FR-SHF-003`):
+    - Replaced (`Changed`) rows render the struck-off original exercise name in **semantic red (`status.destructive`)** directly above the crisp proposed exercise name, with a thin Surgical Emerald (`accent.primary`) left stripe and `Swapped` marker dot.
+    - Lock toggles render as a **filled Surgical Emerald (`accent.primary`) closed lock icon** when locked and a **monochrome open lock outline** when unlocked.
+    - **`Shuffle` / `Shuffle Again` action pills** carry a dark/surface fill with a crisp Surgical Emerald border (`shuffleButtonBorder` — never solid green fill) consistently across **Dashboard**, **Routines**, **Routine Editor**, and **Shuffle Diff Preview** (`DES-001`).
   - Muscle-group volume summary delta (`FR-RTN-005`).
   - **No per-exercise-pair rationale text** (keeps the diff scannable and avoids complexity).
   - Three primary actions:
@@ -355,8 +367,9 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
   - *(Note: per-slot re-roll/revert are deferred to `FR-SHF-011` [`P2`]; additional template-overwrite / save-as-new apply scopes are deferred to `FR-SHF-007` [`P1`].)*
 - **Acceptance Criteria**:
   1. `P0` preview displays zero per-pair rationale blurbs and zero per-slot re-roll/revert controls.
-  2. Locking a row in preview and pressing `Shuffle Again` keeps that row identical while producing a distinct `proposalFingerprint` for unlocked rows whenever alternatives remain.
-  3. Tapping `Accept` starts a shuffled `WorkoutSession` without modifying the saved `Routine`; tapping `Cancel` leaves everything untouched.
+  2. Replaced rows display the struck-off original name in `status.destructive`, locked rows display the filled `accent.primary` lock icon (unlocked rows monochrome), and `Shuffle` / `Shuffle Again` pills share consistent emerald-bordered styling across Dashboard, Routines, Routine Editor, and Shuffle Diff Preview.
+  3. Locking a row in preview and pressing `Shuffle Again` keeps that row identical while producing a distinct `proposalFingerprint` for unlocked rows whenever alternatives remain.
+  4. Tapping `Accept` starts a shuffled `WorkoutSession` without modifying the saved `Routine`; tapping `Cancel` leaves everything untouched.
 - **Verification**: `Unit`, `Component`, `E2E`, `Eval`
 
 #### `FR-SHF-007` — Additional Apply Scopes (`Update Routine` & `Save as New`)
@@ -377,9 +390,9 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
   2. Already logged sets are preserved cleanly when swapping mid-session.
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
-#### `FR-SHF-009` — System-Configured Model-Assisted Shuffle Advisor *(Architecture TBD via `RES-002`)*
+#### `FR-SHF-009` — System-Configured Model-Assisted Shuffle Advisor *(P1 Upgrade `TBD` Post-`P0` via `RES-002`)*
 - **Priority**: `P1` *(engineering/system architecture choice — NOT an end-user toggle)*
-- **Description**: Define a pluggable server/runtime-configured `ShuffleAdvisor` interface so `P1` can deploy the winning intelligence architecture selected by **`RES-002` (`docs/research/model-architecture-eval.md`)**—evaluating deterministic rules, calibrated zero-shot decision/classification models (**Jev** by TypeSafe AI / open `JevForDecision` equivalents), lightweight embedding/ML rankers, on-device SLMs, cloud LLMs, and hybrids. Whether invoked on-device or via a future backend, the advisor is **configured by the app/backend deployment (e.g., feature flag / rollout config), NOT turned on/off manually by end users**. Any model output MUST operate strictly over pre-filtered candidate allowlists, pass strict schema/type validation + shared `ConstraintValidator`, and fall back silently to `deterministic_fallback` on timeout, error, or invariant violation.
+- **Description**: Define a pluggable server/runtime-configured `ShuffleAdvisor` interface behind the shared candidate allowlist and `ConstraintValidator`. **Product-Owner Sign-Off (`RES-002`)**: On-device SLMs and generative cloud LLMs are **ruled out** to keep the app lean and focus on strong deterministic substitutions first (`P0` Paradigm 1). Any `P1` model/paradigm upgrade is explicitly **`TBD` pending post-`P0` substitution quality evaluation** (e.g., real `Accept` vs. *Shuffle Again* data); **Paradigm 6 (Hybrid + TypeSafe `jev-1.16.0` LTSafe)** remains the shortlisted candidate if an upgrade is later justified. Whether invoked on-device or via a future backend, the advisor is **configured by the app/backend deployment (e.g., feature flag / rollout config), NOT turned on/off manually by end users**. Any model output MUST operate strictly over pre-filtered candidate allowlists, pass strict schema/type validation + shared `ConstraintValidator`, and fall back silently to `deterministic_fallback` on timeout, error, or invariant violation.
 - **Acceptance Criteria**:
   1. In `P0` builds, the deterministic adapter is active with `0` model inference or outbound network calls.
   2. Fault-injection integration tests (timeout, HTTP 5xx, malformed output, prompt-injected text, out-of-allowlist ID, constraint violation) ALL silently fall back to `engineSource = 'deterministic_fallback'`.
@@ -415,19 +428,20 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-LOG-002` — Gym-Optimized Set Logging
 - **Priority**: `P0`
-- **Description**: The active workout screen MUST optimize for one-handed, mid-gym logging: numeric inputs for weight and reps, optional RPE/RIR toggle, 1-tap set completion checkbox, delete-set action, live elapsed session timer driven by `startedAt`, and inline **reference performance** (previous session's weight × reps for the same exercise, OR a simple starting cue when newly shuffled in with no prior history). *(No set-type selector.)*
+- **Description**: The active workout screen MUST optimize for one-handed, mid-gym logging using a 5-column tabular set grid (`SET | BEST | LB | REPS | ✓`, displaying `KG` when `unitSystem = 'kg'`): set index, read-only **`BEST`** reference cell (previous best weight × reps for the same exercise, or a subtle starting cue when newly shuffled in with no prior history), numeric weight and reps inputs, optional RPE/RIR toggle, 1-tap set completion checkbox (Checkbox-Only Highlight — zero full-row tint fill), delete-set action, and live elapsed session timer driven by `startedAt`. Checking off a set that strictly beats `BEST` triggers an **in-session PR hit micro-animation** (exact motion/haptic direction & `Reduce Motion` fallback tracked in **`DES-002`**, `OD-08`). *(No set-type selector.)*
 - **Acceptance Criteria**:
-  1. Pre-filled placeholder values mirror the previous session's logged values for the same exercise (converted to active `unitSystem`).
+  1. `BEST` column and pre-filled placeholder values reflect the user's prior best / previous session's logged values for the same exercise (converted to active `unitSystem`, compared canonically on `weightKg` per `FR-DAT-002`).
   2. Newly shuffled exercises without prior history show a neutral starting cue (e.g., `"New exercise — start conservative"`).
-  3. Set check-off persists immediately and updates the live session progress indicator; elapsed timer reflects `now - startedAt`.
+  3. Set check-off persists immediately and updates the live session progress indicator; checking off a qualifying set triggers the `DES-002` PR cue without blocking inputs or filling the row background; elapsed timer reflects `now - startedAt`.
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-LOG-003` — Background-Resilient Rest Timer
 - **Priority**: `P0`
-- **Description**: Completing a set SHOULD auto-start a configurable countdown rest timer (per-exercise `restSeconds` falling back to `defaultRestSeconds`). The timer MUST compute remaining time from a persisted **wall-clock target timestamp** (`targetEndAtMs`) rather than tick counters so backgrounding or locking the phone causes zero drift. Users MUST have `+15s`, `-15s`, and `Skip` controls, plus optional local notification and haptic cue on completion.
+- **Description**: Completing a set SHOULD auto-start a configurable countdown rest timer (per-exercise `restSeconds` falling back to `defaultRestSeconds`). The timer MUST compute remaining time from a persisted **wall-clock target timestamp** (`targetEndAtMs`) rather than tick counters so backgrounding or locking the phone causes zero drift. The active rest timer (`-15s`, `+15s`, and `Skip` controls) MUST be **docked sticky at the bottom directly adjacent to the `Pause` / `Finish` action bar** (per `05-active-workout.png`), with optional local notification and haptic cue on completion.
 - **Acceptance Criteria**:
   1. Backgrounding the app for 5 minutes (or advancing mocked system clock) and returning yields remaining time within `±1s` of true elapsed wall-clock time (`NFR-REL-003`).
   2. Notification permission denial gracefully degrades to in-app visual + haptic cue without blocking timer functionality.
+  3. Scrolling through exercises keeps the `-15s` / `+15s` / `Skip` rest bar pinned sticky at the bottom alongside `Pause` / `Finish` without overlapping the final scrollable card or shrinking touch targets (`NFR-A11Y-001`).
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-LOG-004` — Crash-Safe Atomic Persistence
@@ -439,10 +453,11 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-LOG-005` — Workout Completion Summary
 - **Priority**: `P0`
-- **Description**: Finishing a session MUST validate completion (prompting if unchecked sets remain—discard unchecked or mark complete), record `completedAt`, compute the session's **Dynamicism Score** (`FR-DYN-002`), and present a summary containing: **elapsed duration** (`completedAt - startedAt`), **total volume lifted**, **completed sets**, detected **Personal Records** (weight, rep, or e1RM PR), **Session Dynamicism Score**, a shuffle badge (if shuffled), and an optional prompt to update the source routine if the user modified exercises mid-session.
+- **Description**: Finishing a session MUST validate completion (prompting if unchecked sets remain—discard unchecked or mark complete), record `completedAt`, compute the session's **Dynamicism Score** (`FR-DYN-002`), and present a summary containing: **elapsed duration** (`completedAt - startedAt`), **total volume lifted**, **completed sets**, **prominently surfaced Personal Records** (weight, rep, or e1RM PR showcased in a highlighted PR spotlight card with celebratory animations — exact motion/haptic direction & `Reduce Motion` fallback tracked in **`DES-002`**, `OD-08`), **Session Dynamicism Score**, a shuffle badge (if shuffled), and an optional prompt to update the source routine if the user modified exercises mid-session.
 - **Acceptance Criteria**:
   1. Session summary totals match the sum of all completed sets in the session.
-  2. Completed session immediately updates the **Dashboard** (`FR-DYN-001`) and **History** (`FR-DYN-005`) views without manual refresh.
+  2. Sessions with `>= 1` earned PRs display the prominent PR spotlight card above the primary `Done` CTA (never blocking `Done`) and celebrate via the approved `DES-002` option; sessions with `0` PRs omit the empty spotlight cleanly.
+  3. Completed session immediately updates the **Dashboard** (`FR-DYN-001`) and **History** (`FR-DYN-005`) views without manual refresh.
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-LOG-006` — Mid-Session `+ Add Exercise` & `+ Add Set`
@@ -460,14 +475,15 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 ### 6.6 Dashboard, History & Dynamicism
 
 #### `FR-DYN-001` — Rudimentary Dashboard View
-- **Priority**: `P0` *(added per review)*
-- **Description**: The app MUST provide a clean, expandable **Dashboard** landing/tab view summarizing the user's lifting at a glance. For `P0`, the Dashboard MUST display three primary metrics:
-  1. **Total Volume Lifted** (all completed sets, converted to active `unitSystem`).
-  2. **Total Completed Sessions**.
-  3. **Average Workout Dynamicism** (mean of completed sessions' Dynamicism scores, `FR-DYN-002`).
+- **Priority**: `P0` *(added per review; layout refined via `DES-001`)*
+- **Description**: The app MUST provide a clean, expandable **Dashboard** landing/tab view summarizing the user's lifting at a glance. For `P0`, the Dashboard MUST render in top-to-bottom order:
+  1. **Weekly Streak Card** (topmost): Labelled days of the week (`M–S`) indicating completed workout days in the current week using `progressFill` (`accent.primary`) plus weekly workout count.
+  2. **Compact 3-Column Stats Tray**: Rolling in **Total Volume Lifted** (all completed sets, converted to active `unitSystem`), **Total Completed Sessions**, and **numeric-only Average Workout Dynamicism** (mean of completed sessions' Dynamicism scores, `FR-DYN-002`; NO full-width Dynamicism status-bar card). The Dynamicism numeral/icon renders in Surgical Emerald (`accent.primary`) when `>= 50` and shifts to Caution Orange (`status.caution`) when `< 50`.
+  3. **`Routines` Section** (replacing "Up Next"): Lists **all** user routines, each card offering an emerald-bordered dark/surface `Shuffle` pill (`shuffleButtonBorder` — never solid green fill) and a stark primary `Start` pill (`cta.primaryBg` / `cta.primaryText`).
 - **Acceptance Criteria**:
-  1. Completing a new workout or editing/deleting a historical session updates all three Dashboard metrics synchronously on next render.
-  2. Cold-start state with `0` completed sessions displays `0` volume, `0` sessions, and a clean `"—"` / empty prompt for Average Dynamicism with a CTA to start a workout.
+  1. Completing a new workout or editing/deleting a historical session updates the Weekly Streak card and all three stats-tray metrics synchronously on next render.
+  2. Average Workout Dynamicism renders in `accent.primary` when `>= 50` and `status.caution` when `< 50`, with zero full-width status-bar hero card.
+  3. Cold-start state with `0` completed sessions displays empty `M–S` streak circles, `0` volume, `0` sessions, and a clean `"—"` / empty prompt for Average Dynamicism, while the `Routines` section lists any created routines (or a CTA to add one).
 - **Verification**: `Unit`, `Integration`, `Component`, `E2E`
 
 #### `FR-DYN-002` — Cross-Shuffle Dynamicism Score Calculation
@@ -491,10 +507,11 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 #### `FR-DYN-004` — Actionable Low-Dynamicism Badges
 - **Priority**: `P1`
-- **Description**: Routines and post-workout summaries exhibiting a `low` Dynamicism band (`FR-DYN-003`) SHOULD display a subtle **Low Dynamicism** badge with a 1-tap CTA launching **Shuffle** (`FR-SHF-001`).
+- **Description**: Routines and post-workout summaries exhibiting a `low` Dynamicism band (`FR-DYN-003`) SHOULD display a subtle **Low Dynamicism** badge with a 1-tap CTA launching **Shuffle** (`FR-SHF-001`). Badge copy MUST use an **approved understated, low-effort neutral tone** (e.g., `"Lighter than usual"`, `"Steady for a while · Try a shuffle"`, or `"Slightly off recent pace"` per `RES-003`) and render as a **neutral monochrome pill** per `DES-001` — **NEVER destructive red** (`status.destructive` is reserved strictly for delete confirmations and struck-off replaced Shuffle Diff names; numeric Dynamicism `< 50` uses `status.caution` orange).
 - **Acceptance Criteria**:
   1. Tapping a Low Dynamicism badge opens Shuffle Diff Preview (`FR-SHF-006`) for that routine immediately.
-  2. After completing a shuffled workout for that routine, the badge clears / updates to `high` immediately upon recomputation.
+  2. Badge uses neutral monochrome pill styling (zero destructive red) and understated non-judgmental copy aligned with `RES-003`.
+  3. After completing a shuffled workout for that routine, the badge clears / updates to `high` immediately upon recomputation.
 - **Verification**: `Component`, `E2E`
 
 #### `FR-DYN-005` — Workout History Browser & Editor
@@ -583,14 +600,15 @@ The exact mathematical formulation, calibration parameters, cold-start normaliza
 
 ### 8.1 Pre-Decision Research & UI Design Deliverables (`RES-*`, `DES-*`)
 
-Three dedicated research documents in `docs/research/` and one pre-implementation UI design package in `docs/design/` gate major product, design, and architectural decisions:
+Three dedicated research documents in `docs/research/` and two pre-implementation UI design deliverables in `docs/design/` gate major product, design, and architectural decisions:
 
 | ID | Deliverable Path | Timing Gate | Scope & Required Outputs |
 | --- | --- | --- | --- |
 | `RES-001` | `docs/research/starter-routines-catalog.md` | Before `FR-RTN-001` (`03-routine-management`) & `FR-LIB-001` | Survey **10–20 of the most popular workout routines** mapped across read-only template labels: **(1) Experience** (`Beginner`, `Intermediate`, `Advanced`) and **(2) Specialization** (`Strength`, `Hypertrophy`, `Endurance`, `Sport-Specific` — e.g., Wrestling/Grappling, Field/Court Athletics). Document days/week, exercises, set/rep structure, compatibility with the lifting logger, and resulting local `P0` exercise count & SVG/WebP asset footprint estimate. |
 | `RES-002` | `docs/research/model-architecture-eval.md` | Before finalizing `ADR-004` & `FR-SHF-009` (`07-model-intelligence-layer`) | Empirical + architectural evaluation comparing candidate approaches for `P1+` intelligent shuffling and variation selection: **(a)** Deterministic rules & weighted graph (`P0` baseline), **(b)** Calibrated zero-shot decision/classification **"System One" models** — specifically **Jev** (TypeSafe AI; typed `Choice`/`Score`/`Noul` probabilities, no text generation) and open equivalents (e.g., `JevForDecision` / NLI decision heads), **(c)** Lightweight embedding / ML classifiers & rerankers (e.g., `JevEmbed`, ONNX/CoreML embedding similarity or trained rankers), **(d)** On-device Small Language Models (1B–4B quantized SLMs via ExecuTorch/llama.cpp/MediaPipe, or OS-native Apple Foundation Models / Gemini Nano), **(e)** Cloud LLMs (mini & frontier via backend), and **(f)** Hybrid stacks. Compare decision quality, calibration, latency, offline vs. backend hosting, cost per 1,000 shuffles, mobile RAM/binary footprint, privacy, and maintenance complexity. |
 | `RES-003` | `docs/research/dynamicism-metric-design.md` | Before finalizing `FR-DYN-002` (`P0`) & `FR-DYN-003` (`P1`) | Deep sports-science & mathematical design of the **Dynamicism** metric: **(1) Cross-Shuffle Effort Equivalence (`P0`)** — how to normalize raw volume across biomechanically different lifts (e.g., `1,000 lb` Incline Bench Press vs. `500 lb` Landmine Press) across leverage, stabilization, muscle recruitment, laterality, bodyweight vs. external load, and relative intensity/reps; **(2) Adaptation-Window Freshness & Stagnation Curve (`P1`)** — exact decay function separating a 3-month unshuffled stall (`low` Dynamicism) from a 1-week post-shuffle adaptation dip (`high` Dynamicism); **(3) Validation Scenarios** — concrete synthetic lifter trajectories, sensitivity analysis, scale/bounds (e.g., `0–100`), cold-start behavior, and dashboard aggregation rules (`Average Workout Dynamicism`). |
-| `DES-001` | `docs/design/mocks/*.png` & `docs/design/design-spec.md` | Before UI implementation begins (`P0` frontend specs) | Two-step collaborative design gate: **(1) Inspiration Intake** — product owner shares visual/UX inspiration (reference apps, screenshots, color/typography mood); **(2) Static PNG Mock Generation** — agent produces static PNG screen mocks (Dark default + Light theme where relevant) for core `P0` screens: (a) **Dashboard** (Total Volume, Total Sessions, Average Workout Dynamicism), (b) **Routines List & Starter Template Gallery**, (c) **Routine Editor**, (d) **Shuffle Whole-Workout Diff Preview** (with in-preview locks, muscle-volume delta, `Accept` / `Shuffle Again` / `Cancel`), (e) **Active Workout Logger** (weight/reps/RPE, elapsed timer, rest timer, `+ Add Set`, `+ Add Exercise`), and (f) **Workout Completion Summary & History**, plus a lightweight design-token spec (`docs/design/design-spec.md` aligned with `NFR-A11Y-001`–`002`). Mocks MUST be approved before UI coding begins. |
+| `DES-001` | `docs/design/mocks/*.png`, `docs/design/tokens.json` & `docs/design/design-spec.md` | Before UI implementation begins (`P0` frontend specs) | Theme Kit `v1.1.0` (`B1 — Stealth + Surgical Emerald`, Dark default + Light AA pair) and **7 approved static PNG screen mocks** covering core `P0` screens: (1) `01-dashboard.png` (**Dashboard**: Weekly Streak card, compact 3-col tray w/ Avg Dynamicism, full Routines list), (2) `02-routines.png` (**Routines**: existing user routines only, recency + Dynamicism score, `+ New` pill), (3) `02b-starter-templates.png` (**Starter Templates**: dedicated `+ New` screen w/ blank routine + read-only filtered templates), (4) `03-routine-editor.png` (**Routine Editor**: exercise frame thumbnails, consecutive unshuffled counts, emerald/monochrome lock icons), (5) `04-shuffle-diff.png` (**Shuffle Diff Preview**: red strikethrough replaced names, emerald/monochrome locks, emerald-bordered `Shuffle Again`, muscle-volume delta, `Accept` / `Cancel`), (6) `05-active-workout.png` (**Active Workout Logger**: `SET \| BEST \| LB \| REPS \| ✓`, PR cue, `+ Add Set` / `+ Add Exercise`, unified sticky bottom `REST` + `PAUSE`/`FINISH` dock), and (7) `06-summary-history.png` (**Workout Completion Summary & History**: prominent PR spotlight card, `Done`, recent history). Mocks MUST be approved before UI coding begins. |
+| `DES-002` | `docs/design/pr-animations-task.md` | Before final PR celebration polish in `04-workout-logging` (`OD-08`) | Open design decision & task tracker comparing 3 candidate PR animation directions (Option A: Surgical Emerald pulse + ring burst; Option B: trophy stamp + Lottie/Skia particles; Option C: kinetic PR ribbon + progressive haptics) across Track A (`FR-LOG-002` in-session PR hit) and Track B (`FR-LOG-005` completion summary PR spotlight), covering bundle/binary budget (`NFR-PERF-005 <= 150 MB`), `>= 60fps` (`NFR-PERF-004`), B1 palette restraint, `expo-haptics` mapping, WCAG AA + OS `Reduce Motion` static fallback (`NFR-A11Y-002`, `NFR-A11Y-004`), and Product Owner sign-off checklist. |
 
 ### 8.2 SDD Artifact Lifecycle & Autonomous Agent Definition of Done (DoD)
 
@@ -599,7 +617,7 @@ Autonomous coding agents MUST follow this strict document-to-code chain:
 ```text
 docs/BRD.md (What & Why — source of truth for FR/NFR/EVAL/RES/DES IDs)
   ├── docs/research/RES-*.md (Empirical evidence: starter routines, models, Dynamicism math)
-  ├── docs/design/ (DES-001: inspiration intake, static PNG screen mocks & design tokens)
+  ├── docs/design/ (DES-001, DES-002: Theme Kit tokens, 7 static PNG mocks & PR animation tracker)
   └── docs/architecture/ADR-*.md (How — stack, asset pipeline, repository seam, shuffle, advisor)
         └── specs/<NN>-<slug>/
               ├── spec.md       (Contracts, state machines, edge cases, exact FR/NFR IDs)
@@ -611,7 +629,7 @@ docs/BRD.md (What & Why — source of truth for FR/NFR/EVAL/RES/DES IDs)
 **Traceability Convention**: Every feature spec header, test suite description, and eval dataset case MUST reference covered `FR-*`, `NFR-*`, `EVAL-*`, `RES-*`, or `DES-*` IDs (e.g., `// Implements: FR-SHF-004, NFR-SAFE-001`).
 
 **6-Point Autonomous Agent Definition of Done (DoD)**:
-1. Relevant `RES-*` decisions (if gated), approved `DES-001` static PNG mocks (for UI features), and `specs/<NN>-<slug>/spec.md` + `test-plan.md` exist and cite every targeted `FR-*`/`NFR-*` ID before implementation begins.
+1. Relevant `RES-*` decisions (if gated), approved `DES-001` static PNG mocks (and `DES-002` sign-off for PR celebration polish in `04-workout-logging`), and `specs/<NN>-<slug>/spec.md` + `test-plan.md` exist and cite every targeted `FR-*`/`NFR-*` ID before implementation begins.
 2. Pure domain logic lives exclusively inside the React Native-free `domain` layer (`NFR-PLAT-002`), and all persistence/intelligence calls go through async transport-agnostic interfaces (`NFR-PLAT-004`).
 3. Required unit, property, integration, component, and (where applicable) Maestro E2E tests are written alongside the implementation and pass cleanly.
 4. No regressions in existing CI checks (`tsc --noEmit`, ESLint incl. boundary rules, Prettier, coverage threshold, asset-size budget).
@@ -718,7 +736,7 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `NFR-PLAT-003` | `P0` | `00-foundation-platform` | Static/CI |
 | `NFR-PLAT-004` | `P0` | `00-foundation-platform` | Static/CI, Integration |
 
-*Summary counts: 38 Functional Requirements (`25` P0, `10` P1, `3` P2), 22 Non-Functional Requirements (`18` P0, `4` P1, `0` P2), 6 Evaluation Gates (`EVAL-*`), 3 Pre-Decision Research Deliverables (`RES-*`), 1 Pre-Implementation Design Deliverable (`DES-*`).*
+*Summary counts: 38 Functional Requirements (`25` P0, `10` P1, `3` P2), 22 Non-Functional Requirements (`18` P0, `4` P1, `0` P2), 6 Evaluation Gates (`EVAL-*`), 3 Pre-Decision Research Deliverables (`RES-*`), 2 Pre-Implementation Design Deliverables (`DES-*`).*
 
 ---
 
@@ -741,22 +759,23 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 
 | ID | Decision Topic | Options / Inputs | Gate / Target ADR |
 | --- | --- | --- | --- |
-| `OD-01` | Exercise catalog & media asset pipeline | Original curated illustrations vs. open-license dataset (MIT/CC0); SVG vs. compressed WebP frame counts (`2` vs `3–4` frames); exact `P0` local subset size vs. `P1` CDN split | `ADR-002` (informed by `RES-001`) |
+| `OD-01` | Exercise catalog & media asset pipeline | **PO Preference**: Use **existing free open-source workout SVG/WebP libraries** (no custom artwork generation). Live `C_P0 = 97` (`U_MVP = 64` / `S_swap = 33`) programmatic audit (`RES-001` §6.5, `coverage_97.json`): `bryllim/workout-guide` (`78/7/12`, `3f`, `~7.83 MB` proj.), `everkinetic/data` (`37/17/43`, `2f`, `~3.92 MB` proj.), pure-SVG union `workout-guide ∪ everkinetic` (`81/6/10`, `~7.73 MB` proj.), `AlexMollard/Open-Exercise-Art` (`77/9/11`, `1f` only, `~2.54 MB` proj.), and `RepDB/exercise-dataset` (`85/9/3`, `60/4/0` on `U_MVP`, flat `#D6F1FD` WebP, `~3.25 MB` proj.); exact `P0` local subset vs. `P1` CDN split | `ADR-002` (informed by `RES-001` §6.5) |
 | `OD-02` | Starter template selection | Which routines from 10–20 surveyed programs (`Beginner`/`Intermediate`/`Advanced` × `Strength`/`Hypertrophy`/`Endurance`/`Sport-Specific`) ship in MVP | **`RES-001`** → `03-routine-management` |
 | `OD-03` | **Dynamicism** mathematical model & bands | Cross-exercise equivalence dimensions, scale (`0–100` vs. normalized load index), and `P1` adaptation-window decay curve (1-week post-shuffle vs. 3-month unshuffled stall) | **`RES-003`** → `ADR-003` |
-| `OD-04` | `P1` system-configured model architecture | Deterministic rules only vs. **Jev** / calibrated System One decision classifiers vs. embedding/ML rerankers vs. on-device SLMs vs. cloud LLMs vs. hybrid | **`RES-002`** → `ADR-004` |
-| `OD-05` | Bodyweight & unilateral volume/e1RM convention | Optional bodyweight entry (`external_load` vs. `bodyweight + added_load`), and per-hand vs. combined dumbbell entry | `ADR-003` (informed by `RES-003`) |
+| `OD-04` | `P1` system-configured model architecture | **PO Sign-Off (`RES-002`)**: On-device SLMs and generative cloud LLMs **rejected** to keep app lean and prioritize deterministic substitutions first (`P0` Paradigm 1). Any `P1` upgrade is **`TBD` pending post-`P0` substitution-quality evaluation**, with **Paradigm 6 (Hybrid + TypeSafe `jev-1.16.0` LTSafe)** shortlisted if needed | **`RES-002`** → `ADR-004` |
+| `OD-05` | Bodyweight & unilateral volume/e1RM convention | **PO Decision (`RES-003`)**: `P0` uses silent `75.0 kg` default bodyweight (`REF_BODYWEIGHT_KG`, plus optional Settings field) for zero onboarding friction; **`P1`** adds a lightweight, skippable **Bodyweight onboarding screen**. Unilateral/per-hand DB convention finalized in `RES-003` | `ADR-003` (informed by `RES-003`) |
 | `OD-06` | App navigation, local DB & backend-pivot transport stack | Expo Router + `expo-sqlite` (Drizzle vs. typed SQL) + state store; REST vs. tRPC/gRPC contract shape for `v2.0` backend | `ADR-001` |
 | `OD-07` | Seeded PRNG implementation | `mulberry32` / `sfc32` over FNV-1a hashed string seed for 100% cross-engine determinism (Node V8 vs. iOS/Android Hermes) | `ADR-003` |
+| `OD-08` | PR hit & completion celebration animation | Compare Option A (Surgical Emerald pulse + ring burst), Option B (trophy stamp + Lottie/Skia particles), and Option C (kinetic PR ribbon + progressive haptics) across Track A (`FR-LOG-002`) and Track B (`FR-LOG-005`), incl. `Reduce Motion` fallback & cold-start baseline rule | **`DES-002`** → `04-workout-logging` |
 
 ### 10.3 Next-Phase Roadmap
 
-1. **BRD Baseline Committed (`v1.3.0`)**: Requirements, `P0` / `P1` / `P2` scope split, and `<= 150 MB` install-size budget locked as baseline in `docs/BRD.md`.
+1. **BRD Baseline Committed (`v1.4.0`)**: Requirements, `P0` / `P1` / `P2` scope split, `<= 150 MB` install-size budget, and `DES-001` mock review refinements locked as baseline in `docs/BRD.md`.
 2. **Execute Pre-Decision Research Deliverables**:
    - **`RES-001`** (`docs/research/starter-routines-catalog.md`): 10–20 popular routines across Experience × Specialization + local asset count estimate.
    - **`RES-002`** (`docs/research/model-architecture-eval.md`): Deterministic rules vs. **Jev** / calibrated classifiers vs. embeddings/ML rankers vs. on-device SLMs vs. cloud LLMs vs. hybrids.
    - **`RES-003`** (`docs/research/dynamicism-metric-design.md`): Deep mathematical & sports-science specification for the **Dynamicism** metric (cross-shuffle equivalence + adaptation-window decay).
-3. **Pre-Implementation Visual Design (`DES-001`)**: User supplies visual/UX inspiration → agent generates static PNG mocks (`docs/design/mocks/*.png`) of core `P0` screens and a lightweight token spec (`docs/design/design-spec.md`) → review & sign-off before UI implementation begins (may run in parallel with `RES-001`–`003` / ADRs or immediately after `RES-001` & `RES-003`).
+3. **Pre-Implementation Visual Design (`DES-001`, `DES-002`)**: Theme Kit `v1.1.0` (`docs/design/tokens.json`, `docs/design/design-spec.md`) and all **7** revised static PNG mocks (`docs/design/mocks/*.png`) complete `DES-001`; resolve **`DES-002`** (`docs/design/pr-animations-task.md`, `OD-08`) to unblock final PR celebration animation polish in `04-workout-logging`.
 4. **Write Architecture Decision Records (`ADR-001`–`004`)**: Lock down Expo structure, async repository/backend seam (`NFR-PLAT-004`), SVG/WebP + CDN asset strategy (`OD-01`), Dynamicism & shuffle math (`OD-03`, `OD-05`, `OD-07`), and `P1` advisor decision (`OD-04`).
 5. **Scaffold & Phased Autonomous Spec-Driven Build**:
    - **Foundation (`00`)**: Repo scaffold, pure TS `domain`, ESLint boundary rules, Vitest + `fast-check`, asset-size CI check, `evals/` harness, GitHub Actions CI.

@@ -1,0 +1,160 @@
+# Personal Record Animation & Celebration Task Tracker (`DES-002`)
+
+**Deliverable ID**: `DES-002`  
+**Status**: `OPEN — Pending Design Decision (Blocks PR celebration polish in 04-workout-logging)`  
+**Theme Kit Reference**: `B1 — Stealth + Surgical Emerald` (Theme Kit `v1.1.0` — [`tokens.json`](tokens.json), [`design-spec.md`](design-spec.md))  
+**Date Opened**: `2027-01-01`  
+**Owner**: Product Owner (sign-off) · Frontend Engineering (`04-workout-logging`)
+
+---
+
+## 1. Purpose & Linked Traceability
+
+This tracker documents the open design decision (`OD-08`) governing **Personal Record (PR) celebration motion, haptics, and accessible fallbacks** before UI polish proceeds in `04-workout-logging`. Basic static PR detection and visual placeholders defined in `DES-001` mocks are NOT blocked from architectural scaffolding, **but final PR celebration animation code in `04-workout-logging` is blocked until the Product Owner completes Section 8 Sign-Off.**
+
+| Linked ID | Role / Constraint |
+| --- | --- |
+| `FR-LOG-002` | **In-session PR hit micro-animation** triggered when checking off a set that strictly beats `BEST` (`SET \| BEST \| LB \| REPS \| ✓`). Uniform set logging (no set-type selector). |
+| `FR-LOG-005` | **Prominent PR celebration showcase** on Workout Completion Summary spotlighting all PRs earned in the session. |
+| `DES-001` | Static PNG reference mocks: [`mocks/05-active-workout.png`](mocks/05-active-workout.png) (Track A cue) and [`mocks/06-summary-history.png`](mocks/06-summary-history.png) (Track B spotlight card). |
+| `OD-08` | Open Decision in [`docs/BRD.md`](../BRD.md) §10.2 resolving PR motion direction across `04-workout-logging`. |
+| `NFR-PERF-004` | Set check-off and input feedback MUST respond in `<= 50ms`; scrolling and animations MUST sustain **`>= 60fps`**. |
+| `NFR-PERF-005` | Total `P0` app install size MUST remain **`<= 150 MB`** on iOS and Android (current `P0` baseline estimate `~39.5–70 MB` per `RES-001`). |
+| `NFR-A11Y-001` | Primary touch targets MUST remain `>= 44×44 pt` (iOS) / `>= 48×48 dp` (Android); animations MUST NOT block or shift hit areas. |
+| `NFR-A11Y-002` | WCAG 2.1 AA contrast across Dark (default) and Light themes (`accent.primary` + `accent.onPrimary`, never faint low-contrast text). |
+| `NFR-A11Y-003` | Interactive controls & live PR announcements MUST expose meaningful `accessibilityLabel`, `accessibilityRole`, `accessibilityLiveRegion`, and stable `testID` hooks. |
+| `NFR-A11Y-004` | Dynamic Type / OS font scaling up to **`150%`** without clipping **plus OS `Reduce Motion` static fallback**. |
+
+**Theme Token Discipline**: UI implementations MUST reference typed theme tokens generated from [`tokens.json`](tokens.json) (`accent.primary`, `accent.onPrimary`, `accent.subtleBg`, `bg.surface`, `bg.surfaceElevated`, `border.hairline`, `text.primary`, `text.secondary`, `text.muted`) — **zero hardcoded hex literals** and **zero multi-hue neon rainbows**. Note the Theme Kit `v1.1.0` `prHighlight` role sits inside the `accentBudget` (`maxChromaticAccents: 1`, `maxAccentScreenCoveragePct: 10`).
+
+---
+
+## 2. Decision Tracks
+
+Track A and Track B MAY select the **same** option or a **paired** combination (for example, a restrained micro-animation during active logging and a richer showcase on completion).
+
+### Track A — In-Session PR Hit Animation (`05-active-workout.png`, `FR-LOG-002`)
+- **Trigger**: Fired on the `false → true` transition of a set completion checkbox (`✓`) when the committed set strictly beats prior `BEST` (weight PR, rep PR at equal/greater load, or Epley e1RM PR for `1 <= reps <= 15` per `BRD.md` §5.2; canonical `weightKg` comparison per `FR-DAT-002`).
+- **Ergonomic Guardrails**:
+  - **Checkbox-Only Highlight**: Full set-row green background fills remain **prohibited** per B1 discipline.
+  - **Zero Blocking Modals**: Lifters MUST be able to immediately edit adjacent sets, tap `+ Add Set`, or interact with the sticky bottom `REST` / `PAUSE` / `FINISH` dock.
+  - **Duration Target**: `300–600 ms` active burst (up to `2.2 s` auto-dismiss only for a non-blocking ribbon if Option C is chosen).
+  - **State Integrity**: Atomic persistence through `SessionRepository` (`FR-LOG-004`) starts immediately and is never delayed behind animation callbacks.
+
+### Track B — Completion Summary Prominent PR Celebration (`06-summary-history.png`, `FR-LOG-005`)
+- **Trigger**: Fired once on mount when entering `Workout Complete` after finishing a session with `>= 1` earned PRs. Sessions with `0` PRs render the standard summary layout without empty celebratory chrome.
+- **Layout Guardrails**:
+  - Anchored inside the `1.5px accent.primary`-bordered **PR Spotlight Card** (`N NEW PERSONAL RECORDS`) positioned between the 3-column summary tray (`DURATION | VOLUME | DYNAMICISM`) and the stark white/obsidian `Done` pill CTA.
+  - Must spotlight **every** PR earned in the session (exercise name, winning set value in `tabular-nums`, concise delta badge such as `+5 lb PR` or `New Best e1RM`) while keeping `Done` immediately tappable (never gated behind an animation timer) and `RECENT HISTORY` accessible below.
+  - Editing/deleting historical sessions (`FR-DYN-005`) recomputes PRs cleanly without re-firing celebration sequences.
+
+---
+
+## 3. Candidate Animation Directions (Side-by-Side)
+
+### Option A — Surgical Emerald Pulse + Ring Burst
+*Stack*: `react-native-reanimated` (UI-thread worklets) + lightweight inline SVG/View rings
+
+- **Track A (In-Session)**: Completed checkbox circle scales with damped spring (`1.0 → 1.22 → 1.0`, ~320 ms); a single crisp `accent.primary` halo ring expands and fades (`scale: 1.0 → 1.85`, `opacity: 0.7 → 0`, ~450 ms) centered strictly on the checkmark badge; inline `★ PR` pill (`accent.subtleBg` fill, `accent.primary` border/icon, `accent.primary` text — or solid `accent.primary` with `accent.onPrimary` glyph) fades/scales in beside the badge.
+- **Track B (Completion Summary)**: PR Spotlight Card enters with restrained lift (`translateY: 12 → 0`, `opacity: 0 → 1`); its `1.5px accent.primary` border completes a single subtle opacity settle (`0.35 → 1.0`, zero persistent glow loop); top trophy/star emblem emits one clean concentric SVG ring burst; individual PR rows stagger in at `60–80 ms` intervals (`tabular-nums` static, zero flicker).
+- **Strengths**: Zero added assets, rock-solid `60–120 fps` on iOS and Android API 26+, purest B1 stealth aesthetic, smallest maintenance surface.
+- **Trade-offs**: Subtle celebratory energy on Track B — may feel understated to users expecting a bigger payoff after hitting a multi-PR session.
+
+### Option B — Trophy Stamp + Particle / Confetti Micro-Burst
+*Stack*: **Sub-variant B1**: `lottie-react-native` (`~15–60 KB` vector JSON assets) · **Sub-variant B2**: `@shopify/react-native-skia` (programmatic GPU particles)
+
+- **Track A (In-Session)**: Mini star/stamp pop beside the checkmark accompanied by `8–12` tiny emerald + white/silver radial sparks (`accent.primary`, `text.primary`, `text.muted`) radiating outward for ~550 ms and vanishing cleanly without spilling across numeric inputs.
+- **Track B (Completion Summary)**: Prominent trophy/star emblem stamps down with slight overshoot (`scale: 1.35 → 1.0`, ~350 ms) while a restrained directional burst (`<= 60` particles, strictly monochrome silver/white + `accent.primary` — **no rainbow or gold confetti**) fans behind the spotlight header for `900–1,200 ms`. Plays once on entry (optional tap-to-replay on the trophy icon).
+- **Strengths**: Highest emotional reward and memorability on Track B; clearly separates PR breakthroughs from routine check-offs.
+- **Trade-offs**: Adds dependency + asset/binary footprint (`Lottie`: `~15–60 KB` JSON + `~0.4–1.5 MB` native runtime; `Skia`: `~3–6 MB` native runtime delta). Still well under `NFR-PERF-005` (`<= 150 MB`), yet requires particle-count caps to avoid frame drops on low-tier API 26 devices and strict color governance so peak particle coverage respects the `<= 10%` `accentBudget`.
+
+### Option C — Kinetic PR Ribbon Banner + Progressive Haptic Sequence
+*Stack*: `react-native-reanimated` + `expo-haptics`
+
+- **Track A (In-Session)**: Compact non-blocking floating ribbon (`bg.surfaceElevated`, `1.5px accent.primary` border, `★ NEW PR · Incline DB Press 65×10`) slides in gently just beneath the `WORKOUT PROGRESS` header (above the scrollable set table, never over inputs or the bottom dock), holds for `2.2 s` (tap/swipe-up dismissible), and pairs with a crisp inline `★ PR` badge and progressive 2-beat haptic cue.
+- **Track B (Completion Summary)**: Spotlight Card enters with a single horizontal `accent.primary` hairline wipe across its top border, staggered PR rows with smooth numeric delta reveal (`tabular-nums` stepping/cross-fade to final `+5 lb PR`), and a synchronized celebratory multi-beat haptic crescendo.
+- **Strengths**: Highest mid-gym readability (glanceable even with sweaty hands or thumb hovering over the checkmark), zero extra media assets, zero obstruction of inputs or `REST` dock, distinctive tactile payoff.
+- **Trade-offs**: Requires careful queue/replacement logic if a user rapidly checks off 2 PR sets back-to-back (replace ribbon smoothly rather than stacking towers of toasts); haptic intensity varies across budget Android hardware.
+
+---
+
+## 4. Tradeoff Matrix
+
+| Dimension | Option A: Emerald Pulse + Ring Burst | Option B: Trophy Stamp + Particle/Confetti Burst | Option C: Kinetic PR Ribbon + Progressive Haptics |
+| --- | --- | --- | --- |
+| **Extra Asset Size** | `0 KB` | `~15–60 KB` JSON (Lottie) / `0 KB` (Skia) | `0 KB` |
+| **Native Binary Delta (`NFR-PERF-005 <= 150 MB`)** | `0 MB` (uses baseline `reanimated`) | Lottie: `~0.4–1.5 MB` · Skia: `~3–6 MB` (both pass `<= 150 MB` vs. `~39.5–70 MB` `P0` baseline) | `~0–0.2 MB` (`expo-haptics` lightweight SDK module) |
+| **60fps Cost (`NFR-PERF-004`, API 26)** | **Very Low** (UI-thread transform/opacity only) | **Medium** (cap `<= 24` Track A / `<= 60` Track B; test older Android GPU) | **Low** (UI-thread transform/opacity + native haptic thread) |
+| **B1 Palette & `<= 10%` Accent Budget** | **Excellent** (minimal area, 100% token-pure) | **Moderate** (strictly lock particles to emerald + white/silver; peak burst must stay restrained) | **Very Good** (elevated matte surface + thin emerald border) |
+| **Gym-Floor Non-Intrusiveness** | **Excellent** (localized strictly to checkbox/card) | **Good** (Track A must clip tightly near badge; never cover inputs) | **Very Good** (banner docks away from inputs & sticky `REST` dock) |
+| **Celebratory Impact (Track A / Track B)** | Subtle / Moderate | High / **Highest** | High / High |
+| **Implementation Complexity** | **Low** (~1–2 components, zero asset authoring) | **Medium–High** (Lottie asset curation/design or Skia shader maintenance + test mocks) | **Low–Medium** (single ribbon queue state + haptic helper + Jest mocks) |
+| **Track Fit Suggestion** *(non-binding)* | Strong default for **Track A** | Strong candidate for **Track B** (prefer Lottie `<= 60 KB` over Skia unless Skia is already added later for charts) | Strong candidate for **Track A** (paired w/ A) or **Track B** |
+
+---
+
+## 5. Haptic Feedback Mapping (`expo-haptics`)
+
+All haptic calls route through a single cross-platform helper (`NFR-PLAT-001`) that silently no-ops when the OS disables haptics, when hardware lacks tactile motors, or inside Jest/Node CI.
+
+| Event | iOS (`expo-haptics`) | Android Fallback | Notes |
+| --- | --- | --- | --- |
+| Standard set check-off (non-PR) | `ImpactFeedbackStyle.Light` | Light click (`impactAsync(Light)`) | Crisp confirmation without competing with PRs. |
+| **Track A — In-Session PR Hit** | `NotificationFeedbackType.Success` *(or progressive pair: `Light` at `0 ms` → `Success` at `120 ms` under Option C)* | `notificationAsync(Success)` | Fires once on `false → true` qualifying transition. |
+| **Track B — Summary (1–2 PRs)** | `NotificationFeedbackType.Success` | `notificationAsync(Success)` | Fires once on spotlight card reveal. |
+| **Track B — Summary (3+ PRs)** | Progressive crescendo: `Impact(Medium)` at `0 ms` → `Impact(Heavy)` at `110 ms` → `Notification(Success)` at `240 ms` | Distinct 2-pulse ceiling to avoid muddy motor buzz on budget Android | Capped at `<= 3` pulses total (`< 300 ms`). |
+| Uncheck / edit completed set | None *(or `Selection` tick)* | None | Never fires celebratory haptics on uncheck/edit. |
+
+---
+
+## 6. Accessibility, Dynamic Type & `Reduce Motion` Fallback
+
+### OS `Reduce Motion` Static Fallback (`NFR-A11Y-004`)
+Detect via `useReducedMotion()` (`react-native-reanimated`) / `AccessibilityInfo.isReduceMotionEnabled()` + `reduceMotionChanged` listener:
+- **Track A (`Reduce Motion` ON)**: Skip scale overshoot, expanding halo ring, particle bursts, and sliding ribbon translation. Immediately render the static crisp `★ PR` inline badge beside the filled `accent.primary` checkmark circle at `opacity: 1`. (Haptic feedback remains optional/permitted unless system haptics are disabled.)
+- **Track B (`Reduce Motion` ON)**: Skip card slide/lift, border pulse, trophy overshoot, confetti/particles, hairline wipe, and numeric count-up. Render the complete `1.5px accent.primary`-bordered PR Spotlight Card and all PR rows immediately at `opacity: 1`.
+
+### Screen Readers & Semantics (`NFR-A11Y-003`)
+- Announce Track A PR hits via `accessibilityLiveRegion="polite"` (Android) and `AccessibilityInfo.announceForAccessibility(...)` (iOS), e.g., `"New personal record on Incline Dumbbell Press, 65 pounds for 10 reps."` — deduplicated so scrolling or re-renders never repeat the announcement.
+- Announce Track B summary once on mount, e.g., `"Workout complete. 2 new personal records earned."`
+- Never trap focus or interrupt VoiceOver/TalkBack navigation to `Done` or set inputs.
+- Stable `testID` hooks: `set-pr-badge-<slotId>-<setIndex>`, `pr-ribbon-banner`, `summary-pr-spotlight`, `summary-pr-row-<index>`.
+
+### Contrast & Dynamic Type (`NFR-A11Y-001`, `NFR-A11Y-002`, `NFR-A11Y-004`)
+- Dark Mode `accent.primary` (`#22C55E`) on `bg.surface` (`#111317`) = `8.16:1`; `accent.onPrimary` (`#000000`) on `accent.primary` = `9.22:1`.
+- Light Mode `accent.primary` (`#147538`) on `bg.surface` (`#F5F7FA`) = `5.39:1`; `accent.onPrimary` (`#FFFFFF`) on `accent.primary` = `5.78:1`.
+- Inline `★ PR` cue and Track B PR rows MUST wrap vertically cleanly at **`150%`** font scale without clipping `LB` / `REPS` `tabular-nums` values or compressing touch targets below `44×44 pt` (iOS) / `48×48 dp` (Android).
+
+---
+
+## 7. Edge Cases & Verification Requirements
+
+Before merging final PR celebration polish in `04-workout-logging`, specs and tests MUST cover:
+1. **Uncheck → Re-check spam prevention**: Fire Track A only on a qualifying `false → true` transition; debounce rapid toggles.
+2. **Multiple PRs on the same exercise in one session**: If set 2 beats `BEST` and set 3 beats set 2, Track A fires cleanly for the new peak on set 3; Track B displays each distinct PR cleanly without duplicate rows for the same superseded set.
+3. **Cold-start baseline (`0` prior sessions)**: Confirm whether the very first logged set ever performed on an exercise counts as a silent baseline or fires PR celebration (open checkbox in §8).
+4. **Unit-switch invariance (`FR-DAT-002`)**: Evaluate PRs exclusively against canonical `weightKg` so toggling `kg ↔ lb` never triggers phantom PR animations.
+5. **Lifecycle cleanup**: Cancel active worklets, timers, and Lottie frames on unmount, modal close, or app backgrounding; zero JS-thread leaks.
+6. **Test coverage**: Unit tests for PR detection thresholds; Component tests verifying both standard and `Reduce Motion` static rendering + `testID`/`accessibilityLiveRegion`; manual/profiling `>= 60fps` check on mid-tier Android/iOS; CI build-size check confirming `<= 150 MB` (`NFR-PERF-005`).
+
+---
+
+## 8. Product Owner Sign-Off Checklist
+
+Complete all items to transition `DES-002` from `OPEN` to `APPROVED` and unblock PR celebration polish in `04-workout-logging`:
+
+- [ ] **Track A Selection (In-Session PR Hit, `FR-LOG-002`)**: Select one: `Option A` / `Option B (Lottie)` / `Option B (Skia)` / `Option C` / `Paired (A + C)`.
+- [ ] **Track B Selection (Completion Summary Showcase, `FR-LOG-005`)**: Select one: `Option A` / `Option B (Lottie <= 60 KB)` / `Option B (Skia)` / `Option C`.
+- [ ] **Cold-Start Baseline Rule**: Confirm whether the first-ever logged session of an exercise sets a silent `BEST` baseline (`recommended — avoids false PR spam on Day 1`) or triggers PR animations.
+- [ ] **Haptic Policy**: Confirm `expo-haptics` mapping in §5 (including multi-PR crescendo cap of `<= 3` pulses) and whether to expose a Settings mute toggle or follow OS haptics only.
+- [ ] **B1 Restraint Confirmation**: Confirm **zero** rainbow/gold/multi-hue confetti; any burst/accent strictly uses `accent.primary` + monochrome `text.primary`/`text.muted` within `accentBudget <= 10%`.
+- [ ] **Accessibility & `Reduce Motion` Sign-Off**: Confirm static fallback behavior (§6), `accessibilityLiveRegion` copy, and `150%` Dynamic Type wrapping.
+- [ ] **Install-Size Approval**: Confirm any new native library choice (`lottie-react-native` vs. `@shopify/react-native-skia`) stays inside `NFR-PERF-005 <= 150 MB`.
+- [ ] **Spec Unblock**: Authorize updating `OD-08` in [`docs/BRD.md`](../BRD.md) and finalizing animation requirements in `specs/04-workout-logging/spec.md` + `test-plan.md`.
+
+| Sign-Off Field | Value |
+| --- | --- |
+| **Approved Track A** | _TBD_ |
+| **Approved Track B** | _TBD_ |
+| **Decision Date** | _TBD_ |
+| **Approver** | _Product Owner_ |
