@@ -8,20 +8,24 @@ import { Platform, View } from 'react-native';
 import { getTheme } from '../theme';
 import { InMemoryExerciseRepository } from './memory/InMemoryExerciseRepository';
 import { InMemoryPreferencesRepository } from './memory/InMemoryPreferencesRepository';
+import { InMemoryRoutineRepository } from './memory/InMemoryRoutineRepository';
 import { runMigrations } from './migrations';
-import type { ExerciseRepository } from './repositories';
+import type { ExerciseRepository, RoutineRepository } from './repositories';
 import { seedCatalog } from './seedCatalog';
+import { seedStarterTemplates, STARTER_TEMPLATES } from './seedTemplates';
 import { SqliteExerciseRepository } from './sqlite/SqliteExerciseRepository';
 import {
   SqlitePreferencesRepository,
   type ExtendedPreferencesRepository,
 } from './sqlite/SqlitePreferencesRepository';
+import { SqliteRoutineRepository } from './sqlite/SqliteRoutineRepository';
 
 const DATABASE_NAME = 'workout_shuffler.db';
 
 export interface AppDataContainer {
   readonly mode: 'sqlite' | 'memory';
   readonly exercises: ExerciseRepository;
+  readonly routines: RoutineRepository;
   readonly preferences: ExtendedPreferencesRepository;
   readonly resetForTests?: () => void;
 }
@@ -32,6 +36,7 @@ function createMemoryContainer(onReset: () => void): AppDataContainer {
   return {
     mode: 'memory',
     exercises: new InMemoryExerciseRepository(),
+    routines: new InMemoryRoutineRepository(STARTER_TEMPLATES),
     preferences: new InMemoryPreferencesRepository(),
     resetForTests: onReset,
   };
@@ -78,6 +83,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const executor = createExpoSqlExecutor(db);
         await runMigrations(executor);
         await seedCatalog(executor);
+        await seedStarterTemplates(executor);
 
         if (!active) {
           await db.closeAsync().catch(() => undefined);
@@ -88,6 +94,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         setContainer({
           mode: 'sqlite',
           exercises: new SqliteExerciseRepository(executor),
+          routines: new SqliteRoutineRepository(executor),
           preferences: new SqlitePreferencesRepository(executor),
         });
       } catch (error) {

@@ -4,8 +4,10 @@ export * from './repositories';
 export * from './services';
 export * from './migrations';
 export * from './memory/InMemoryExerciseRepository';
+export * from './memory/InMemoryRoutineRepository';
 export { InMemoryPreferencesRepository } from './memory/InMemoryPreferencesRepository';
 export * from './sqlite/SqliteExerciseRepository';
+export * from './sqlite/SqliteRoutineRepository';
 export {
   DEFAULT_APP_PREFERENCES,
   SqlitePreferencesRepository,
@@ -14,4 +16,5 @@ export {
 } from './sqlite/SqlitePreferencesRepository';
 export { DataProvider, useAppData, type AppDataContainer } from './container';
 export * from './seedCatalog';
+export * from './seedTemplates';
 export * from './svgFrames';

@@ -1,0 +1,1494 @@
+[
+  {
+    "id": "tpl-r01-a",
+    "name": "Novice 5x5 — Day A",
+    "description": "Alternating full-body linear strength session (A/B/A, then B/A/B) pairing compound barbell lifts with isometric core work.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "strength",
+      "programGroupId": "R01"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r01-a-0",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 0,
+        "targetSets": 5,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Add small load increment after completing all 5x5 reps."
+      },
+      {
+        "slotId": "tpl-r01-a-1",
+        "exerciseId": "barbell_bench_press",
+        "orderIndex": 1,
+        "targetSets": 5,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Add small load increment after completing all 5x5 reps."
+      },
+      {
+        "slotId": "tpl-r01-a-2",
+        "exerciseId": "barbell_bent_over_row",
+        "orderIndex": 2,
+        "targetSets": 5,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Reset 10% after 3 consecutive stalled sessions."
+      },
+      {
+        "slotId": "tpl-r01-a-3",
+        "exerciseId": "plank",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 30,
+        "repRangeMax": 60,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Isometric hold; log seconds as reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r01-b",
+    "name": "Novice 5x5 — Day B",
+    "description": "Alternating full-body linear strength session (A/B/A, then B/A/B) pairing squat, overhead press, deadlift, and vertical pulling.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "strength",
+      "programGroupId": "R01"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r01-b-0",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 0,
+        "targetSets": 5,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Add small load increment after completing all 5x5 reps."
+      },
+      {
+        "slotId": "tpl-r01-b-1",
+        "exerciseId": "overhead_press",
+        "orderIndex": 1,
+        "targetSets": 5,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Progress linearly by smallest upper-body increment."
+      },
+      {
+        "slotId": "tpl-r01-b-2",
+        "exerciseId": "conventional_deadlift",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Uniform working sets (classic 1x5 adapted to 3x5; adjustable in editor)."
+      },
+      {
+        "slotId": "tpl-r01-b-3",
+        "exerciseId": "lat_pulldown",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-10 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r03-squat",
+    "name": "Submaximal Wave — Squat Day",
+    "description": "Four-day intermediate strength wave anchored on the back squat with posterior-chain and trunk assistance.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "strength",
+      "programGroupId": "R03"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r03-squat-0",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "4-week RPE wave: 7 -> 8 -> 9 -> deload 6."
+      },
+      {
+        "slotId": "tpl-r03-squat-1",
+        "exerciseId": "romanian_deadlift",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-squat-2",
+        "exerciseId": "leg_press",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-squat-3",
+        "exerciseId": "seated_leg_curl",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-squat-4",
+        "exerciseId": "hanging_leg_raise",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Control pelvis through full range."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r03-bench",
+    "name": "Submaximal Wave — Bench Day",
+    "description": "Four-day intermediate strength wave anchored on the barbell bench press with upper-body balance work.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "strength",
+      "programGroupId": "R03"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r03-bench-0",
+        "exerciseId": "barbell_bench_press",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "4-week RPE wave: 7 -> 8 -> 9 -> deload 6."
+      },
+      {
+        "slotId": "tpl-r03-bench-1",
+        "exerciseId": "incline_db_bench",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-bench-2",
+        "exerciseId": "chest_supported_row",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-bench-3",
+        "exerciseId": "tricep_rope_pushdown",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-bench-4",
+        "exerciseId": "cable_face_pull",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r03-deadlift",
+    "name": "Submaximal Wave — Deadlift Day",
+    "description": "Four-day intermediate strength wave anchored on the conventional deadlift with squat, hip-extension, and core work.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "strength",
+      "programGroupId": "R03"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r03-deadlift-0",
+        "exerciseId": "conventional_deadlift",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "4-week RPE wave: 7 -> 8 -> 9 -> deload 6."
+      },
+      {
+        "slotId": "tpl-r03-deadlift-1",
+        "exerciseId": "barbell_front_squat",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-deadlift-2",
+        "exerciseId": "barbell_hip_thrust",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-deadlift-3",
+        "exerciseId": "ab_wheel_rollout",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Maintain neutral spine throughout reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r03-ohp",
+    "name": "Submaximal Wave — OHP Day",
+    "description": "Four-day intermediate strength wave anchored on the overhead press with pressing, pulling, and arm accessories.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "strength",
+      "programGroupId": "R03"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r03-ohp-0",
+        "exerciseId": "overhead_press",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "4-week RPE wave: 7 -> 8 -> 9 -> deload 6."
+      },
+      {
+        "slotId": "tpl-r03-ohp-1",
+        "exerciseId": "close_grip_bench",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-ohp-2",
+        "exerciseId": "pull_up",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Add external load once top reps are achieved."
+      },
+      {
+        "slotId": "tpl-r03-ohp-3",
+        "exerciseId": "db_lateral_raise",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      },
+      {
+        "slotId": "tpl-r03-ohp-4",
+        "exerciseId": "barbell_curl",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression within rep band."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r05-d1",
+    "name": "Powerlifting Block — Day 1 (Squat / Bench)",
+    "description": "High-specificity competition block pairing primary back squat and pause bench press with front squat and upper-back support.",
+    "templateMetadata": {
+      "experienceLevel": "advanced",
+      "specialization": "strength",
+      "programGroupId": "R05"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r05-d1-0",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 0,
+        "targetSets": 5,
+        "repRangeMin": 3,
+        "repRangeMax": 3,
+        "restSeconds": 210,
+        "targetRpe": 8,
+        "isLockedByDefault": false,
+        "notes": "Block accumulation 4-6 reps -> intensification 2-4 reps."
+      },
+      {
+        "slotId": "tpl-r05-d1-1",
+        "exerciseId": "pause_bench_press",
+        "orderIndex": 1,
+        "targetSets": 5,
+        "repRangeMin": 4,
+        "repRangeMax": 4,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Brief competition pause on chest."
+      },
+      {
+        "slotId": "tpl-r05-d1-2",
+        "exerciseId": "barbell_front_squat",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 4,
+        "repRangeMax": 6,
+        "restSeconds": 150,
+        "isLockedByDefault": false,
+        "notes": "Autoregulate load to maintain crisp bar speed."
+      },
+      {
+        "slotId": "tpl-r05-d1-3",
+        "exerciseId": "seated_cable_row",
+        "orderIndex": 3,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Upper-back stability accessory."
+      },
+      {
+        "slotId": "tpl-r05-d1-4",
+        "exerciseId": "cable_chest_press",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Secondary pressing volume."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r05-d2",
+    "name": "Powerlifting Block — Day 2 (Deadlift / OHP)",
+    "description": "High-specificity competition block pairing sumo and deficit deadlifts with vertical pressing and posterior-chain durability work.",
+    "templateMetadata": {
+      "experienceLevel": "advanced",
+      "specialization": "strength",
+      "programGroupId": "R05"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r05-d2-0",
+        "exerciseId": "sumo_deadlift",
+        "orderIndex": 0,
+        "targetSets": 5,
+        "repRangeMin": 3,
+        "repRangeMax": 3,
+        "restSeconds": 210,
+        "targetRpe": 8,
+        "isLockedByDefault": false,
+        "notes": "Block accumulation -> intensification target."
+      },
+      {
+        "slotId": "tpl-r05-d2-1",
+        "exerciseId": "overhead_press",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 4,
+        "repRangeMax": 6,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Autoregulate load across block weeks."
+      },
+      {
+        "slotId": "tpl-r05-d2-2",
+        "exerciseId": "deficit_deadlift",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 4,
+        "repRangeMax": 4,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Off-the-floor strength variation."
+      },
+      {
+        "slotId": "tpl-r05-d2-3",
+        "exerciseId": "dip",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Pressing lockout accessory."
+      },
+      {
+        "slotId": "tpl-r05-d2-4",
+        "exerciseId": "back_extension",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Posterior-chain endurance support."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r05-d3",
+    "name": "Powerlifting Block — Day 3 (Comp Variants)",
+    "description": "High-specificity competition block targeting weak points with pause squats, heavy bench triples, hinge volume, and weighted pulls.",
+    "templateMetadata": {
+      "experienceLevel": "advanced",
+      "specialization": "strength",
+      "programGroupId": "R05"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r05-d3-0",
+        "exerciseId": "high_bar_pause_squat",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 3,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Paused bottom-position squat variation."
+      },
+      {
+        "slotId": "tpl-r05-d3-1",
+        "exerciseId": "barbell_bench_press",
+        "orderIndex": 1,
+        "targetSets": 6,
+        "repRangeMin": 3,
+        "repRangeMax": 3,
+        "restSeconds": 180,
+        "targetRpe": 8.5,
+        "isLockedByDefault": false,
+        "notes": "Competition-style heavy triples."
+      },
+      {
+        "slotId": "tpl-r05-d3-2",
+        "exerciseId": "good_morning",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Hinge and trunk stiffness variation."
+      },
+      {
+        "slotId": "tpl-r05-d3-3",
+        "exerciseId": "weighted_pull_up",
+        "orderIndex": 3,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 8,
+        "restSeconds": 150,
+        "isLockedByDefault": false,
+        "notes": "Add small load increment at top of rep range."
+      },
+      {
+        "slotId": "tpl-r05-d3-4",
+        "exerciseId": "skull_crusher",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Triceps lockout volume."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r06-a",
+    "name": "Full-Body Hypertrophy — Day A",
+    "description": "Beginner alternating full-body hypertrophy session (3 days/week A/B) using accessible dumbbell, cable, and barbell movements.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "hypertrophy",
+      "programGroupId": "R06"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r06-a-0",
+        "exerciseId": "goblet_squat",
+        "orderIndex": 0,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression: add load once all sets hit 12."
+      },
+      {
+        "slotId": "tpl-r06-a-1",
+        "exerciseId": "db_bench_press",
+        "orderIndex": 1,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-a-2",
+        "exerciseId": "seated_cable_row",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-a-3",
+        "exerciseId": "db_romanian_deadlift",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-a-4",
+        "exerciseId": "db_lateral_raise",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r06-a-5",
+        "exerciseId": "barbell_curl",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r06-b",
+    "name": "Full-Body Hypertrophy — Day B",
+    "description": "Beginner alternating full-body hypertrophy session (3 days/week A/B) balancing machine, cable, and dumbbell volume.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "hypertrophy",
+      "programGroupId": "R06"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r06-b-0",
+        "exerciseId": "leg_press",
+        "orderIndex": 0,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-b-1",
+        "exerciseId": "incline_db_bench",
+        "orderIndex": 1,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-b-2",
+        "exerciseId": "lat_pulldown",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r06-b-3",
+        "exerciseId": "seated_leg_curl",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r06-b-4",
+        "exerciseId": "tricep_rope_pushdown",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r06-b-5",
+        "exerciseId": "standing_calf_raise",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r08-push",
+    "name": "Push / Pull / Legs — Push",
+    "description": "Chest, shoulder, and triceps hypertrophy day built for 3-day or rolling 6-day Push/Pull/Legs cycles.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "hypertrophy",
+      "programGroupId": "R08"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r08-push-0",
+        "exerciseId": "barbell_bench_press",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 150,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 6-8 reps."
+      },
+      {
+        "slotId": "tpl-r08-push-1",
+        "exerciseId": "incline_db_bench",
+        "orderIndex": 1,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-12 reps."
+      },
+      {
+        "slotId": "tpl-r08-push-2",
+        "exerciseId": "db_shoulder_press",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-12 reps."
+      },
+      {
+        "slotId": "tpl-r08-push-3",
+        "exerciseId": "cable_fly",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r08-push-4",
+        "exerciseId": "db_lateral_raise",
+        "orderIndex": 4,
+        "targetSets": 4,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r08-push-5",
+        "exerciseId": "tricep_rope_pushdown",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r08-pull",
+    "name": "Push / Pull / Legs — Pull",
+    "description": "Back, rear-delt, and biceps hypertrophy day built for 3-day or rolling 6-day Push/Pull/Legs cycles.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "hypertrophy",
+      "programGroupId": "R08"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r08-pull-0",
+        "exerciseId": "pull_up",
+        "orderIndex": 0,
+        "targetSets": 3,
+        "repRangeMin": 6,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 6-10 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-1",
+        "exerciseId": "barbell_bent_over_row",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-10 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-2",
+        "exerciseId": "seated_cable_row",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-3",
+        "exerciseId": "cable_face_pull",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 15-20 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-4",
+        "exerciseId": "rear_delt_fly",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-5",
+        "exerciseId": "db_curl",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r08-pull-6",
+        "exerciseId": "hammer_curl",
+        "orderIndex": 6,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r08-legs",
+    "name": "Push / Pull / Legs — Legs",
+    "description": "Quad, hamstring, glute, and calf hypertrophy day built for 3-day or rolling 6-day Push/Pull/Legs cycles.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "hypertrophy",
+      "programGroupId": "R08"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r08-legs-0",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 6-8 reps."
+      },
+      {
+        "slotId": "tpl-r08-legs-1",
+        "exerciseId": "romanian_deadlift",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-10 reps."
+      },
+      {
+        "slotId": "tpl-r08-legs-2",
+        "exerciseId": "leg_press",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 12,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-12 reps."
+      },
+      {
+        "slotId": "tpl-r08-legs-3",
+        "exerciseId": "lying_leg_curl",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r08-legs-4",
+        "exerciseId": "leg_extension",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r08-legs-5",
+        "exerciseId": "standing_calf_raise",
+        "orderIndex": 5,
+        "targetSets": 4,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r11-a",
+    "name": "Muscular Endurance — Endure A",
+    "description": "High-rep full-body muscular endurance session (3 days/week A/B) using uniform straight sets and short 45-second rest periods.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "endurance",
+      "programGroupId": "R11"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r11-a-0",
+        "exerciseId": "goblet_squat",
+        "orderIndex": 0,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-a-1",
+        "exerciseId": "push_up",
+        "orderIndex": 1,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build reps before increasing difficulty."
+      },
+      {
+        "slotId": "tpl-r11-a-2",
+        "exerciseId": "inverted_row",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Hold 45s rest between sets."
+      },
+      {
+        "slotId": "tpl-r11-a-3",
+        "exerciseId": "db_romanian_deadlift",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-a-4",
+        "exerciseId": "standing_db_press",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 15 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-a-5",
+        "exerciseId": "plank",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 30,
+        "repRangeMax": 60,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Isometric hold; log seconds as reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r11-b",
+    "name": "Muscular Endurance — Endure B",
+    "description": "High-rep full-body muscular endurance session (3 days/week A/B) pairing unilateral lower work, machines, and trunk stability.",
+    "templateMetadata": {
+      "experienceLevel": "beginner",
+      "specialization": "endurance",
+      "programGroupId": "R11"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r11-b-0",
+        "exerciseId": "bodyweight_reverse_lunge",
+        "orderIndex": 0,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 16,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Total alternating reps; hold 45s rest."
+      },
+      {
+        "slotId": "tpl-r11-b-1",
+        "exerciseId": "machine_chest_press",
+        "orderIndex": 1,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-b-2",
+        "exerciseId": "lat_pulldown",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-b-3",
+        "exerciseId": "back_extension",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-b-4",
+        "exerciseId": "db_lateral_raise",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 20,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Build to 20 reps with 45s rest before adding load."
+      },
+      {
+        "slotId": "tpl-r11-b-5",
+        "exerciseId": "dead_bug",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 16,
+        "restSeconds": 45,
+        "isLockedByDefault": false,
+        "notes": "Total alternating reps; maintain lower-back contact."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r16-a",
+    "name": "Wrestling & Grappling — Mat Strength A",
+    "description": "Pulling-dominant grappling strength session emphasizing hip-hinge drive, unilateral lower strength, grip, and anti-rotation core.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "sport_specific",
+      "sportTag": "wrestling_grappling",
+      "programGroupId": "R16"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r16-a-0",
+        "exerciseId": "trap_bar_deadlift",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "3-week build / 1-week moderate rotation."
+      },
+      {
+        "slotId": "tpl-r16-a-1",
+        "exerciseId": "weighted_pull_up",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 8,
+        "restSeconds": 150,
+        "isLockedByDefault": false,
+        "notes": "3-week build / 1-week moderate rotation."
+      },
+      {
+        "slotId": "tpl-r16-a-2",
+        "exerciseId": "single_arm_db_row",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression per side."
+      },
+      {
+        "slotId": "tpl-r16-a-3",
+        "exerciseId": "bulgarian_split_squat",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression per leg."
+      },
+      {
+        "slotId": "tpl-r16-a-4",
+        "exerciseId": "cable_face_pull",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 15,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Upper-back and shoulder balance."
+      },
+      {
+        "slotId": "tpl-r16-a-5",
+        "exerciseId": "pallof_press",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Anti-rotation trunk bracing."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r16-b",
+    "name": "Wrestling & Grappling — Mat Strength B",
+    "description": "Grappling strength session emphasizing Zercher posture framing, hip extension, explosive rowing, heavy carries, and trunk flexion.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "sport_specific",
+      "sportTag": "wrestling_grappling",
+      "programGroupId": "R16"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r16-b-0",
+        "exerciseId": "zercher_squat",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 6,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "3-week build / 1-week moderate rotation."
+      },
+      {
+        "slotId": "tpl-r16-b-1",
+        "exerciseId": "landmine_press",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 6-8 reps."
+      },
+      {
+        "slotId": "tpl-r16-b-2",
+        "exerciseId": "pendlay_row",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 6,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Crisp floor-start concentric pulls."
+      },
+      {
+        "slotId": "tpl-r16-b-3",
+        "exerciseId": "barbell_hip_thrust",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-10 reps."
+      },
+      {
+        "slotId": "tpl-r16-b-4",
+        "exerciseId": "farmers_carry",
+        "orderIndex": 4,
+        "targetSets": 4,
+        "repRangeMin": 30,
+        "repRangeMax": 40,
+        "restSeconds": 75,
+        "isLockedByDefault": false,
+        "notes": "Loaded carry; log meters as reps."
+      },
+      {
+        "slotId": "tpl-r16-b-5",
+        "exerciseId": "hanging_leg_raise",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 10,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 10-15 reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r17-lower",
+    "name": "Field & Court Power — Lower",
+    "description": "Athletic lower-body power session prioritizing triple extension, bilateral squat strength, unilateral force, and eccentric hamstrings.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "sport_specific",
+      "sportTag": "field_court_power",
+      "programGroupId": "R17"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r17-lower-0",
+        "exerciseId": "hang_power_clean",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 3,
+        "repRangeMax": 3,
+        "restSeconds": 180,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "Keep reps crisp and explosive; add load only when speed holds."
+      },
+      {
+        "slotId": "tpl-r17-lower-1",
+        "exerciseId": "barbell_back_squat",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 5,
+        "repRangeMax": 5,
+        "restSeconds": 180,
+        "isLockedByDefault": false,
+        "notes": "Double progression or linear build."
+      },
+      {
+        "slotId": "tpl-r17-lower-2",
+        "exerciseId": "bulgarian_split_squat",
+        "orderIndex": 2,
+        "targetSets": 3,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression per leg."
+      },
+      {
+        "slotId": "tpl-r17-lower-3",
+        "exerciseId": "nordic_hamstring_curl",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 5,
+        "repRangeMax": 8,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Controlled eccentric hamstring reps."
+      },
+      {
+        "slotId": "tpl-r17-lower-4",
+        "exerciseId": "standing_calf_raise",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 12,
+        "repRangeMax": 15,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 12-15 reps."
+      },
+      {
+        "slotId": "tpl-r17-lower-5",
+        "exerciseId": "med_ball_rotational_slam",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Rotational power reps per side."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tpl-r17-upper",
+    "name": "Field & Court Power — Upper",
+    "description": "Athletic upper-body power session pairing overhead drive, horizontal press/pull balance, unilateral carries, and trunk stability.",
+    "templateMetadata": {
+      "experienceLevel": "intermediate",
+      "specialization": "sport_specific",
+      "sportTag": "field_court_power",
+      "programGroupId": "R17"
+    },
+    "items": [
+      {
+        "slotId": "tpl-r17-upper-0",
+        "exerciseId": "push_press",
+        "orderIndex": 0,
+        "targetSets": 4,
+        "repRangeMin": 4,
+        "repRangeMax": 5,
+        "restSeconds": 150,
+        "targetRpe": 7.5,
+        "isLockedByDefault": false,
+        "notes": "Keep reps crisp and explosive; add load only when speed holds."
+      },
+      {
+        "slotId": "tpl-r17-upper-1",
+        "exerciseId": "incline_db_bench",
+        "orderIndex": 1,
+        "targetSets": 4,
+        "repRangeMin": 6,
+        "repRangeMax": 8,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 6-8 reps."
+      },
+      {
+        "slotId": "tpl-r17-upper-2",
+        "exerciseId": "chest_supported_row",
+        "orderIndex": 2,
+        "targetSets": 4,
+        "repRangeMin": 8,
+        "repRangeMax": 10,
+        "restSeconds": 90,
+        "isLockedByDefault": false,
+        "notes": "Double progression across 8-10 reps."
+      },
+      {
+        "slotId": "tpl-r17-upper-3",
+        "exerciseId": "chin_up",
+        "orderIndex": 3,
+        "targetSets": 3,
+        "repRangeMin": 6,
+        "repRangeMax": 10,
+        "restSeconds": 120,
+        "isLockedByDefault": false,
+        "notes": "Add external load once top reps are achieved."
+      },
+      {
+        "slotId": "tpl-r17-upper-4",
+        "exerciseId": "suitcase_carry",
+        "orderIndex": 4,
+        "targetSets": 3,
+        "repRangeMin": 30,
+        "repRangeMax": 30,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Loaded unilateral carry; log meters as reps."
+      },
+      {
+        "slotId": "tpl-r17-upper-5",
+        "exerciseId": "ab_wheel_rollout",
+        "orderIndex": 5,
+        "targetSets": 3,
+        "repRangeMin": 8,
+        "repRangeMax": 12,
+        "restSeconds": 60,
+        "isLockedByDefault": false,
+        "notes": "Maintain neutral spine throughout reps."
+      }
+    ],
+    "createdAt": "2027-01-01T00:00:00.000Z",
+    "updatedAt": "2027-01-01T00:00:00.000Z"
+  }
+]
