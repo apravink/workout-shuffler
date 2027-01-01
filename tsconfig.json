@@ -26,5 +26,6 @@
     "evals/**/*.ts",
     "vitest.config.ts"
   ],
-  "exclude": ["node_modules", "dist", "coverage", ".expo"]
+  "exclude": ["node_modules", "dist", "coverage", ".expo"],
+  "extends": "expo/tsconfig.base"
 }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Medicine ball slam frame 2: explosive downward hip hinge with motion ticks">
+  <g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">
+    <!-- Lat (tapered wing along upper-back/side ribcage aligned to neutral ~42deg hinge) -->
+    <path d="M 244 226 C 239 221, 230 222, 222 230 C 213 240, 206 254, 201 267 C 199 273, 202 276, 208 273 C 220 266, 234 252, 243 238 C 246 232, 247 228, 244 226 Z"/>
+    <!-- Core / abs (3 sculpted anterior segments aligned to braced torso underside) -->
+    <path d="M 246 253 L 256 260 C 254 266, 250 270, 245 273 L 236 266 C 238 261, 242 256, 246 253 Z"/>
+    <path d="M 233 270 L 243 276 C 240 282, 236 286, 231 289 L 223 282 C 226 277, 229 273, 233 270 Z"/>
+    <path d="M 220 285 L 229 292 C 226 297, 222 301, 217 304 L 210 297 C 213 292, 216 288, 220 285 Z"/>
+  </g>
+  <g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Floor baseline -->
+    <path d="M 140 458 L 385 458" stroke-width="3.2"/>
+
+    <!-- Subtle vertical downward motion ticks above accelerating ball -->
+    <path d="M 307 230 L 307 256" stroke-width="3.8"/>
+    <path d="M 322 212 L 322 254" stroke-width="4.2"/>
+    <path d="M 337 230 L 337 256" stroke-width="3.8"/>
+
+    <!-- Heavy matte medicine ball accelerating straight down -->
+    <circle cx="320" cy="298" r="28" stroke-width="5.6"/>
+    <path d="M 294 304 C 310 312, 330 312, 346 304" stroke-width="2.6"/>
+    <path d="M 305 283 C 311 279, 319 278, 327 280" stroke-width="2.6"/>
+    <circle cx="320" cy="299" r="2.2" fill="currentColor" stroke="none"/>
+
+    <!-- Far arm driving down to top-right side of ball -->
+    <path d="M 275 233 C 285 247, 294 261, 304 274" stroke-width="4.2"/>
+
+    <!-- Sleek head profile angled downward tracking ball -->
+    <path d="M 264 202 C 268 195, 269 189, 267 183 C 266 173, 272 164, 283 162 C 294 161, 304 168, 306 179 C 308 183, 311 186, 308 190 C 306 194, 306 198, 302 200 C 298 202, 294 203, 290 202 C 285 206, 280 211, 276 217" stroke-width="5"/>
+
+    <!-- Athletic neutral hinged torso (strong flat back, braced abs) -->
+    <path d="M 264 202 C 250 204, 236 210, 224 221 C 211 234, 198 256, 184 282" stroke-width="5.2"/>
+    <path d="M 276 217 C 271 235, 261 255, 248 274 C 237 290, 225 304, 214 316" stroke-width="5.2"/>
+
+    <!-- Near arm smoothly integrated at deltoid driving ball vertically downward -->
+    <path d="M 248 220 C 256 215, 266 219, 268 228" stroke-width="3.6"/>
+    <path d="M 244 234 C 252 252, 262 270, 274 285 C 282 295, 291 301, 300 304" stroke-width="5.2"/>
+    <path d="M 266 229 C 274 246, 282 262, 291 274 C 297 281, 303 285, 310 288" stroke-width="4.8"/>
+    <!-- Near gripping palm/fingers -->
+    <path d="M 296 283 C 301 287, 303 295, 300 304" stroke-width="3.2"/>
+    <path d="M 300 304 C 306 307, 312 307, 316 303" stroke-width="3.4"/>
+
+    <!-- Athletic shorts around hinged hips -->
+    <path d="M 184 282 C 196 291, 206 303, 214 316" stroke-width="4.8"/>
+    <path d="M 184 282 C 173 297, 171 317, 180 335 C 188 349, 198 360, 210 369" stroke-width="5.2"/>
+    <path d="M 214 316 C 229 327, 243 338, 255 349" stroke-width="5.2"/>
+    <path d="M 210 369 C 226 365, 242 358, 255 349" stroke-width="4.2"/>
+    <path d="M 203 308 C 209 324, 216 338, 224 353" stroke-width="2.4"/>
+
+    <!-- Far leg planted flat slightly ahead -->
+    <path d="M 248 353 C 258 357, 265 365, 263 375 C 260 395, 253 416, 247 434" stroke-width="4.2"/>
+    <path d="M 247 434 C 257 438, 271 442, 281 446 C 285 448, 286 453, 283 456 L 246 456" stroke-width="4.2"/>
+
+    <!-- Near leg (athletic hinge bend, flat planted foot) -->
+    <path d="M 214 367 C 218 379, 220 390, 216 402 C 211 416, 208 426, 207 438" stroke-width="5.2"/>
+    <path d="M 246 357 C 247 369, 244 381, 238 394 C 236 406, 231 422, 227 438" stroke-width="5.2"/>
+    <path d="M 239 369 C 242 376, 241 384, 236 391" stroke-width="2.8"/>
+    <path d="M 219 390 C 214 401, 214 412, 216 420" stroke-width="2.6"/>
+
+    <!-- Near athletic shoe flat on floor -->
+    <path d="M 207 438 C 202 442, 199 448, 201 456 L 263 456 C 266 456, 267 451, 263 447 C 252 443, 238 440, 227 438" stroke-width="5"/>
+    <path d="M 201 452 L 264 452" stroke-width="2.6"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Medicine ball slam frame 1: overhead extended reach on toes">
+  <g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">
+    <!-- Lat (tapered wing hugging posterior-lateral ribcage from armpit to waist) -->
+    <path d="M 244 192 C 237 189, 227 192, 223 200 C 221 206, 222 214, 225 224 C 229 235, 232 246, 236 254 C 239 257, 241 255, 242 249 C 244 235, 245 215, 246 199 C 246 195, 245 193, 244 192 Z"/>
+    <!-- Core / rectus abdominis (3 sculpted anterior segments stretched tall) -->
+    <path d="M 255 203 L 267 204 C 269 208, 269 213, 267 217 L 254 217 C 253 212, 253 207, 255 203 Z"/>
+    <path d="M 254 221 L 266 221 C 268 226, 267 231, 265 235 L 253 235 C 252 230, 252 225, 254 221 Z"/>
+    <path d="M 253 239 L 265 239 C 266 244, 265 251, 262 257 L 252 257 C 251 251, 251 245, 253 239 Z"/>
+  </g>
+  <g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle floor baseline anchoring plantarflexed stance -->
+    <path d="M 148 458 L 364 458" stroke-width="3.2"/>
+
+    <!-- Heavy matte medicine ball overhead (equator seam + subtle curved sheen) -->
+    <circle cx="254" cy="54" r="28" stroke-width="5.6"/>
+    <path d="M 228 60 C 244 68, 264 68, 280 60" stroke-width="2.6"/>
+    <path d="M 239 39 C 245 35, 253 34, 261 36" stroke-width="2.6"/>
+    <circle cx="254" cy="55" r="2.2" fill="currentColor" stroke="none"/>
+
+    <!-- Far arm (straight up ahead of forehead gripping right-lower rim of ball) -->
+    <path d="M 266 112 C 268 96, 270 84, 274 74" stroke-width="4.2"/>
+    <path d="M 256 110 C 257 97, 259 88, 261 81" stroke-width="4.2"/>
+    <path d="M 274 74 C 279 69, 282 62, 280 56" stroke-width="3.8"/>
+
+    <!-- Sleek side-profile head tilted slightly upward toward ball -->
+    <path d="M 256 161 C 260 155, 267 151, 273 148 C 277 146, 277 142, 276 137 C 280 135, 281 131, 277 126 C 276 117, 270 110, 261 109 C 256 109, 252 110, 249 112" stroke-width="5"/>
+    <path d="M 232 152 C 231 144, 231 137, 234 131" stroke-width="4"/>
+
+    <!-- Near arm (straight vertical overhead along ear line) -->
+    <path d="M 235 180 C 233 164, 233 146, 234 128 C 235 108, 235 90, 234 74 C 230 68, 228 61, 230 53" stroke-width="5.2"/>
+    <path d="M 253 175 C 252 158, 252 140, 252 122 C 251 105, 250 92, 248 81" stroke-width="4.8"/>
+    <!-- Near palm/thumb cupping ball -->
+    <path d="M 234 74 C 240 72, 246 74, 249 80" stroke-width="3.4"/>
+    <!-- Integrated deltoid contour -->
+    <path d="M 235 180 C 235 189, 241 195, 249 193 C 255 190, 257 183, 254 175" stroke-width="3.4"/>
+
+    <!-- Athletic torso: strong upright back, lifted chest, braced waist -->
+    <path d="M 231 160 C 221 174, 214 191, 214 210 C 215 228, 222 248, 228 266" stroke-width="5.2"/>
+    <path d="M 256 161 C 268 171, 277 186, 277 203 C 276 222, 272 244, 269 266" stroke-width="5.2"/>
+    <!-- Subtle chest/pec line -->
+    <path d="M 256 191 C 264 194, 272 194, 276 190" stroke-width="2.8"/>
+
+    <!-- Athletic shorts with curved hem tension -->
+    <path d="M 227 266 C 241 271, 256 271, 270 266" stroke-width="4.8"/>
+    <path d="M 227 266 C 218 282, 216 300, 221 318 C 224 328, 227 334, 230 339" stroke-width="5.2"/>
+    <path d="M 270 266 C 275 284, 276 304, 272 325 C 271 330, 270 334, 268 338" stroke-width="5.2"/>
+    <path d="M 228 339 C 242 345, 258 344, 270 338" stroke-width="4.2"/>
+    <path d="M 251 273 L 249 325" stroke-width="2.4"/>
+
+    <!-- Far leg (plantarflexed on toes ahead of near leg for depth) -->
+    <path d="M 271 325 C 280 335, 283 348, 280 364 C 278 380, 274 398, 268 416" stroke-width="4.2"/>
+    <path d="M 268 416 C 277 427, 290 438, 304 446 C 308 449, 309 453, 306 456 L 278 456" stroke-width="4.2"/>
+
+    <!-- Near leg (tall extended quad & flexed gastrocnemius calf) -->
+    <path d="M 233 341 C 228 356, 228 370, 234 382 C 231 394, 231 408, 226 420" stroke-width="5.2"/>
+    <path d="M 266 340 C 268 355, 266 369, 261 381 C 262 394, 258 408, 251 420" stroke-width="5.2"/>
+    <!-- Kneecap & flexed calf cue -->
+    <path d="M 251 356 C 258 361, 261 368, 259 376" stroke-width="2.8"/>
+    <path d="M 239 379 C 234 390, 236 401, 241 408" stroke-width="2.6"/>
+
+    <!-- Near foot / athletic shoe sharply raised on toes (plantarflexed) -->
+    <path d="M 226 420 C 221 424, 220 431, 224 436 C 234 442, 246 447, 254 456 L 287 456 C 291 456, 293 451, 289 446 C 279 437, 264 429, 251 420" stroke-width="5"/>
+    <path d="M 224 432 C 236 439, 248 445, 256 452 L 290 452" stroke-width="2.6"/>
+  </g>
+</svg>

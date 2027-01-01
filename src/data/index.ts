@@ -3,3 +3,7 @@
 export * from './repositories';
 export * from './services';
 export * from './migrations';
+export * from './memory/InMemoryExerciseRepository';
+export * from './sqlite/SqliteExerciseRepository';
+export * from './seedCatalog';
+export * from './svgFrames';

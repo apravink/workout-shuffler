@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">
+    <!-- Right external oblique (exposed & coiled along right flank in full left rotation) -->
+    <path fill-opacity="0.9" d="M242 281 C262 287 282 299 295 313 C291 319 285 324 277 328 C263 316 246 306 232 299 C234 291 237 285 242 281 Z"/>
+    <!-- Curved core / rectus abdominis twisting forward-left cleanly clear of right arm -->
+    <path fill-opacity="0.64" d="M229 306 C239 310 248 316 254 322 C249 328 243 333 236 336 C228 330 220 324 214 319 C219 313 224 309 229 306 Z"/>
+    <path fill-opacity="0.62" d="M256 322 C266 327 274 332 280 336 C275 342 268 346 259 350 C251 344 244 339 238 334 C244 329 250 325 256 322 Z"/>
+    <!-- Lower edge oblique accent tucked smoothly against shorts waist -->
+    <path fill-opacity="0.82" d="M212 323 C220 329 228 335 236 340 C231 344 226 346 221 346 C213 341 206 335 201 330 C204 327 208 325 212 323 Z"/>
+  </g>
+  <g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle ground line -->
+    <path stroke-width="3" stroke-opacity="0.32" d="M56 468 L170 468 M180 468 L266 468 M334 468 L446 468"/>
+
+    <!-- Dramatic high-right to low-left transverse rotational slam trail arc -->
+    <path stroke-width="3.6" stroke-opacity="0.48" stroke-dasharray="10 8" d="M368 88 C294 68 188 118 118 238 C98 272 86 306 82 340"/>
+    <path stroke-width="3.6" stroke-opacity="0.58" d="M72 326 L81 343 L94 331"/>
+
+    <!-- Crisp radial floor impact bounce ticks around med ball outside left foot -->
+    <path stroke-width="4.5" d="M76 458 L56 452 M72 440 L52 426 M84 420 L68 400"/>
+    <path stroke-width="4.5" d="M152 458 L168 450 M152 438 L166 426"/>
+    <!-- Subtle impact contact shadow & rebound curve -->
+    <ellipse cx="116" cy="466" rx="34" ry="4" fill="currentColor" fill-opacity="0.22" stroke="none"/>
+    <path stroke-width="2.8" stroke-opacity="0.55" d="M66 466 C64 454 66 444 74 434"/>
+
+    <!-- Head (hinged forward-left looking directly down at the slamming ball) -->
+    <path stroke-width="6.5" d="M152 222 C166 212 184 218 190 232 C196 246 190 262 178 268 C164 274 148 266 142 250 C138 238 142 228 152 222 Z"/>
+    <!-- Neck and strong athletic traps joining torso seamlessly -->
+    <path stroke-width="5.5" d="M180 266 C182 274 182 280 176 286 M190 248 C200 256 212 262 224 268"/>
+
+    <!-- Torso (deep athletic forward hinge, rotated strongly left) -->
+    <path stroke-width="6.5" d="M224 268 C252 274 286 288 314 312"/>
+    <path stroke-width="6.5" d="M202 330 C220 340 238 350 256 356"/>
+    <!-- Exposed right oblique & serratus contours -->
+    <path stroke-width="3" stroke-opacity="0.82" d="M242 282 C260 288 278 300 292 312"/>
+    <path stroke-width="2.8" stroke-opacity="0.72" d="M234 300 C248 308 266 320 280 332"/>
+    <path stroke-width="2.4" stroke-opacity="0.65" d="M254 320 L238 336 M236 308 L222 322"/>
+
+    <!-- Left arm (far arm with sculpted deltoid/bicep/elbow taper down to left edge of ball) -->
+    <path stroke-width="6.5" d="M176 286 C162 294 150 308 142 324 C132 342 122 362 110 382 C102 396 96 406 94 414"/>
+    <path stroke-width="6.5" d="M182 322 C170 336 158 352 146 368 C134 384 124 398 116 410"/>
+    <path stroke-width="5.2" d="M94 414 C90 422 96 426 102 422 M116 410 C112 416 106 416 104 412"/>
+
+    <!-- Right arm (closer arm rotated forward with defined deltoid, bicep curve & forearm drive) -->
+    <path stroke-width="6.5" d="M224 268 C210 278 198 294 188 312 C176 332 164 354 154 374 C146 390 142 400 138 408"/>
+    <path stroke-width="6.5" d="M230 296 C216 312 204 330 192 348 C180 368 166 390 156 410"/>
+    <path stroke-width="3.2" stroke-opacity="0.8" d="M214 278 C216 288 214 294 208 300 M190 326 C188 336 184 342 178 346"/>
+    <!-- Right hand driving top-right edge of ball -->
+    <path stroke-width="5.2" d="M138 408 C134 414 140 418 148 416 M156 410 C152 416 146 418 142 414"/>
+
+    <!-- Heavy Medicine Ball (slamming/flattening slightly on floor OUTSIDE the left foot at x=116) -->
+    <path fill="currentColor" fill-opacity="0.14" stroke="none" d="M88 442 A29 29 0 1 1 144 442 C142 456 130 465 116 465 C102 465 90 456 88 442 Z"/>
+    <path fill="currentColor" fill-opacity="0.24" stroke="none" d="M89 448 C102 458 130 458 143 448 C140 459 129 465 116 465 C103 465 92 459 89 448 Z"/>
+    <path stroke-width="6.5" d="M88 442 A29 29 0 1 1 144 442 C141 456 132 465 116 465 C100 465 91 456 88 442 Z"/>
+    <!-- Bold dual-band rubber med-ball seams -->
+    <path stroke-width="3.6" d="M89 428 C104 438 128 438 143 428"/>
+    <path stroke-width="3.6" d="M89 442 C104 452 128 452 143 442"/>
+    <path stroke-width="2.6" stroke-opacity="0.72" d="M116 408 C111 416 111 422 116 432 M116 450 C120 457 120 461 116 465"/>
+    <circle cx="104" cy="439" r="1.8" fill="currentColor" stroke="none"/>
+    <circle cx="116" cy="442" r="1.8" fill="currentColor" stroke="none"/>
+    <circle cx="128" cy="439" r="1.8" fill="currentColor" stroke="none"/>
+
+    <!-- Shorts (deep split quarter-squat rotated left with smooth glute/hip curve) -->
+    <path stroke-width="6.5" d="M256 356 C280 348 302 332 314 312"/>
+    <path stroke-width="3.5" d="M262 364 C284 356 306 340 318 322"/>
+    <!-- Lead thigh shorts sleeve -->
+    <path stroke-width="6.5" d="M256 356 L198 374 C196 392 208 408 228 412 L274 382"/>
+    <!-- Rear thigh shorts sleeve -->
+    <path stroke-width="6.5" d="M314 312 C330 320 346 336 364 364 C350 380 330 390 312 392 L286 366"/>
+    <path stroke-width="3.2" d="M274 382 L286 366 M220 386 C234 378 248 372 262 370 M322 362 C336 356 348 358 354 364"/>
+
+    <!-- Left leg (deep bent lead leg, firmly planted right of the ball!) -->
+    <path stroke-width="6.5" d="M198 380 C188 390 186 402 194 416 C202 428 208 436 212 444"/>
+    <path stroke-width="6.5" d="M234 408 C236 420 236 430 236 440"/>
+    <path stroke-width="3.4" d="M200 400 C210 406 222 406 228 398"/>
+    <path stroke-width="3" stroke-opacity="0.72" d="M226 418 C228 426 228 432 226 438"/>
+    <!-- Left sneaker (flat planted at x=182..244, unmistakable 38px gap from ball x=145!) -->
+    <path stroke-width="6" d="M212 444 C202 448 190 451 180 455 C176 458 178 466 190 466 L238 466 C246 466 246 454 236 440 C228 446 218 446 212 444 Z"/>
+    <path stroke-width="3" d="M182 460 L240 460 M204 449 L212 453"/>
+
+    <!-- Right leg (extended back-right pivoting hard on toes, heel high off floor) -->
+    <path stroke-width="6.5" d="M318 390 C338 406 356 420 374 436"/>
+    <path stroke-width="6.5" d="M360 368 C378 384 394 400 406 418"/>
+    <path stroke-width="3.4" d="M342 388 C352 390 360 386 364 380"/>
+    <path stroke-width="3" stroke-opacity="0.72" d="M366 394 C374 400 380 406 384 414"/>
+    <!-- Right sneaker (full-length pivoting sharply on forefoot/toes, heel lifted ~44px!) -->
+    <path stroke-width="6" d="M374 436 L360 456 C358 462 362 466 372 466 L392 466 C400 466 408 456 418 442 C424 432 424 422 414 418 L406 418 C396 428 384 436 374 436 Z"/>
+    <path stroke-width="3" d="M364 460 L390 460 C398 456 408 444 416 428 M384 446 L392 448"/>
+  </g>
+</svg>

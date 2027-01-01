@@ -15,7 +15,8 @@ export type AccentRole =
   | 'shuffleSwappedMarker'
   | 'shuffleButtonBorder'
   | 'lockedExerciseIcon'
-  | 'prHighlight';
+  | 'prHighlight'
+  | 'exerciseMuscleHighlight';
 
 export interface ColorPalette {
   readonly bg: {

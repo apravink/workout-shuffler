@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">
+    <path d="M 235 92 C 224 98 210 115 202 118 Q 222 122 241 117 Q 237 100 235 92 Z"/>
+    <path d="M 279 90 C 290 96 303 112 311 115 Q 292 119 273 114 Q 277 98 279 90 Z"/>
+    <path d="M 237 187 Q 246 181 255.5 185 L 255.5 242 Q 248 245 242 238 C 236 221 234 205 237 187 Z"/>
+    <path d="M 260.5 185 Q 270 181 279 187 C 282 205 280 221 274 238 Q 268 245 260.5 242 Z"/>
+    <path d="M 165 220 Q 175.5 213 186 221 C 185 243 169 268 168 273 Q 162.8 277 157.5 272 C 154.5 261 159.5 237 165 220 Z"/>
+    <path d="M 325 217 Q 335.5 208 346 215 C 351.5 232 357.5 254 354.5 265 Q 349.2 270 344 266 C 343 261 326 239 325 217 Z"/>
+  </g>
+  <g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="138" y1="326.6" x2="150" y2="319.9" stroke-width="2.7"/>
+    <line x1="134" y1="319.4" x2="146" y2="312.7" stroke-width="2.7"/>
+    <path d="M 171.1 299.2 L 178.9 295 L 210.8 293.2" stroke-width="2.7"/>
+    <path d="M 174.9 306.4 L 181.1 303 L 211.2 301.3" stroke-width="2.7"/>
+    <path d="M 303.8 287.9 L 322.8 286.9 L 332.1 291" stroke-width="2.7"/>
+    <path d="M 304.2 296.1 L 321.2 295.1 L 328.7 298.5" stroke-width="2.7"/>
+    <line x1="358.8" y1="312" x2="374.4" y2="318.8" stroke-width="2.7"/>
+    <line x1="362" y1="304.5" x2="377.6" y2="311.2" stroke-width="2.7"/>
+    <path d="M 240 47 C 241 28 275 28 276 50 C 277 67 272 80 263 86 Q 258 89 252 84 C 243 76 239 63 240 47 Z" stroke-width="3.5"/>
+    <path d="M 240 56 Q 234 59 240 68" stroke-width="2.3"/>
+    <path d="M 262 85 Q 253 78 247 69" stroke-width="1.8"/>
+    <path d="M 245 77 Q 237 87 235 89" stroke-width="3.3"/>
+    <path d="M 269 78 Q 277 87 279 87" stroke-width="3.3"/>
+    <path d="M 248 86 Q 259 104 262 119" stroke-width="1.9"/>
+    <path d="M 268 86 Q 264 104 262 119" stroke-width="1.9"/>
+    <path d="M 235 89 C 223 97 209 111 195 114 C 179 119 167 134 172 152" stroke-width="3.6"/>
+    <path d="M 279 87 C 291 95 304 108 318 111 C 334 116 346 131 341 149" stroke-width="3.6"/>
+    <path d="M 261 119 Q 227 125 197 117" stroke-width="2.1"/>
+    <path d="M 264 119 Q 286 121 316 114" stroke-width="2.1"/>
+    <path d="M 258 139 L 258 172 Q 232 183 209 169 Q 201 161 199 146" stroke-width="2.6"/>
+    <path d="M 262 139 L 262 172 Q 290 181 308 167 Q 314 159 315 144" stroke-width="2.6"/>
+    <path d="M 208 168 Q 211 202 221 250" stroke-width="3.5"/>
+    <path d="M 309 166 Q 305 200 293 247" stroke-width="3.5"/>
+    <line x1="258" y1="185" x2="258" y2="241" stroke-width="2.0"/>
+    <path d="M 239 202 Q 248 205 255 203" stroke-width="1.9"/>
+    <path d="M 261 203 Q 268 205 277 202" stroke-width="1.9"/>
+    <path d="M 239 221 Q 248 224 255 222" stroke-width="1.9"/>
+    <path d="M 261 222 Q 268 224 277 221" stroke-width="1.9"/>
+    <path d="M 236 188 Q 234 215 242 240" stroke-width="1.9"/>
+    <path d="M 280 188 Q 282 215 274 240" stroke-width="1.9"/>
+    <path d="M 172 152 C 164 174 159 196 163 211 C 152 228 149.5 258 153.5 279" stroke-width="3.5"/>
+    <path d="M 202 162 C 197 182 195 198 190 213 C 189 234 173 260 172 280" stroke-width="3.2"/>
+    <path d="M 173 154 Q 189 165 200 155" stroke-width="2.1"/>
+    <path d="M 168 210 Q 180 216 187 214" stroke-width="1.8"/>
+    <path d="M 166 227 Q 170 248 162.5 275" stroke-width="1.7"/>
+    <path d="M 341 149 C 349 171 352 193 348 206 C 359 224 362.5 252 358.5 272" stroke-width="3.5"/>
+    <path d="M 312 159 C 316 179 317 194 321 209 C 322 229 339 253 340 273" stroke-width="3.2"/>
+    <path d="M 340 151 Q 324 161 313 152" stroke-width="2.1"/>
+    <path d="M 324 210 Q 333 212 343 205" stroke-width="1.8"/>
+    <path d="M 345 222 Q 341 243 349.5 268" stroke-width="1.7"/>
+    <path d="M 221 250 Q 257 255 293 247" stroke-width="3.3"/>
+    <path d="M 220 259 Q 257 264 294 256" stroke-width="2.1"/>
+    <path d="M 254 262 Q 252 271 253 275" stroke-width="1.7"/>
+    <path d="M 260 262 Q 263 270 262 274" stroke-width="1.7"/>
+    <path d="M 221 250 Q 209 285 206 323" stroke-width="3.5"/>
+    <path d="M 293 247 Q 305 281 308 317" stroke-width="3.5"/>
+    <path d="M 206 323 Q 228 330 251 323" stroke-width="3.0"/>
+    <path d="M 263 319 Q 285 325 308 317" stroke-width="3.0"/>
+    <path d="M 251 323 Q 253 308 257 297 Q 261 306 263 319" stroke-width="2.5"/>
+    <line x1="210" y1="325" x2="210" y2="343.8" stroke-width="3.4"/>
+    <line x1="246" y1="325" x2="246" y2="341.8" stroke-width="3.2"/>
+    <line x1="268" y1="321" x2="268" y2="340.6" stroke-width="3.4"/>
+    <line x1="304" y1="319" x2="304" y2="338.6" stroke-width="3.2"/>
+    <path d="M 211 360.4 Q 209 378 212 396 C 204 414 205 428 212 454" stroke-width="3.5"/>
+    <path d="M 246 358.4 Q 245 376 242 396 C 244 414 240 429 231 454" stroke-width="3.3"/>
+    <path d="M 222 364.4 Q 227 372 225 385" stroke-width="2.0"/>
+    <path d="M 219 394 Q 227 399 235 393" stroke-width="2.0"/>
+    <path d="M 231 452 C 236.5 458 237.5 468 230.5 470 L 199.5 472.5 C 186.5 472 185.5 461 197.5 458 Q 208.5 457 212 452" stroke-width="3.2"/>
+    <path d="M 232.5 464.5 Q 212.5 467 191.5 465" stroke-width="1.9"/>
+    <path d="M 230.5 454 Q 221.5 459 212.5 454" stroke-width="1.8"/>
+    <path d="M 215.5 460 L 208.5 462.5" stroke-width="1.8"/>
+    <path d="M 268 357.2 Q 270 374 273 393 C 271 411 275 425 284 449" stroke-width="3.3"/>
+    <path d="M 303 355.2 Q 305 374 302 393 C 310 411 309 425 303 449" stroke-width="3.5"/>
+    <path d="M 292 359.2 Q 287 368 289 382" stroke-width="2.0"/>
+    <path d="M 281 391 Q 288 396 296 390" stroke-width="2.0"/>
+    <path d="M 284.2 447 C 278.8 452.9 277.8 463 284.7 465 L 315.1 467.4 C 327.8 467 328.8 456.2 317 453.2 Q 306.2 451.9 302.8 447" stroke-width="3.2"/>
+    <path d="M 282.7 459.6 Q 302.3 462.1 322.9 460.1" stroke-width="1.9"/>
+    <path d="M 284.7 449 Q 293.5 453.9 302.3 449" stroke-width="1.8"/>
+    <path d="M 299.4 454.8 L 306.2 457.3" stroke-width="1.8"/>
+    <path d="M 139.2 323.7 L 187 348.1 L 326.7 340.3 L 372.7 315.8" stroke-width="3.2"/>
+    <path d="M 134.8 332.3 L 185 357.9 L 329.3 349.7 L 377.3 324.2" stroke-width="3.2"/>
+    <path d="M 158.4 338.1 L 159 304 M 165.4 340.1 L 166 305" stroke-width="2.7"/>
+    <path d="M 159 311.3 L 156 296" stroke-width="2.2"/>
+    <path d="M 347.8 332.1 L 346 298 M 354.8 330.1 L 353 297" stroke-width="2.7"/>
+    <path d="M 346.8 303.3 L 356 289" stroke-width="2.2"/>
+    <path d="M 153 280 Q 163 278 173 281 C 175 289 175 298 172 304 Q 163 307 154 304 C 151 297 151 288 153 280 Z" stroke-width="3.0"/>
+    <line x1="155" y1="289.5" x2="171" y2="289" stroke-width="2.0"/>
+    <line x1="155" y1="294.8" x2="171" y2="294.3" stroke-width="2.0"/>
+    <line x1="155" y1="299.8" x2="171" y2="299.3" stroke-width="2.0"/>
+    <path d="M 339 273 Q 349 271 359 274 C 361 282 361 291 358 297 Q 349 300 340 297 C 337 290 337 281 339 273 Z" stroke-width="3.0"/>
+    <line x1="341" y1="282.5" x2="357" y2="282" stroke-width="2.0"/>
+    <line x1="341" y1="287.8" x2="357" y2="287.3" stroke-width="2.0"/>
+    <line x1="341" y1="292.8" x2="357" y2="292.3" stroke-width="2.0"/>
+    <path d="M 72 273 L 86 273 A 19 55 0 0 1 86 383 L 72 383" stroke-width="3.2"/>
+    <path d="M 79 273 A 19 55 0 0 1 79 383" stroke-width="1.9"/>
+    <ellipse cx="72" cy="328" rx="19" ry="55" stroke-width="3.2"/>
+    <ellipse cx="72" cy="328" rx="13.7" ry="40.7" stroke-width="1.9"/>
+    <ellipse cx="72" cy="328" rx="5.7" ry="12.7" stroke-width="1.9"/>
+    <path d="M 65.9 318 L 57.9 318.5 A 3.5 9.5 0 0 0 57.9 337.5 L 65.9 338" stroke-width="2.3"/>
+    <path d="M 56.9 322.2 L 28 322.7 A 2.8 5.3 0 0 0 28 333.3 L 56.9 333.8" stroke-width="2.8"/>
+    <ellipse cx="28" cy="328" rx="2.0" ry="4.8" stroke-width="1.6"/>
+    <line x1="105" y1="322.2" x2="130" y2="320.2" stroke-width="2.9"/>
+    <line x1="105" y1="333.8" x2="130" y2="331.8" stroke-width="2.9"/>
+    <line x1="117.5" y1="319" x2="117.5" y2="337" stroke-width="2.8"/>
+    <path d="M 130 317.5 L 137 317.5 L 137 334.5 L 130 334.5 Z" stroke-width="2.6"/>
+    <path d="M 440 268 L 427 268 A 18 52 0 0 0 427 372 L 440 372" stroke-width="3.2"/>
+    <path d="M 433.5 268 A 18 52 0 0 0 433.5 372" stroke-width="1.9"/>
+    <ellipse cx="440" cy="320" rx="18" ry="52" stroke-width="3.2"/>
+    <ellipse cx="440" cy="320" rx="13" ry="38.5" stroke-width="1.9"/>
+    <ellipse cx="440" cy="320" rx="5.4" ry="12" stroke-width="1.9"/>
+    <path d="M 445.8 310 L 453.8 310.5 A 3.5 9.5 0 0 1 453.8 329.5 L 445.8 330" stroke-width="2.3"/>
+    <path d="M 454.8 314.2 L 484 314.7 A 2.8 5.3 0 0 1 484 325.3 L 454.8 325.8" stroke-width="2.8"/>
+    <ellipse cx="484" cy="320" rx="2.0" ry="4.8" stroke-width="1.6"/>
+    <line x1="409" y1="314.2" x2="382" y2="312.2" stroke-width="2.9"/>
+    <line x1="409" y1="325.8" x2="382" y2="323.8" stroke-width="2.9"/>
+    <line x1="395.5" y1="311" x2="395.5" y2="329" stroke-width="2.8"/>
+    <path d="M 382 309.5 L 375 309.5 L 375 326.5 L 382 326.5 Z" stroke-width="2.6"/>
+  </g>
+</svg>

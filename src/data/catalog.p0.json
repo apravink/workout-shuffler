@@ -1,0 +1,6488 @@
+[
+  {
+    "id": "ab_wheel_rollout",
+    "name": "Ab Wheel Rollout",
+    "aliases": ["Ab Wheel", "Ab Roller", "Kneeling Rollout"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["shoulders", "lats", "hip_flexors"],
+    "movementPattern": "core",
+    "equipment": "ab_wheel",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "ab_wheel_rollout/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "ab_wheel_rollout/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "ab_wheel_rollout/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.18,
+      "stabilizationFactor": 1.24,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.45,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "plank",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "hanging_leg_raise",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "dead_bug",
+        "similarityScore": 0.78,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "cable_crunch",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "arnold_press",
+    "name": "Arnold Press",
+    "aliases": ["DB Arnold Press", "Rotational Dumbbell Press"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "upper_back"],
+    "movementPattern": "vertical_push",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "arnold_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "arnold_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "arnold_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.15,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_shoulder_press",
+        "similarityScore": 0.78,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "assisted_pull_up",
+    "name": "Assisted Pull-Up",
+    "aliases": ["Assisted Chin-Up", "Machine Assisted Pull-Up", "Band Pull-Up"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["upper_back", "biceps"],
+    "movementPattern": "vertical_pull",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "assisted",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "assisted_pull_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "assisted_pull_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "assisted_pull_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.9,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.93,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "lat_pulldown",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "neutral_grip_pulldown",
+        "similarityScore": 0.86,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.9,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "chin_up",
+        "similarityScore": 0.86,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "back_extension",
+    "name": "Back Extension",
+    "aliases": ["Hyperextension", "45-Degree Back Extension", "Roman Chair Extension"],
+    "primaryMuscles": ["lower_back", "glutes"],
+    "secondaryMuscles": ["hamstrings"],
+    "movementPattern": "hinge",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "back_extension/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "back_extension/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "back_extension/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.92,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.95,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.55,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_pull_through",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "good_morning",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.74,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "band_pull_apart",
+    "name": "Band Pull-Apart",
+    "aliases": ["Pull-Apart", "Resistance Band Pull-Apart"],
+    "primaryMuscles": ["upper_back", "shoulders"],
+    "secondaryMuscles": ["traps"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "band",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "band_pull_apart/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "band_pull_apart/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "band_pull_apart/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.45,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_face_pull",
+        "similarityScore": 0.88,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "rear_delt_fly",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "reverse_pec_deck",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "inverted_row",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "barbell_back_squat",
+    "name": "Barbell Back Squat",
+    "aliases": ["Back Squat", "BB Squat", "Squat", "Low Bar Squat", "High Bar Squat"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "lower_back"],
+    "movementPattern": "squat",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_back_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_back_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "barbell_back_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "high_bar_pause_squat",
+        "similarityScore": 0.94,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "zercher_squat",
+        "similarityScore": 0.8,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.74,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "barbell_bench_press",
+    "name": "Barbell Bench Press",
+    "aliases": ["Bench Press", "BB Bench", "Flat Bench", "BP", "Flat BB Bench"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_bench_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_bench_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "barbell_bench_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "pause_bench_press",
+        "similarityScore": 0.95,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_barbell_bench",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "floor_press",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "barbell_bent_over_row",
+    "name": "Barbell Bent-Over Row",
+    "aliases": ["Barbell Row", "BB Row", "Bent-Over Row", "BOR"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "lower_back", "forearms", "traps"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_bent_over_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_bent_over_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "barbell_bent_over_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "pendlay_row",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "t_bar_row",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "single_arm_db_row",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "seated_cable_row",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.81,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "barbell_curl",
+    "name": "Barbell Curl",
+    "aliases": ["BB Curl", "Standing Barbell Curl", "Bicep Barbell Curl"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "movementPattern": "isolation",
+    "equipment": "barbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_curl/frame-1.svg",
+        "format": "svg",
+        "width": 221,
+        "height": 275
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_curl/frame-2.svg",
+        "format": "svg",
+        "width": 221,
+        "height": 275
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.42,
+      "stabilizationFactor": 1.02,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_curl",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hammer_curl",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_db_curl",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "barbell_front_squat",
+    "name": "Barbell Front Squat",
+    "aliases": ["Front Squat", "BB Front Squat"],
+    "primaryMuscles": ["quads", "core"],
+    "secondaryMuscles": ["glutes", "upper_back", "hamstrings"],
+    "movementPattern": "squat",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_front_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_front_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "barbell_front_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.18,
+      "stabilizationFactor": 1.18,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.04,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "zercher_squat",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "goblet_squat",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "barbell_hip_thrust",
+    "name": "Barbell Hip Thrust",
+    "aliases": ["Hip Thrust", "BB Hip Thrust", "Glute Bridge"],
+    "primaryMuscles": ["glutes"],
+    "secondaryMuscles": ["hamstrings", "core"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "barbell_hip_thrust/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "barbell_hip_thrust/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "barbell_hip_thrust/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.85,
+      "stabilizationFactor": 0.88,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.85,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_pull_through",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "kettlebell_swing",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "back_extension",
+        "similarityScore": 0.72,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "bodyweight_reverse_lunge",
+    "name": "Bodyweight Reverse Lunge",
+    "aliases": ["BW Reverse Lunge", "Reverse Lunge (BW)", "Step-Back Lunge"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core"],
+    "movementPattern": "lunge",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "bodyweight_reverse_lunge/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "bodyweight_reverse_lunge/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "bodyweight_reverse_lunge/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 1.18,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.78,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "reverse_lunge",
+        "similarityScore": 0.93,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "walking_lunge",
+        "similarityScore": 0.85,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "step_up",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "bulgarian_split_squat",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "bulgarian_split_squat",
+    "name": "Bulgarian Split Squat",
+    "aliases": ["BSS", "Rear-Foot-Elevated Split Squat", "RFESS", "DB Bulgarian Split Squat"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "adductors"],
+    "movementPattern": "lunge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "bulgarian_split_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "bulgarian_split_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "bulgarian_split_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.15,
+      "stabilizationFactor": 1.28,
+      "unilateralFactor": 1.1,
+      "romWorkFactor": 1.1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "reverse_lunge",
+        "similarityScore": 0.88,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "walking_lunge",
+        "similarityScore": 0.86,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "step_up",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "bodyweight_reverse_lunge",
+        "similarityScore": 0.78,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "cable_chest_press",
+    "name": "Cable Chest Press",
+    "aliases": ["Standing Cable Chest Press", "Dual Cable Press"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders", "core"],
+    "movementPattern": "horizontal_push",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_chest_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_chest_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_chest_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.22,
+      "stabilizationFactor": 1.2,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.85,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "push_up",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_fly",
+        "similarityScore": 0.75,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Cable Crunch",
+    "aliases": ["Kneeling Cable Crunch", "Rope Ab Crunch"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["obliques", "hip_flexors"],
+    "movementPattern": "core",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_crunch/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_crunch/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_crunch/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 0.96,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "hanging_leg_raise",
+        "similarityScore": 0.85,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "ab_wheel_rollout",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "dead_bug",
+        "similarityScore": 0.72,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "med_ball_slam",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "cable_face_pull",
+    "name": "Cable Face Pull",
+    "aliases": ["Face Pull", "Rope Face Pull"],
+    "primaryMuscles": ["upper_back", "shoulders"],
+    "secondaryMuscles": ["traps", "biceps"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_face_pull/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_face_pull/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_face_pull/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.32,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "band_pull_apart",
+        "similarityScore": 0.88,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "reverse_pec_deck",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "rear_delt_fly",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "inverted_row",
+        "similarityScore": 0.68,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "cable_fly",
+    "name": "Cable Fly",
+    "aliases": ["Cable Chest Fly", "Cable Crossover", "Standing Cable Fly"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "isolation",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_fly/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_fly/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_fly/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.62,
+      "stabilizationFactor": 1.08,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "pec_deck",
+        "similarityScore": 0.91,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.75,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Cable Lateral Raise",
+    "aliases": ["Single-Arm Cable Lateral Raise", "Side Cable Raise"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["traps"],
+    "movementPattern": "isolation",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_lateral_raise/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_lateral_raise/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_lateral_raise/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.9,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1.1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_lateral_raise",
+        "similarityScore": 0.92,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "rear_delt_fly",
+        "similarityScore": 0.72,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "arnold_press",
+        "similarityScore": 0.64,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "cable_pull_through",
+    "name": "Cable Pull-Through",
+    "aliases": ["Pull-Through", "Rope Pull-Through", "Cable Hip Hinge"],
+    "primaryMuscles": ["glutes", "hamstrings"],
+    "secondaryMuscles": ["lower_back", "core"],
+    "movementPattern": "hinge",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_pull_through/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_pull_through/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_pull_through/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.15,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.98,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_hip_thrust",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "kettlebell_swing",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "back_extension",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "cable_woodchopper",
+    "name": "Cable Woodchopper",
+    "aliases": ["Woodchop", "Cable Woodchop", "High-to-Low Chop"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["obliques", "shoulders", "glutes"],
+    "movementPattern": "core",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "cable_woodchopper/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "cable_woodchopper/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "cable_woodchopper/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.1,
+      "stabilizationFactor": 1.18,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "med_ball_rotational_slam",
+        "similarityScore": 0.88,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pallof_press",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "med_ball_slam",
+        "similarityScore": 0.76,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "chest_supported_row",
+    "name": "Chest-Supported Row",
+    "aliases": ["Chest-Supported Machine Row", "Incline DB Chest-Supported Row", "CSR"],
+    "primaryMuscles": ["upper_back", "lats"],
+    "secondaryMuscles": ["biceps", "traps", "shoulders"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "chest_supported_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "chest_supported_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "chest_supported_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "machine_row",
+        "similarityScore": 0.91,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "seated_cable_row",
+        "similarityScore": 0.87,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "t_bar_row",
+        "similarityScore": 0.86,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "barbell_bent_over_row",
+        "similarityScore": 0.81,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "chin_up",
+    "name": "Chin-Up",
+    "aliases": ["Chinup", "Underhand Pull-Up", "Supinated Pull-Up"],
+    "primaryMuscles": ["lats", "biceps"],
+    "secondaryMuscles": ["upper_back", "forearms", "core"],
+    "movementPattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "chin_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "chin_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "chin_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.96,
+      "stabilizationFactor": 1.08,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.93,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "weighted_pull_up",
+        "similarityScore": 0.88,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "neutral_grip_pulldown",
+        "similarityScore": 0.84,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "assisted_pull_up",
+        "similarityScore": 0.86,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "close_grip_bench",
+    "name": "Close-Grip Bench Press",
+    "aliases": ["CGBP", "Close Grip Bench", "Narrow-Grip Bench"],
+    "primaryMuscles": ["chest", "triceps"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "close_grip_bench/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "close_grip_bench/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "close_grip_bench/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.08,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "floor_press",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "dip",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pause_bench_press",
+        "similarityScore": 0.81,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "skull_crusher",
+        "similarityScore": 0.7,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "conventional_deadlift",
+    "name": "Conventional Deadlift",
+    "aliases": ["Deadlift", "BB Deadlift", "Barbell Deadlift", "DL"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower_back", "upper_back", "traps", "forearms", "quads"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "conventional_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "conventional_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "conventional_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "sumo_deadlift",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "trap_bar_deadlift",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "deficit_deadlift",
+        "similarityScore": 0.92,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "stiff_leg_deadlift",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "db_bench_press",
+    "name": "Dumbbell Bench Press",
+    "aliases": ["DB Bench", "Flat DB Bench", "DB Chest Press", "Flat Dumbbell Press"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_bench_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_bench_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_bench_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_db_bench",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.84,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "push_up",
+        "similarityScore": 0.79,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "db_curl",
+    "name": "Dumbbell Bicep Curl",
+    "aliases": ["DB Curl", "Bicep Curl", "Dumbbell Curl", "Standing DB Curl"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.48,
+      "stabilizationFactor": 1.06,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.04,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_curl",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_db_curl",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hammer_curl",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "db_lateral_raise",
+    "name": "Dumbbell Lateral Raise",
+    "aliases": ["DB Lateral Raise", "Lateral Raise", "Side Raise", "Side Delt Raise"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["traps"],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_lateral_raise/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_lateral_raise/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_lateral_raise/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.95,
+      "stabilizationFactor": 1.1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_lateral_raise",
+        "similarityScore": 0.92,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "rear_delt_fly",
+        "similarityScore": 0.72,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.62,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "db_romanian_deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "aliases": ["DB RDL", "Dumbbell RDL", "DB Stiff-Leg Deadlift"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower_back", "forearms", "upper_back"],
+    "movementPattern": "hinge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_romanian_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_romanian_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_romanian_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.02,
+      "stabilizationFactor": 1.1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.91,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "single_leg_rdl",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "stiff_leg_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "cable_pull_through",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "good_morning",
+        "similarityScore": 0.77,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "db_shoulder_press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "aliases": ["DB Shoulder Press", "Seated DB OHP", "Seated DB Press", "DB Overhead Press"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "upper_back"],
+    "movementPattern": "vertical_push",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_shoulder_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_shoulder_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_shoulder_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 0.95,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.92,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "arnold_press",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.86,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "machine_shoulder_press",
+        "similarityScore": 0.84,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "db_shrug",
+    "name": "Dumbbell Shrug",
+    "aliases": ["DB Shrug", "Shoulder Shrug", "Trap Shrug"],
+    "primaryMuscles": ["traps"],
+    "secondaryMuscles": ["forearms", "upper_back"],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "db_shrug/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "db_shrug/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "db_shrug/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.75,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "farmers_carry",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_deadlift",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead Bug",
+    "aliases": ["Deadbug", "Alternating Dead Bug"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["hip_flexors", "obliques"],
+    "movementPattern": "core",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "dead_bug/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "dead_bug/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "dead_bug/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.85,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 0.95,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.3,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "plank",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "pallof_press",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "ab_wheel_rollout",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "hanging_leg_raise",
+        "similarityScore": 0.76,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "deficit_deadlift",
+    "name": "Deficit Deadlift",
+    "aliases": ["BB Deficit Deadlift", "Extended-ROM Deadlift"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower_back", "quads", "upper_back", "traps", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "deficit_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "deficit_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "deficit_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.08,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.92,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "stiff_leg_deadlift",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "sumo_deadlift",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "trap_bar_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "dip",
+    "name": "Parallel-Bar Dip",
+    "aliases": ["Dip", "Chest Dip", "Tricep Dip", "Bodyweight Dip"],
+    "primaryMuscles": ["chest", "triceps"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "dip/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "dip/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "dip/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.9,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "push_up",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.76,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "farmers_carry",
+    "name": "Farmer's Carry",
+    "aliases": ["Farmers Walk", "Farmer's Walk", "DB Farmers Carry", "Heavy Carry"],
+    "primaryMuscles": ["forearms", "traps", "core"],
+    "secondaryMuscles": ["upper_back", "glutes", "quads"],
+    "movementPattern": "carry",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "farmers_carry/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "farmers_carry/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "farmers_carry/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "meters"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "suitcase_carry",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "kb_rack_carry",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "zercher_carry",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "floor_press",
+    "name": "Floor Press",
+    "aliases": ["Barbell Floor Press", "BB Floor Press", "One-Arm Floor Press", "DB Floor Press"],
+    "primaryMuscles": ["chest", "triceps"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "floor_press/frame-1.svg",
+        "format": "svg",
+        "width": 275,
+        "height": 173
+      },
+      {
+        "frameIndex": 2,
+        "uri": "floor_press/frame-2.svg",
+        "format": "svg",
+        "width": 275,
+        "height": 173
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.06,
+      "stabilizationFactor": 0.94,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.78,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "pause_bench_press",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.8,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "goblet_squat",
+    "name": "Goblet Squat",
+    "aliases": ["DB Goblet Squat", "KB Goblet Squat", "Dumbbell Goblet Squat"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["core", "upper_back"],
+    "movementPattern": "squat",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "goblet_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "goblet_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "goblet_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.8,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.77,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.74,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "bodyweight_reverse_lunge",
+        "similarityScore": 0.7,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "good_morning",
+    "name": "Good Morning",
+    "aliases": ["Barbell Good Morning", "BB Good Morning"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower_back", "core"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "good_morning/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "good_morning/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "good_morning/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.38,
+      "stabilizationFactor": 1.2,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.86,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "stiff_leg_deadlift",
+        "similarityScore": 0.85,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "back_extension",
+        "similarityScore": 0.78,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.77,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "hack_squat",
+    "name": "Hack Squat",
+    "aliases": ["Machine Hack Squat", "Sled Hack Squat"],
+    "primaryMuscles": ["quads"],
+    "secondaryMuscles": ["glutes", "hamstrings"],
+    "movementPattern": "squat",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "hack_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "hack_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "hack_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.82,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.98,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.79,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.77,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "goblet_squat",
+        "similarityScore": 0.76,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "half_kneeling_landmine_press",
+    "name": "Half-Kneeling Landmine Press",
+    "aliases": ["Single-Arm Landmine Press", "HK Landmine Press", "1-Arm Landmine Press"],
+    "primaryMuscles": ["shoulders", "chest"],
+    "secondaryMuscles": ["triceps", "core"],
+    "movementPattern": "vertical_push",
+    "equipment": "landmine",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "half_kneeling_landmine_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "half_kneeling_landmine_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "half_kneeling_landmine_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.4,
+      "stabilizationFactor": 1.32,
+      "unilateralFactor": 1.1,
+      "romWorkFactor": 1.1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "landmine_press",
+        "similarityScore": 0.92,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.75,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "incline_barbell_bench",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "hammer_curl",
+    "name": "Hammer Curl",
+    "aliases": ["DB Hammer Curl", "Neutral-Grip Curl"],
+    "primaryMuscles": ["biceps", "forearms"],
+    "secondaryMuscles": [],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "hammer_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "hammer_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "hammer_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.42,
+      "stabilizationFactor": 1.04,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_curl",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_curl",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_db_curl",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "hang_power_clean",
+    "name": "Hang Power Clean",
+    "aliases": ["HPC", "Hang Clean", "Power Clean from Hang"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["traps", "quads", "shoulders", "upper_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "hang_power_clean/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "hang_power_clean/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "hang_power_clean/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.35,
+      "stabilizationFactor": 1.28,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.15,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "kettlebell_swing",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "trap_bar_deadlift",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "sumo_deadlift",
+        "similarityScore": 0.7,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "aliases": ["HLR", "Hanging Knee Raise", "Toes-to-Bar"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["hip_flexors", "forearms", "lats"],
+    "movementPattern": "core",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "hanging_leg_raise/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "hanging_leg_raise/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "hanging_leg_raise/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.16,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.4,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_crunch",
+        "similarityScore": 0.85,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "ab_wheel_rollout",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "dead_bug",
+        "similarityScore": 0.76,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "plank",
+        "similarityScore": 0.74,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "high_bar_pause_squat",
+    "name": "High-Bar Pause Squat",
+    "aliases": ["Pause Squat", "Paused Back Squat", "HB Pause Squat"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "lower_back"],
+    "movementPattern": "squat",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "high_bar_pause_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "high_bar_pause_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "high_bar_pause_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.14,
+      "stabilizationFactor": 1.06,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.03,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.94,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "zercher_squat",
+        "similarityScore": 0.79,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "incline_barbell_bench",
+    "name": "Incline Barbell Bench Press",
+    "aliases": ["Incline Bench", "Incline BB Bench", "IBP", "30-Degree Incline Bench"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["shoulders", "triceps"],
+    "movementPattern": "horizontal_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "incline_barbell_bench/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "incline_barbell_bench/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "incline_barbell_bench/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "incline_db_bench",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "landmine_press",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.79,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "half_kneeling_landmine_press",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "incline_db_bench",
+    "name": "Incline Dumbbell Bench Press",
+    "aliases": ["Incline DB Bench", "Incline DB Press", "Incline Dumbbell Press"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["shoulders", "triceps"],
+    "movementPattern": "horizontal_push",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "incline_db_bench/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "incline_db_bench/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "incline_db_bench/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "incline_barbell_bench",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "landmine_press",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "incline_db_curl",
+    "name": "Incline Dumbbell Curl",
+    "aliases": ["Incline DB Curl", "Incline Curl", "Seated Incline Curl"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "incline_db_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "incline_db_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "incline_db_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.56,
+      "stabilizationFactor": 0.96,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_curl",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_curl",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hammer_curl",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "inverted_row",
+    "name": "Inverted Row",
+    "aliases": ["Bodyweight Row", "Australian Pull-Up", "Ring Row"],
+    "primaryMuscles": ["upper_back", "lats"],
+    "secondaryMuscles": ["biceps", "core", "forearms"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "inverted_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "inverted_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "inverted_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 1.08,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.6,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "seated_cable_row",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_row",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "single_arm_db_row",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "kb_rack_carry",
+    "name": "Kettlebell Rack Carry",
+    "aliases": ["KB Rack Carry", "Front Rack Carry", "Double KB Rack Carry"],
+    "primaryMuscles": ["core", "upper_back"],
+    "secondaryMuscles": ["shoulders", "forearms", "glutes"],
+    "movementPattern": "carry",
+    "equipment": "kettlebell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "kb_rack_carry/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "kb_rack_carry/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "kb_rack_carry/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.2,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "meters"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "zercher_carry",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "suitcase_carry",
+        "similarityScore": 0.83,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "farmers_carry",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.77,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "kettlebell_swing",
+    "name": "Kettlebell Swing",
+    "aliases": ["KB Swing", "Russian Kettlebell Swing", "Two-Hand KB Swing"],
+    "primaryMuscles": ["glutes", "hamstrings"],
+    "secondaryMuscles": ["core", "lower_back", "shoulders", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "kettlebell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "kettlebell_swing/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "kettlebell_swing/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "kettlebell_swing/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.25,
+      "stabilizationFactor": 1.18,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_pull_through",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "hang_power_clean",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "barbell_hip_thrust",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "landmine_press",
+    "name": "Two-Hand Landmine Press",
+    "aliases": ["Landmine Press", "Standing Landmine Press", "Two-Hand Landmine"],
+    "primaryMuscles": ["chest", "shoulders"],
+    "secondaryMuscles": ["triceps", "core"],
+    "movementPattern": "horizontal_push",
+    "equipment": "landmine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "landmine_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "landmine_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "landmine_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.35,
+      "stabilizationFactor": 1.22,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.15,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "half_kneeling_landmine_press",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "incline_db_bench",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "incline_barbell_bench",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "lat_pulldown",
+    "name": "Lat Pulldown",
+    "aliases": ["Wide-Grip Lat Pulldown", "Cable Pulldown", "Pulldown"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["upper_back", "biceps", "forearms"],
+    "movementPattern": "vertical_pull",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "lat_pulldown/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "lat_pulldown/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "lat_pulldown/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.98,
+      "stabilizationFactor": 0.88,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "neutral_grip_pulldown",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "assisted_pull_up",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.86,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "straight_arm_pulldown",
+        "similarityScore": 0.72,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "leg_extension",
+    "name": "Leg Extension",
+    "aliases": ["Quad Extension", "Machine Leg Extension", "Knee Extension"],
+    "primaryMuscles": ["quads"],
+    "secondaryMuscles": [],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "leg_extension/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "leg_extension/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "leg_extension/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.18,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.72,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.72,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "goblet_squat",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "leg_press",
+    "name": "Leg Press",
+    "aliases": ["45-Degree Leg Press", "Machine Leg Press", "Sled Leg Press"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings"],
+    "movementPattern": "squat",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "leg_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "leg_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "leg_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.71,
+      "stabilizationFactor": 0.8,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.95,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "goblet_squat",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.74,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.73,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "leg_extension",
+        "similarityScore": 0.68,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "lying_leg_curl",
+    "name": "Lying Leg Curl",
+    "aliases": ["Prone Leg Curl", "Hamstring Curl", "Lying Hamstring Curl"],
+    "primaryMuscles": ["hamstrings"],
+    "secondaryMuscles": ["calves"],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "lying_leg_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "lying_leg_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "lying_leg_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.24,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "seated_leg_curl",
+        "similarityScore": 0.94,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "nordic_hamstring_curl",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Machine Chest Press",
+    "aliases": ["Chest Press Machine", "Seated Chest Press"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "machine_chest_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "machine_chest_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "machine_chest_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.96,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.85,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.84,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.8,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "push_up",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "incline_db_bench",
+        "similarityScore": 0.8,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "machine_row",
+    "name": "Machine Row",
+    "aliases": ["Seated Machine Row", "Plate-Loaded Row"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "traps"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "machine_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "machine_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "machine_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.94,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.98,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.91,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "seated_cable_row",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "t_bar_row",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "inverted_row",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Machine Shoulder Press",
+    "aliases": ["Shoulder Press Machine", "Seated Machine OHP"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps"],
+    "movementPattern": "vertical_push",
+    "equipment": "machine",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "machine_shoulder_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "machine_shoulder_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "machine_shoulder_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.96,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.84,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.79,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "arnold_press",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.77,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "med_ball_rotational_slam",
+    "name": "Med Ball Rotational Slam",
+    "aliases": ["Rotational Slam", "Side Med Ball Slam", "MB Rotational Slam"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["obliques", "shoulders", "glutes", "lats"],
+    "movementPattern": "core",
+    "equipment": "med_ball",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "med_ball_rotational_slam/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "med_ball_rotational_slam/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "med_ball_rotational_slam/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.2,
+      "stabilizationFactor": 1.24,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "med_ball_slam",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "cable_woodchopper",
+        "similarityScore": 0.88,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pallof_press",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "med_ball_slam",
+    "name": "Medicine Ball Slam",
+    "aliases": ["Med Ball Slam", "MB Slam", "Overhead Ball Slam"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["lats", "shoulders", "triceps", "glutes"],
+    "movementPattern": "core",
+    "equipment": "med_ball",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "med_ball_slam/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "med_ball_slam/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "med_ball_slam/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.15,
+      "stabilizationFactor": 1.15,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.15,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "med_ball_rotational_slam",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "cable_woodchopper",
+        "similarityScore": 0.76,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "cable_crunch",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "neutral_grip_pulldown",
+    "name": "Neutral-Grip Lat Pulldown",
+    "aliases": ["V-Bar Pulldown", "Close-Grip Pulldown", "Parallel-Grip Pulldown"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["upper_back", "biceps", "forearms"],
+    "movementPattern": "vertical_pull",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "neutral_grip_pulldown/frame-1.svg",
+        "format": "svg",
+        "width": 118,
+        "height": 250
+      },
+      {
+        "frameIndex": 2,
+        "uri": "neutral_grip_pulldown/frame-2.svg",
+        "format": "svg",
+        "width": 118,
+        "height": 250
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.96,
+      "stabilizationFactor": 0.88,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "lat_pulldown",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "assisted_pull_up",
+        "similarityScore": 0.86,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "chin_up",
+        "similarityScore": 0.84,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.83,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "nordic_hamstring_curl",
+    "name": "Nordic Hamstring Curl",
+    "aliases": ["Nordic Curl", "NHC", "Russian Leg Curl"],
+    "primaryMuscles": ["hamstrings"],
+    "secondaryMuscles": ["glutes", "calves", "core"],
+    "movementPattern": "hinge",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "nordic_hamstring_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "nordic_hamstring_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "nordic_hamstring_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.35,
+      "stabilizationFactor": 1.2,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.65,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "lying_leg_curl",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "seated_leg_curl",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.75,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "single_leg_rdl",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "overhead_press",
+    "name": "Overhead Press",
+    "aliases": ["OHP", "Military Press", "Strict Press", "BB OHP", "Barbell Overhead Press"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "upper_back", "core"],
+    "movementPattern": "vertical_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "overhead_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "overhead_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "overhead_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "push_press",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.86,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "arnold_press",
+        "similarityScore": 0.8,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "machine_shoulder_press",
+        "similarityScore": 0.79,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "overhead_tricep_ext",
+    "name": "Overhead Tricep Extension",
+    "aliases": ["Overhead Cable Tricep Ext", "OH Tricep Ext", "DB Overhead Tricep Extension"],
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "isolation",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "overhead_tricep_ext/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "overhead_tricep_ext/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "overhead_tricep_ext/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.48,
+      "stabilizationFactor": 1.02,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.12,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "tricep_rope_pushdown",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "skull_crusher",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.72,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "pallof_press",
+    "name": "Pallof Press",
+    "aliases": ["Cable Pallof Press", "Anti-Rotation Press"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["obliques", "shoulders"],
+    "movementPattern": "core",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "pallof_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "pallof_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "pallof_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.22,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 0.95,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_woodchopper",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "dead_bug",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "plank",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "med_ball_rotational_slam",
+        "similarityScore": 0.78,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "pause_bench_press",
+    "name": "Pause Bench Press",
+    "aliases": ["Paused Bench", "Competition Pause Bench", "BB Pause Bench"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders"],
+    "movementPattern": "horizontal_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "pause_bench_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "pause_bench_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "pause_bench_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.08,
+      "stabilizationFactor": 1.02,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bench_press",
+        "similarityScore": 0.95,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "floor_press",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.81,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "pec_deck",
+    "name": "Pec Deck Fly",
+    "aliases": ["Pec Deck", "Machine Chest Fly", "Butterfly Machine"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["shoulders"],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "pec_deck/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "pec_deck/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "pec_deck/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.5,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_fly",
+        "similarityScore": 0.91,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.74,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.66,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "pendlay_row",
+    "name": "Pendlay Row",
+    "aliases": ["Strict Barbell Row", "Dead-Stop Row", "BB Pendlay Row"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "lower_back", "forearms", "traps"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "pendlay_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "pendlay_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "pendlay_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.06,
+      "stabilizationFactor": 1.08,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bent_over_row",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "t_bar_row",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "single_arm_db_row",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.79,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "aliases": ["Forearm Plank", "Front Plank", "Low Plank"],
+    "primaryMuscles": ["core"],
+    "secondaryMuscles": ["shoulders", "glutes"],
+    "movementPattern": "core",
+    "equipment": "bodyweight",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "plank/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "plank/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "plank/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.64,
+      "loggingUnit": "seconds"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "dead_bug",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "ab_wheel_rollout",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "pallof_press",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "hanging_leg_raise",
+        "similarityScore": 0.74,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "pull_up",
+    "name": "Pull-Up",
+    "aliases": ["Pullup", "BW Pull-Up", "Strict Pull-Up", "Overhand Pull-Up"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["upper_back", "biceps", "forearms", "core"],
+    "movementPattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "pull_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "pull_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "pull_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.93,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "chin_up",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "weighted_pull_up",
+        "similarityScore": 0.94,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "assisted_pull_up",
+        "similarityScore": 0.9,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "lat_pulldown",
+        "similarityScore": 0.86,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "push_press",
+    "name": "Push Press",
+    "aliases": ["BB Push Press", "Barbell Push Press"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "quads", "glutes", "core"],
+    "movementPattern": "vertical_push",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "push_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "push_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "push_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.86,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "standing_db_press",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.77,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "half_kneeling_landmine_press",
+        "similarityScore": 0.73,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "push_up",
+    "name": "Push-Up",
+    "aliases": ["Pushup", "Floor Push-Up", "BW Push-Up"],
+    "primaryMuscles": ["chest"],
+    "secondaryMuscles": ["triceps", "shoulders", "core"],
+    "movementPattern": "horizontal_push",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "push_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "push_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "push_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.64,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "cable_chest_press",
+        "similarityScore": 0.81,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "dip",
+        "similarityScore": 0.8,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_bench_press",
+        "similarityScore": 0.79,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "machine_chest_press",
+        "similarityScore": 0.79,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "rear_delt_fly",
+    "name": "Rear Delt Fly",
+    "aliases": ["DB Rear Delt Fly", "Reverse Fly", "Bent-Over Lateral Raise"],
+    "primaryMuscles": ["shoulders", "upper_back"],
+    "secondaryMuscles": ["traps"],
+    "movementPattern": "isolation",
+    "equipment": "dumbbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "rear_delt_fly/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "rear_delt_fly/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "rear_delt_fly/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.98,
+      "stabilizationFactor": 1.1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "reverse_pec_deck",
+        "similarityScore": 0.92,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "band_pull_apart",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_face_pull",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "reverse_lunge",
+    "name": "Dumbbell Reverse Lunge",
+    "aliases": ["DB Reverse Lunge", "Reverse Lunge", "Loaded Reverse Lunge"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "forearms"],
+    "movementPattern": "lunge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "reverse_lunge/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "reverse_lunge/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "reverse_lunge/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.1,
+      "stabilizationFactor": 1.2,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "bodyweight_reverse_lunge",
+        "similarityScore": 0.93,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "walking_lunge",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "bulgarian_split_squat",
+        "similarityScore": 0.88,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "step_up",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "reverse_pec_deck",
+    "name": "Reverse Pec Deck",
+    "aliases": ["Reverse Machine Fly", "Rear Delt Machine", "Seated Rear Delt Fly"],
+    "primaryMuscles": ["shoulders", "upper_back"],
+    "secondaryMuscles": ["traps"],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "reverse_pec_deck/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "reverse_pec_deck/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "reverse_pec_deck/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.68,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "rear_delt_fly",
+        "similarityScore": 0.92,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_face_pull",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "band_pull_apart",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": "Romanian Deadlift",
+    "aliases": ["RDL", "Barbell RDL", "BB RDL"],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["lower_back", "upper_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "romanian_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "romanian_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "romanian_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.05,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "stiff_leg_deadlift",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "good_morning",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "single_leg_rdl",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "safety_bar_squat",
+    "name": "Safety Bar Squat",
+    "aliases": ["SSB Squat", "Safety Squat Bar Squat", "SSB"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["upper_back", "core", "lower_back"],
+    "movementPattern": "squat",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "safety_bar_squat/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "safety_bar_squat/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "safety_bar_squat/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.1,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "high_bar_pause_squat",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "zercher_squat",
+        "similarityScore": 0.83,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "hack_squat",
+        "similarityScore": 0.77,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated Cable Row",
+    "aliases": ["Cable Row", "Seated Row", "Low Cable Row"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "traps", "forearms"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "cable",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "seated_cable_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "seated_cable_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "seated_cable_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.96,
+      "stabilizationFactor": 0.92,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "machine_row",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.87,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "inverted_row",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "barbell_bent_over_row",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "single_arm_db_row",
+        "similarityScore": 0.81,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "seated_calf_raise",
+    "name": "Seated Calf Raise",
+    "aliases": ["Machine Seated Calf Raise", "Soleus Raise"],
+    "primaryMuscles": ["calves"],
+    "secondaryMuscles": [],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "seated_calf_raise/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "seated_calf_raise/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "seated_calf_raise/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.95,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "standing_calf_raise",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.62,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "seated_leg_curl",
+    "name": "Seated Leg Curl",
+    "aliases": ["Seated Hamstring Curl", "Machine Seated Leg Curl"],
+    "primaryMuscles": ["hamstrings"],
+    "secondaryMuscles": ["calves"],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "seated_leg_curl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "seated_leg_curl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "seated_leg_curl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.22,
+      "stabilizationFactor": 0.82,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.04,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "lying_leg_curl",
+        "similarityScore": 0.94,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "nordic_hamstring_curl",
+        "similarityScore": 0.8,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.68,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "single_arm_db_row",
+    "name": "Single-Arm Dumbbell Row",
+    "aliases": ["One-Arm DB Row", "DB Row", "SA DB Row", "Kroc Row"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "core", "forearms"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "single_arm_db_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "single_arm_db_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "single_arm_db_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 1.18,
+      "unilateralFactor": 1.1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bent_over_row",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "t_bar_row",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "pendlay_row",
+        "similarityScore": 0.82,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "seated_cable_row",
+        "similarityScore": 0.81,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "single_leg_rdl",
+    "name": "Single-Leg RDL",
+    "aliases": [
+      "SL RDL",
+      "One-Leg Romanian Deadlift",
+      "Single-Leg Romanian Deadlift",
+      "B-Stance RDL"
+    ],
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["core", "lower_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "single_leg_rdl/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "single_leg_rdl/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "single_leg_rdl/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.32,
+      "unilateralFactor": 1.12,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.84,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "cable_pull_through",
+        "similarityScore": 0.75,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "nordic_hamstring_curl",
+        "similarityScore": 0.74,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "skull_crusher",
+    "name": "Skull Crusher",
+    "aliases": ["Lying Tricep Extension", "EZ-Bar Skull Crusher", "French Press"],
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": ["forearms"],
+    "movementPattern": "isolation",
+    "equipment": "barbell",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "skull_crusher/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "skull_crusher/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "skull_crusher/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.45,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "overhead_tricep_ext",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "tricep_rope_pushdown",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.76,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "standing_calf_raise",
+    "name": "Standing Calf Raise",
+    "aliases": ["Calf Raise", "Machine Calf Raise", "Gastroc Raise"],
+    "primaryMuscles": ["calves"],
+    "secondaryMuscles": [],
+    "movementPattern": "isolation",
+    "equipment": "machine",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "standing_calf_raise/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "standing_calf_raise/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "standing_calf_raise/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.95,
+      "stabilizationFactor": 0.9,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "seated_calf_raise",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "leg_press",
+        "similarityScore": 0.62,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "standing_db_press",
+    "name": "Standing Dumbbell Overhead Press",
+    "aliases": ["Standing DB Press", "Standing DB OHP", "Standing Dumbbell Press"],
+    "primaryMuscles": ["shoulders"],
+    "secondaryMuscles": ["triceps", "core", "upper_back"],
+    "movementPattern": "vertical_push",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "standing_db_press/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "standing_db_press/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "standing_db_press/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 1.15,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.05,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "db_shoulder_press",
+        "similarityScore": 0.92,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "overhead_press",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "arnold_press",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "half_kneeling_landmine_press",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "step_up",
+    "name": "Dumbbell Step-Up",
+    "aliases": ["Step-Up", "DB Step-Up", "Box Step-Up"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "calves"],
+    "movementPattern": "lunge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "step_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "step_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "step_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.08,
+      "stabilizationFactor": 1.22,
+      "unilateralFactor": 1.1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "reverse_lunge",
+        "similarityScore": 0.84,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "walking_lunge",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "bulgarian_split_squat",
+        "similarityScore": 0.82,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "bodyweight_reverse_lunge",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "stiff_leg_deadlift",
+    "name": "Stiff-Leg Deadlift",
+    "aliases": ["SLDL", "Straight-Leg Deadlift", "Barbell SLDL"],
+    "primaryMuscles": ["hamstrings"],
+    "secondaryMuscles": ["glutes", "lower_back", "upper_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "stiff_leg_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "stiff_leg_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "stiff_leg_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.06,
+      "stabilizationFactor": 1.08,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.93,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "deficit_deadlift",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "good_morning",
+        "similarityScore": 0.85,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.85,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "db_romanian_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "straight_arm_pulldown",
+    "name": "Straight-Arm Pulldown",
+    "aliases": ["Cable Pullover", "Straight-Arm Lat Pushdown"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["core", "triceps", "shoulders"],
+    "movementPattern": "vertical_pull",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "straight_arm_pulldown/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "straight_arm_pulldown/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "straight_arm_pulldown/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.52,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.08,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "lat_pulldown",
+        "similarityScore": 0.72,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "neutral_grip_pulldown",
+        "similarityScore": 0.71,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.65,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "assisted_pull_up",
+        "similarityScore": 0.68,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "suitcase_carry",
+    "name": "Suitcase Carry",
+    "aliases": ["Single-Arm Carry", "One-Arm Farmers Carry", "SA Suitcase Walk"],
+    "primaryMuscles": ["core", "forearms"],
+    "secondaryMuscles": ["obliques", "traps", "glutes"],
+    "movementPattern": "carry",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "suitcase_carry/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "suitcase_carry/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "suitcase_carry/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.05,
+      "stabilizationFactor": 1.26,
+      "unilateralFactor": 1.1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "meters"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "farmers_carry",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "kb_rack_carry",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.8,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "zercher_carry",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "sumo_deadlift",
+    "name": "Sumo Deadlift",
+    "aliases": ["Sumo DL", "Wide-Stance Deadlift", "BB Sumo Deadlift"],
+    "primaryMuscles": ["glutes", "hamstrings"],
+    "secondaryMuscles": ["quads", "adductors", "lower_back", "upper_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "sumo_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "sumo_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "sumo_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.98,
+      "stabilizationFactor": 1,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.9,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "trap_bar_deadlift",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "deficit_deadlift",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "romanian_deadlift",
+        "similarityScore": 0.78,
+        "relationship": "variation"
+      }
+    ]
+  },
+  {
+    "id": "t_bar_row",
+    "name": "T-Bar Row",
+    "aliases": ["Landmine Row", "T Bar Row"],
+    "primaryMuscles": ["lats", "upper_back"],
+    "secondaryMuscles": ["biceps", "traps", "lower_back", "forearms"],
+    "movementPattern": "horizontal_pull",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "t_bar_row/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "t_bar_row/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "t_bar_row/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.96,
+      "stabilizationFactor": 0.96,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.98,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_bent_over_row",
+        "similarityScore": 0.91,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "pendlay_row",
+        "similarityScore": 0.87,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "chest_supported_row",
+        "similarityScore": 0.86,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "single_arm_db_row",
+        "similarityScore": 0.84,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "machine_row",
+        "similarityScore": 0.82,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "trap_bar_carry",
+    "name": "Trap Bar Carry",
+    "aliases": ["Hex Bar Carry", "Trap Bar Walk", "TB Carry"],
+    "primaryMuscles": ["forearms", "traps", "core"],
+    "secondaryMuscles": ["upper_back", "glutes", "quads"],
+    "movementPattern": "carry",
+    "equipment": "trap_bar",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "trap_bar_carry/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "trap_bar_carry/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "trap_bar_carry/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.96,
+      "stabilizationFactor": 1.02,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "meters"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "farmers_carry",
+        "similarityScore": 0.92,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "zercher_carry",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "suitcase_carry",
+        "similarityScore": 0.8,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "kb_rack_carry",
+        "similarityScore": 0.77,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "name": "Trap Bar Deadlift",
+    "aliases": ["Hex Bar Deadlift", "TBDL", "TB Deadlift"],
+    "primaryMuscles": ["hamstrings", "glutes", "quads"],
+    "secondaryMuscles": ["upper_back", "traps", "lower_back", "forearms"],
+    "movementPattern": "hinge",
+    "equipment": "trap_bar",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "trap_bar_deadlift/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "trap_bar_deadlift/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "trap_bar_deadlift/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 0.92,
+      "stabilizationFactor": 0.98,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.94,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "conventional_deadlift",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "sumo_deadlift",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "deficit_deadlift",
+        "similarityScore": 0.83,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "hang_power_clean",
+        "similarityScore": 0.76,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.66,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "tricep_rope_pushdown",
+    "name": "Tricep Rope Pushdown",
+    "aliases": ["Rope Pushdown", "Tricep Pushdown", "Cable Pushdown"],
+    "primaryMuscles": ["triceps"],
+    "secondaryMuscles": ["forearms"],
+    "movementPattern": "isolation",
+    "equipment": "cable",
+    "mechanics": "isolation",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "tricep_rope_pushdown/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "tricep_rope_pushdown/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "tricep_rope_pushdown/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.36,
+      "stabilizationFactor": 0.94,
+      "unilateralFactor": 1,
+      "romWorkFactor": 0.98,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "overhead_tricep_ext",
+        "similarityScore": 0.89,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "skull_crusher",
+        "similarityScore": 0.86,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "close_grip_bench",
+        "similarityScore": 0.72,
+        "relationship": "progression"
+      }
+    ]
+  },
+  {
+    "id": "walking_lunge",
+    "name": "Dumbbell Walking Lunge",
+    "aliases": ["Walking Lunge", "DB Walking Lunge", "Forward Walking Lunge"],
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["hamstrings", "core", "calves", "forearms"],
+    "movementPattern": "lunge",
+    "equipment": "dumbbell",
+    "mechanics": "compound",
+    "laterality": "unilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "walking_lunge/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "walking_lunge/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "walking_lunge/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.12,
+      "stabilizationFactor": 1.24,
+      "unilateralFactor": 1.08,
+      "romWorkFactor": 1.06,
+      "loadMultiplier": 2,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "reverse_lunge",
+        "similarityScore": 0.9,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "bulgarian_split_squat",
+        "similarityScore": 0.86,
+        "relationship": "progression"
+      },
+      {
+        "targetExerciseId": "step_up",
+        "similarityScore": 0.83,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "bodyweight_reverse_lunge",
+        "similarityScore": 0.85,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "weighted_pull_up",
+    "name": "Weighted Pull-Up",
+    "aliases": ["Belt Pull-Up", "Loaded Pull-Up", "Weighted Chin-Up"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["upper_back", "biceps", "forearms", "core"],
+    "movementPattern": "vertical_pull",
+    "equipment": "bodyweight",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "bodyweight",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "weighted_pull_up/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "weighted_pull_up/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "weighted_pull_up/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1,
+      "stabilizationFactor": 1.12,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0.93,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "pull_up",
+        "similarityScore": 0.94,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "chin_up",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "neutral_grip_pulldown",
+        "similarityScore": 0.8,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "lat_pulldown",
+        "similarityScore": 0.78,
+        "relationship": "regression"
+      }
+    ]
+  },
+  {
+    "id": "zercher_carry",
+    "name": "Zercher Carry",
+    "aliases": ["Barbell Zercher Carry", "BB Zercher Walk"],
+    "primaryMuscles": ["core", "upper_back"],
+    "secondaryMuscles": ["biceps", "glutes", "quads", "forearms"],
+    "movementPattern": "carry",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "zercher_carry/frame-1.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 2,
+        "uri": "zercher_carry/frame-2.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "frameIndex": 3,
+        "uri": "zercher_carry/frame-3.svg",
+        "format": "svg",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.15,
+      "stabilizationFactor": 1.24,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "meters"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "kb_rack_carry",
+        "similarityScore": 0.89,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "trap_bar_carry",
+        "similarityScore": 0.82,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "farmers_carry",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      },
+      {
+        "targetExerciseId": "suitcase_carry",
+        "similarityScore": 0.78,
+        "relationship": "equivalent"
+      }
+    ]
+  },
+  {
+    "id": "zercher_squat",
+    "name": "Zercher Squat",
+    "aliases": ["BB Zercher Squat", "Barbell Zercher Squat"],
+    "primaryMuscles": ["quads", "core"],
+    "secondaryMuscles": ["glutes", "upper_back", "biceps", "hamstrings"],
+    "movementPattern": "squat",
+    "equipment": "barbell",
+    "mechanics": "compound",
+    "laterality": "bilateral",
+    "loadType": "external",
+    "mediaFrames": [
+      {
+        "frameIndex": 1,
+        "uri": "zercher_squat/frame-1.svg",
+        "format": "svg",
+        "width": 237,
+        "height": 275
+      },
+      {
+        "frameIndex": 2,
+        "uri": "zercher_squat/frame-2.svg",
+        "format": "svg",
+        "width": 237,
+        "height": 275
+      }
+    ],
+    "isBundled": true,
+    "equivalenceFactors": {
+      "leverageLoadFactor": 1.22,
+      "stabilizationFactor": 1.24,
+      "unilateralFactor": 1,
+      "romWorkFactor": 1.02,
+      "loadMultiplier": 1,
+      "bodyweightRatio": 0,
+      "loggingUnit": "reps"
+    },
+    "substitutionEdges": [
+      {
+        "targetExerciseId": "barbell_front_squat",
+        "similarityScore": 0.88,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "safety_bar_squat",
+        "similarityScore": 0.83,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "barbell_back_squat",
+        "similarityScore": 0.8,
+        "relationship": "variation"
+      },
+      {
+        "targetExerciseId": "goblet_squat",
+        "similarityScore": 0.76,
+        "relationship": "regression"
+      },
+      {
+        "targetExerciseId": "zercher_carry",
+        "similarityScore": 0.68,
+        "relationship": "equivalent"
+      }
+    ]
+  }
+]

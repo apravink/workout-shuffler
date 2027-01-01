@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)"><g transform="translate(6.0 4.0)">
+    <path d="M235 90 C225 97 210 103 196 108 C203 114 218 113 231 107 C236 104 238 98 237 91 Z" fill-opacity="0.7"/>
+    <path d="M273 89 C283 96 297 103 310 108 C303 113 289 112 277 106 C272 103 271 97 273 89 Z" fill-opacity="0.7"/>
+    <path d="M231 193 C239 191 248 191 256 193 L256 205 C248 207 239 207 231 204 Z" fill-opacity="0.64"/>
+    <path d="M261 193 C269 191 277 191 283 193 L282 204 C276 207 268 207 261 205 Z" fill-opacity="0.64"/>
+    <path d="M231 210 C239 212 248 212 256 211 L256 223 C248 225 239 224 231 222 Z" fill-opacity="0.64"/>
+    <path d="M261 211 C268 212 276 212 282 210 L281 222 C275 224 268 225 261 223 Z" fill-opacity="0.64"/>
+    <path d="M232 228 C240 230 248 230 256 229 L256 241 C248 243 240 242 233 239 Z" fill-opacity="0.60"/>
+    <path d="M261 229 C268 230 275 230 280 228 L279 239 C274 242 268 243 261 241 Z" fill-opacity="0.60"/>
+    <path d="M214 214 C219 213 223 216 225 223 L226 239 C221 239 216 234 214 225 Z" fill-opacity="0.46"/>
+    <path d="M294 213 C290 213 287 216 287 223 L286 238 C290 237 293 232 294 224 Z" fill-opacity="0.46"/>
+</g></g><g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(6.0 4.0)">
+    <!-- Head & Neck -->
+    <path stroke-width="5.5" d="M254 26 C269 26 279 38 279 54 C279 65 276 74 272 80 C268 85 262 88 256 88 C248 88 240 83 236 74 C232 67 230 57 231 48 C232 34 241 26 254 26 Z"/>
+    <path stroke-width="2.6" d="M235 61 C238 69 245 77 254 81 C261 84 268 82 272 77"/>
+    <path stroke-width="2.6" d="M234 52 C230 54 230 62 235 64"/>
+    <path stroke-width="5.5" d="M239 79 C239 87 236 92 230 96"/>
+    <path stroke-width="5.5" d="M271 80 C271 87 274 91 279 95"/>
+
+    <!-- Trapezius / upper-back yoke slopes (meeting shoulders cleanly above KBs) -->
+    <path stroke-width="5.5" d="M230 96 C210 102 192 108 175 117"/>
+    <path stroke-width="5.5" d="M279 95 C296 101 313 107 328 116"/>
+    <!-- Subtle collarbone / sternal notch & neck base -->
+    <path stroke-width="2.6" d="M240 108 C248 113 256 114 264 113 C270 111 275 108 279 105"/>
+    <path stroke-width="2.6" d="M233 100 C225 105 216 109 208 112"/>
+    <path stroke-width="2.6" d="M277 99 C284 104 291 107 298 110"/>
+
+    <!-- Center Chest & Braced Torso / Core (completely clear between forearms) -->
+    <path stroke-width="3.4" d="M246 150 C252 152 257 152 263 151"/>
+    <path stroke-width="3.4" d="M258 148 L258 184"/>
+    <!-- Lower pec contour peeking between angled forearms -->
+    <path stroke-width="3.4" d="M229 179 C239 184 249 184 258 181 C266 184 276 183 285 178"/>
+    <!-- Waist/oblique outer sides beneath tucked elbows -->
+    <path stroke-width="5.5" d="M208 219 C211 229 213 239 213 247"/>
+    <path stroke-width="5.5" d="M297 217 C294 228 292 238 291 246"/>
+    <!-- Rectus abdominis contour lines -->
+    <path stroke-width="2.6" d="M258 189 L258 244"/>
+    <path stroke-width="2.6" d="M229 193 C227 210 228 226 231 240"/>
+    <path stroke-width="2.6" d="M284 192 C285 209 284 225 281 239"/>
+    <path stroke-width="2.6" d="M231 207 C240 210 250 210 258 208 C266 210 274 209 282 206"/>
+    <path stroke-width="2.6" d="M232 225 C241 228 249 228 258 226 C266 228 274 227 281 224"/>
+    <!-- Subtle oblique creases -->
+    <path stroke-width="2.6" d="M214 218 C219 227 223 235 227 241"/>
+    <path stroke-width="2.6" d="M293 216 C289 225 286 233 283 239"/>
+    <!-- Athletic waistband top (bottom border of core) -->
+    <path stroke-width="5.5" d="M212 246 C238 254 270 254 292 245"/>
+    <path stroke-width="2.6" d="M212 254 C238 262 270 262 292 253"/>
+
+    <!-- RIGHT ARM (viewer-left, near) — outer deltoid meets KB rim cleanly -->
+    <path stroke-width="5.5" d="M175 117 C161 126 156 140 160 156"/>
+    <!-- Outer elbow & lower arm peeking cleanly beneath the right kettlebell -->
+    <path stroke-width="5.5" d="M167 190 C172 210 184 220 199 219 C207 218 213 211 217 201"/>
+    <!-- Forearm outer/bottom border sloping UP & IN from elbow to fist -->
+    <path stroke-width="5.5" d="M217 201 C226 183 234 163 241 144"/>
+    <!-- Forearm inner/upper border kissing the inner edge of the round KB -->
+    <path stroke-width="5.5" d="M204 191 C212 174 219 157 226 141"/>
+    <!-- Subtle forearm tendon crease -->
+    <path stroke-width="2.6" d="M216 187 C222 175 228 162 233 150"/>
+    <!-- Right Fist clenched around top bar of kettlebell handle -->
+    <path stroke-width="5.5" d="M225 141 C221 136 221 128 226 124 C231 120 241 120 245 125 C249 129 248 138 243 143 C241 145 239 145 237 144"/>
+    <path stroke-width="2.6" d="M228 126 L228 135 M234 124 L234 134 M240 126 L240 134"/>
+    <path stroke-width="2.6" d="M224 135 C230 137 238 137 244 134"/>
+
+    <!-- RIGHT KETTLEBELL — crisp cannonball sphere (tiny flat base) + open D-loop handle -->
+    <path stroke-width="5" d="M167 154 C155 163 155 182 172 192 L192 192 C208 182 208 162 195 152 C186 147 174 148 167 154 Z"/>
+    <path stroke-width="2.6" d="M168 163 C165 169 165 176 170 182"/>
+    <!-- Thick open loop handle curving cleanly from bell horns up to Right Fist -->
+    <path stroke-width="5" d="M168 152 C169 131 183 118 203 117 C213 116 221 119 226 124"/>
+    <path stroke-width="5" d="M185 148 C186 135 194 129 206 128 C212 128 217 129 221 132"/>
+    <!-- Inner horn connecting handle underside to wrist edge -->
+    <path stroke-width="5" d="M195 152 C202 146 211 142 222 140"/>
+
+    <!-- LEFT ARM (viewer-right, far) — outer deltoid meets KB rim cleanly -->
+    <path stroke-width="5.5" d="M328 116 C341 125 346 139 343 155"/>
+    <!-- Outer elbow & lower arm peeking cleanly beneath the left kettlebell -->
+    <path stroke-width="5.5" d="M336 189 C332 208 320 218 306 217 C298 216 293 210 289 200"/>
+    <!-- Forearm outer/bottom border sloping UP & IN from elbow to fist -->
+    <path stroke-width="5.5" d="M289 200 C281 182 273 162 267 143"/>
+    <!-- Forearm inner/upper border kissing inner edge of Left KB -->
+    <path stroke-width="5.5" d="M302 190 C294 173 287 156 280 140"/>
+    <path stroke-width="2.6" d="M291 186 C285 174 279 161 274 149"/>
+    <!-- Left Fist clenched around top bar of kettlebell handle -->
+    <path stroke-width="5.5" d="M282 140 C285 135 285 127 280 123 C275 119 266 119 262 124 C258 128 259 137 264 142 C266 144 268 144 270 143"/>
+    <path stroke-width="2.6" d="M278 125 L278 134 M272 123 L272 133 M266 125 L266 133"/>
+    <path stroke-width="2.6" d="M282 134 C276 136 268 136 263 133"/>
+
+    <!-- LEFT KETTLEBELL — crisp cannonball sphere (tiny flat base) + open D-loop handle -->
+    <path stroke-width="5" d="M337 153 C349 162 348 181 332 190 L313 190 C297 180 297 161 310 152 C319 147 330 147 337 153 Z"/>
+    <path stroke-width="2.6" d="M336 162 C339 168 339 175 334 181"/>
+    <!-- Thick open loop handle curving cleanly from bell horns up to Left Fist -->
+    <path stroke-width="5" d="M336 151 C335 131 322 118 303 117 C294 116 286 119 281 124"/>
+    <path stroke-width="5" d="M320 148 C319 135 312 129 301 128 C295 128 290 129 286 132"/>
+    <path stroke-width="5" d="M310 152 C303 146 295 142 284 140"/>
+</g>
+    <!-- Shorts (right hip driving forward, left hip trailing back behind) -->
+    <path stroke-width="5.5" d="M218 250 C219 271 223 292 230 315 C246 320 264 318 278 310"/>
+    <path stroke-width="5.5" d="M298 249 C299 267 298 286 296 304 C289 308 284 310 278 310"/>
+    <path stroke-width="2.6" d="M244 275 C255 280 266 280 278 277"/>
+    <path stroke-width="2.6" d="M232 296 C244 292 257 290 270 291"/>
+
+    <!-- LEFT LEG (viewer-right hip -> trailing BEHIND near leg to left-rear, heel lifted) -->
+    <path stroke-width="5.5" d="M293 306 C290 318 286 330 282 340"/>
+    <path stroke-width="5.5" d="M239 368 C227 386 216 404 209 419 C205 426 203 431 203 436"/>
+    <path stroke-width="5.5" d="M254 385 C244 401 235 415 229 427 C226 432 225 437 226 441"/>
+    <path stroke-width="2.6" d="M230 395 C225 406 220 417 216 426"/>
+    <!-- Left trailing foot (higher up = further back, heel lifted pushing off toe) -->
+    <path stroke-width="5.5" d="M203 436 C197 440 196 447 202 452 C210 458 226 461 235 458 C240 456 238 450 232 446 C228 444 227 442 226 441"/>
+
+    <!-- RIGHT LEG (near, viewer-left hip -> striding BOLDLY FORWARD-RIGHT in front!) -->
+    <path stroke-width="5.5" d="M234 316 C240 337 249 357 255 375 C258 391 260 409 262 426 C263 438 264 448 266 456"/>
+    <path stroke-width="5.5" d="M277 311 C282 333 285 353 284 371 C287 388 289 406 287 424 C286 437 285 446 286 454"/>
+    <path stroke-width="2.6" d="M258 324 C264 338 267 351 266 364"/>
+    <path stroke-width="2.6" d="M261 369 C267 364 276 364 280 370"/>
+    <path stroke-width="2.6" d="M277 397 C278 411 277 423 275 435"/>
+    <!-- Right leading foot (closer to viewer = lower down at y=476..482, planted flat!) -->
+    <path stroke-width="5.5" d="M266 456 C264 464 264 471 269 476 C277 482 302 482 314 478 C320 475 319 469 313 466 C303 461 293 457 286 454"/>
+
+    <!-- Subtle forward walking cue line & chevron beneath stride -->
+    <path stroke-width="2.6" stroke-dasharray="9 7" d="M214 492 L339 492"/>
+    <path stroke-width="2.6" d="M330 486 L341 492 L330 498"/>
+</g></svg>

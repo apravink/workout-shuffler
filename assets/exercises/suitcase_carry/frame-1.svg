@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">
+    <!-- Contralateral (left) obliques: primary anti-lateral-flexion stabilizer -->
+    <path d="M294 170 C303 171 309 179 309 191 C308 206 304 221 300 233 C294 231 288 227 286 219 C288 204 289 185 289 174 Z" fill-opacity="0.92"/>
+    <!-- Ipsilateral (right, loaded-side) obliques: braced co-contraction -->
+    <path d="M229 172 C221 173 216 180 216 191 C217 206 221 220 225 233 C230 231 235 227 236 220 C234 205 233 187 233 175 Z" fill-opacity="0.64"/>
+    <!-- Loaded right forearm (flexors & brachioradialis gripping heavy dumbbell) -->
+    <path d="M167 221 C159 233 158 251 163 272 L177 272 C185 253 188 235 186 222 C181 217 172 217 167 221 Z" fill-opacity="0.92"/>
+  </g>
+  <g id="silhouette" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Primary silhouette contours: Tall braced upright stand, shoulders level -->
+    <g stroke-width="4.2">
+      <!-- Head (athletic faceless oval with jawline taper, slight 3/4 turn right) -->
+      <path d="M242 50 C241 32 251 23 263 23 C276 23 284 34 283 52 C282 67 275 81 264 84 C252 83 243 67 242 50 Z"/>
+      <!-- Athletic neck & squared level trapezius -->
+      <path d="M246 76 L245 91 C234 98 218 103 201 108"/>
+      <path d="M277 76 L278 91 C289 98 306 103 321 108"/>
+      <!-- Right (loaded) shoulder cap & sculpted upper arm hanging clear of hip -->
+      <path d="M201 108 C184 114 174 128 173 147 C172 158 173 166 174 172 C166 186 163 203 164 218"/>
+      <path d="M207 148 C203 162 200 176 196 194 C194 205 192 213 190 220"/>
+      <!-- Right (loaded) athletic forearm & clenched fist -->
+      <path d="M164 218 C156 232 155 249 161 273"/>
+      <path d="M190 220 C191 234 188 250 181 273"/>
+      <path d="M160 273 C156 276 155 283 156 292 C157 299 162 303 172 303 C181 303 186 299 187 292 C188 282 186 275 181 273 Z"/>
+      <!-- Single HEAVY suitcase dumbbell (right hand, clear 12px+ gap from thigh) -->
+      <!-- Outer cylindrical plate front face -->
+      <ellipse cx="128" cy="288" rx="14" ry="32"/>
+      <!-- Outer plate barrel depth -->
+      <path d="M128 256 L146 256 C153 256 156 266 156 288 C156 310 153 320 146 320 L128 320"/>
+      <!-- Visible handle collar between outer plate and fist -->
+      <path d="M156 281 L157 281 M156 295 L157 295"/>
+      <!-- Inner cylindrical rear plate peeking behind fist -->
+      <path d="M186 260 C189 256 194 256 198 260 C203 267 205 277 205 288 C205 299 203 309 198 316 C194 320 189 320 186 316"/>
+      <path d="M186 271 L186 305"/>
+      <!-- Left (free) shoulder cap & counterbalance arm abducted ~28 deg -->
+      <path d="M321 108 C338 114 348 128 348 147 C348 158 346 165 345 171 C358 186 367 203 374 218"/>
+      <path d="M316 148 C323 163 329 178 338 197 C342 206 346 214 349 221"/>
+      <!-- Left forearm & clenched counterbalance fist -->
+      <path d="M374 218 C385 233 394 251 399 272"/>
+      <path d="M349 221 C357 239 366 256 374 274"/>
+      <path d="M374 274 C372 281 373 289 378 295 C383 300 390 301 396 296 C401 292 403 283 400 274 L399 272"/>
+      <!-- Athletic torso V-taper (strictly level & upright) -->
+      <path d="M207 148 C208 164 211 178 213 192 C215 207 219 221 220 233"/>
+      <path d="M316 148 C315 164 313 178 311 192 C309 207 305 221 304 233"/>
+      <!-- Athletic shorts (strictly level waistband) -->
+      <path d="M220 233 C247 239 277 239 304 233"/>
+      <path d="M220 233 C216 258 214 288 214 318 C231 324 248 324 260 318 L262 294 L264 318 C277 324 295 324 311 318 C311 288 309 258 304 233"/>
+      <!-- Right leg (viewer's left) — sculpted athletic standing leg -->
+      <path d="M218 319 C212 342 214 367 222 388 C217 404 217 424 224 446 C225 450 225 454 226 458"/>
+      <path d="M256 320 C257 344 254 367 248 388 C250 404 249 423 245 446 C244 450 244 454 244 458"/>
+      <!-- Right shoe (clean athletic sneaker planted flat) -->
+      <path d="M226 458 L221 471 C218 477 219 483 224 485 C235 488 250 487 256 483 C260 479 257 473 250 468 L244 458"/>
+      <!-- Left leg (viewer's right) — sculpted athletic standing leg -->
+      <path d="M268 320 C268 344 271 367 277 388 C275 404 276 423 280 446 C281 450 281 454 281 458"/>
+      <path d="M306 319 C312 342 310 367 302 388 C307 404 307 424 300 446 C299 450 299 454 298 458"/>
+      <!-- Left shoe (clean athletic sneaker planted flat) -->
+      <path d="M281 458 L279 471 C277 478 279 484 285 486 C296 488 312 487 319 482 C323 478 320 472 311 467 L298 458"/>
+    </g>
+    <!-- Delicate anatomical & equipment contour details -->
+    <g stroke-width="2.1">
+      <path d="M242 49 C237 49 237 61 243 62"/>
+      <!-- Clavicles & trapezius definition -->
+      <path d="M225 112 C238 117 250 119 259 118"/>
+      <path d="M299 112 C286 117 274 119 265 118"/>
+      <!-- Sculpted pectorals -->
+      <path d="M210 148 C224 162 246 164 260 156 L261 127"/>
+      <path d="M313 148 C299 162 278 164 264 156 L263 127"/>
+      <!-- Natural bicep/deltoid separation -->
+      <path d="M180 151 C187 156 196 155 204 148"/>
+      <path d="M342 151 C335 156 326 155 319 148"/>
+      <!-- Subtle abs & external oblique contour curves -->
+      <path d="M262 164 L262 229"/>
+      <path d="M244 179 C250 181 255 181 259 180 M265 180 C269 181 274 181 280 179"/>
+      <path d="M245 198 C251 200 255 200 259 199 M265 199 C269 200 274 200 279 198"/>
+      <path d="M247 216 C252 218 256 218 259 217 M265 217 C269 218 273 218 277 216"/>
+      <path d="M236 174 C232 191 233 209 238 225"/>
+      <path d="M288 174 C292 191 291 209 286 225"/>
+      <!-- Shorts waistband lower seam & drawstring -->
+      <path d="M219 246 C247 252 277 252 305 246"/>
+      <path d="M259 246 L256 259 M265 246 L268 259"/>
+      <!-- Loaded fist knuckles -->
+      <path d="M163 276 L163 297 M170 276 L170 298 M177 276 L177 297"/>
+      <!-- Dumbbell front hub & rear plate rim -->
+      <ellipse cx="128" cy="288" rx="5.2" ry="12"/>
+      <path d="M193 261 C197 269 199 278 199 288 C199 298 197 307 193 315"/>
+      <!-- Free left hand finger folds -->
+      <path d="M382 279 L385 292 M390 277 L393 291"/>
+      <!-- Quad sweeps, patellas & calves -->
+      <path d="M229 332 C233 348 235 362 234 374"/>
+      <path d="M228 380 C232 390 239 390 243 380"/>
+      <path d="M294 332 C290 348 288 362 289 374"/>
+      <path d="M281 380 C285 390 292 390 296 380"/>
+      <!-- Shoe sole lines & subtle ground plane -->
+      <path d="M220 479 C232 483 248 482 256 478"/>
+      <path d="M279 479 C294 483 310 482 319 477"/>
+      <path d="M212 492 L262 492 M274 492 L326 492" stroke-opacity="0.3"/>
+    </g>
+  </g>
+</svg>

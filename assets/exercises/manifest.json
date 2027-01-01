@@ -1,14 +1,11 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "catalogSize": 97,
-  "coveredCount": 95,
-  "missingCount": 2,
-  "missingSlugs": [
-    "safety_bar_squat",
-    "trap_bar_carry"
-  ],
-  "totalMediaFiles": 270,
-  "totalBytes": 7035388,
+  "coveredCount": 97,
+  "missingCount": 0,
+  "missingSlugs": [],
+  "totalMediaFiles": 287,
+  "totalBytes": 7189390,
   "exercises": {
     "ab_wheel_rollout": {
       "group": "u_mvp",
@@ -17,25 +14,25 @@
       "upstreamId": "ab-wheel",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "ab_wheel_rollout/frame-1.svg",
           "format": "svg",
-          "bytes": 14716
+          "bytes": 14986
         },
         {
           "frameIndex": 2,
           "path": "ab_wheel_rollout/frame-2.svg",
           "format": "svg",
-          "bytes": 13568
+          "bytes": 13820
         },
         {
           "frameIndex": 3,
           "path": "ab_wheel_rollout/frame-3.svg",
           "format": "svg",
-          "bytes": 11265
+          "bytes": 11517
         }
       ]
     },
@@ -46,25 +43,25 @@
       "upstreamId": "arnold-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "arnold_press/frame-1.svg",
           "format": "svg",
-          "bytes": 19415
+          "bytes": 19741
         },
         {
           "frameIndex": 2,
           "path": "arnold_press/frame-2.svg",
           "format": "svg",
-          "bytes": 25191
+          "bytes": 25520
         },
         {
           "frameIndex": 3,
           "path": "arnold_press/frame-3.svg",
           "format": "svg",
-          "bytes": 54799
+          "bytes": 55128
         }
       ]
     },
@@ -75,25 +72,25 @@
       "upstreamId": "assisted-pull-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "assisted_pull_up/frame-1.svg",
           "format": "svg",
-          "bytes": 27405
+          "bytes": 27847
         },
         {
           "frameIndex": 2,
           "path": "assisted_pull_up/frame-2.svg",
           "format": "svg",
-          "bytes": 73808
+          "bytes": 74252
         },
         {
           "frameIndex": 3,
           "path": "assisted_pull_up/frame-3.svg",
           "format": "svg",
-          "bytes": 76949
+          "bytes": 77393
         }
       ]
     },
@@ -104,25 +101,25 @@
       "upstreamId": "back-extension",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "back_extension/frame-1.svg",
           "format": "svg",
-          "bytes": 10622
+          "bytes": 10969
         },
         {
           "frameIndex": 2,
           "path": "back_extension/frame-2.svg",
           "format": "svg",
-          "bytes": 10297
+          "bytes": 10644
         },
         {
           "frameIndex": 3,
           "path": "back_extension/frame-3.svg",
           "format": "svg",
-          "bytes": 8458
+          "bytes": 8823
         }
       ]
     },
@@ -133,25 +130,25 @@
       "upstreamId": "band-pull-apart",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "band_pull_apart/frame-1.svg",
           "format": "svg",
-          "bytes": 16379
+          "bytes": 16855
         },
         {
           "frameIndex": 2,
           "path": "band_pull_apart/frame-2.svg",
           "format": "svg",
-          "bytes": 27476
+          "bytes": 27954
         },
         {
           "frameIndex": 3,
           "path": "band_pull_apart/frame-3.svg",
           "format": "svg",
-          "bytes": 42488
+          "bytes": 42967
         }
       ]
     },
@@ -162,25 +159,25 @@
       "upstreamId": "squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "barbell_back_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 14978
+          "bytes": 15420
         },
         {
           "frameIndex": 2,
           "path": "barbell_back_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 19206
+          "bytes": 19648
         },
         {
           "frameIndex": 3,
           "path": "barbell_back_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 14427
+          "bytes": 14869
         }
       ]
     },
@@ -191,25 +188,25 @@
       "upstreamId": "bench-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "barbell_bench_press/frame-1.svg",
           "format": "svg",
-          "bytes": 20294
+          "bytes": 20626
         },
         {
           "frameIndex": 2,
           "path": "barbell_bench_press/frame-2.svg",
           "format": "svg",
-          "bytes": 47484
+          "bytes": 47816
         },
         {
           "frameIndex": 3,
           "path": "barbell_bench_press/frame-3.svg",
           "format": "svg",
-          "bytes": 20688
+          "bytes": 21020
         }
       ]
     },
@@ -220,25 +217,25 @@
       "upstreamId": "barbell-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "barbell_bent_over_row/frame-1.svg",
           "format": "svg",
-          "bytes": 13717
+          "bytes": 14015
         },
         {
           "frameIndex": 2,
           "path": "barbell_bent_over_row/frame-2.svg",
           "format": "svg",
-          "bytes": 14553
+          "bytes": 14851
         },
         {
           "frameIndex": 3,
           "path": "barbell_bent_over_row/frame-3.svg",
           "format": "svg",
-          "bytes": 14381
+          "bytes": 14679
         }
       ]
     },
@@ -255,13 +252,13 @@
           "frameIndex": 1,
           "path": "barbell_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 12719
+          "bytes": 13019
         },
         {
           "frameIndex": 2,
           "path": "barbell_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 11917
+          "bytes": 12212
         }
       ]
     },
@@ -272,25 +269,25 @@
       "upstreamId": "front-squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "barbell_front_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 14212
+          "bytes": 14616
         },
         {
           "frameIndex": 2,
           "path": "barbell_front_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 14518
+          "bytes": 14922
         },
         {
           "frameIndex": 3,
           "path": "barbell_front_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 13451
+          "bytes": 13855
         }
       ]
     },
@@ -301,25 +298,25 @@
       "upstreamId": "hip-thrust",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "barbell_hip_thrust/frame-1.svg",
           "format": "svg",
-          "bytes": 20952
+          "bytes": 21178
         },
         {
           "frameIndex": 2,
           "path": "barbell_hip_thrust/frame-2.svg",
           "format": "svg",
-          "bytes": 53046
+          "bytes": 53272
         },
         {
           "frameIndex": 3,
           "path": "barbell_hip_thrust/frame-3.svg",
           "format": "svg",
-          "bytes": 18596
+          "bytes": 18839
         }
       ]
     },
@@ -330,25 +327,25 @@
       "upstreamId": "reverse-lunge",
       "license": "CC BY-SA 4.0",
       "matchQuality": "close",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "bodyweight_reverse_lunge/frame-1.svg",
           "format": "svg",
-          "bytes": 15822
+          "bytes": 16226
         },
         {
           "frameIndex": 2,
           "path": "bodyweight_reverse_lunge/frame-2.svg",
           "format": "svg",
-          "bytes": 15546
+          "bytes": 15950
         },
         {
           "frameIndex": 3,
           "path": "bodyweight_reverse_lunge/frame-3.svg",
           "format": "svg",
-          "bytes": 15864
+          "bytes": 16268
         }
       ]
     },
@@ -359,48 +356,54 @@
       "upstreamId": "bulgarian-split-squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "bulgarian_split_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 18571
+          "bytes": 18975
         },
         {
           "frameIndex": 2,
           "path": "bulgarian_split_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 24368
+          "bytes": 24772
         },
         {
           "frameIndex": 3,
           "path": "bulgarian_split_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 40711
+          "bytes": 41115
         }
       ]
     },
     "cable_chest_press": {
       "group": "u_mvp",
       "pattern": "horizontal_push",
-      "source": "repdb",
-      "upstreamId": "cable-chest-press",
-      "license": "RepDB Free Tier License v1.0",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
       "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "cable_chest_press/frame-1.webp",
-          "format": "webp",
-          "bytes": 19758
+          "path": "cable_chest_press/frame-1.svg",
+          "format": "svg",
+          "bytes": 7842
         },
         {
           "frameIndex": 2,
-          "path": "cable_chest_press/frame-2.webp",
-          "format": "webp",
-          "bytes": 19914
+          "path": "cable_chest_press/frame-2.svg",
+          "format": "svg",
+          "bytes": 7869
+        },
+        {
+          "frameIndex": 3,
+          "path": "cable_chest_press/frame-3.svg",
+          "format": "svg",
+          "bytes": 7540
         }
       ]
     },
@@ -411,25 +414,25 @@
       "upstreamId": "cable-crunch",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_crunch/frame-1.svg",
           "format": "svg",
-          "bytes": 8159
+          "bytes": 8455
         },
         {
           "frameIndex": 2,
           "path": "cable_crunch/frame-2.svg",
           "format": "svg",
-          "bytes": 46270
+          "bytes": 46708
         },
         {
           "frameIndex": 3,
           "path": "cable_crunch/frame-3.svg",
           "format": "svg",
-          "bytes": 11765
+          "bytes": 12178
         }
       ]
     },
@@ -440,25 +443,25 @@
       "upstreamId": "face-pull",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_face_pull/frame-1.svg",
           "format": "svg",
-          "bytes": 31401
+          "bytes": 31977
         },
         {
           "frameIndex": 2,
           "path": "cable_face_pull/frame-2.svg",
           "format": "svg",
-          "bytes": 61721
+          "bytes": 62276
         },
         {
           "frameIndex": 3,
           "path": "cable_face_pull/frame-3.svg",
           "format": "svg",
-          "bytes": 81231
+          "bytes": 81786
         }
       ]
     },
@@ -469,25 +472,25 @@
       "upstreamId": "cable-fly",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_fly/frame-1.svg",
           "format": "svg",
-          "bytes": 14322
+          "bytes": 14710
         },
         {
           "frameIndex": 2,
           "path": "cable_fly/frame-2.svg",
           "format": "svg",
-          "bytes": 22764
+          "bytes": 23152
         },
         {
           "frameIndex": 3,
           "path": "cable_fly/frame-3.svg",
           "format": "svg",
-          "bytes": 13953
+          "bytes": 14341
         }
       ]
     },
@@ -498,25 +501,25 @@
       "upstreamId": "cable-lateral-raise",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_lateral_raise/frame-1.svg",
           "format": "svg",
-          "bytes": 19499
+          "bytes": 19887
         },
         {
           "frameIndex": 2,
           "path": "cable_lateral_raise/frame-2.svg",
           "format": "svg",
-          "bytes": 38411
+          "bytes": 38799
         },
         {
           "frameIndex": 3,
           "path": "cable_lateral_raise/frame-3.svg",
           "format": "svg",
-          "bytes": 68315
+          "bytes": 68703
         }
       ]
     },
@@ -527,25 +530,25 @@
       "upstreamId": "cable-pull-through",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_pull_through/frame-1.svg",
           "format": "svg",
-          "bytes": 23709
+          "bytes": 24213
         },
         {
           "frameIndex": 2,
           "path": "cable_pull_through/frame-2.svg",
           "format": "svg",
-          "bytes": 55013
+          "bytes": 55524
         },
         {
           "frameIndex": 3,
           "path": "cable_pull_through/frame-3.svg",
           "format": "svg",
-          "bytes": 60264
+          "bytes": 60780
         }
       ]
     },
@@ -556,25 +559,25 @@
       "upstreamId": "cable-woodchop",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "cable_woodchopper/frame-1.svg",
           "format": "svg",
-          "bytes": 29836
+          "bytes": 30366
         },
         {
           "frameIndex": 2,
           "path": "cable_woodchopper/frame-2.svg",
           "format": "svg",
-          "bytes": 35759
+          "bytes": 36264
         },
         {
           "frameIndex": 3,
           "path": "cable_woodchopper/frame-3.svg",
           "format": "svg",
-          "bytes": 90914
+          "bytes": 91494
         }
       ]
     },
@@ -585,25 +588,25 @@
       "upstreamId": "chest-supported-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "chest_supported_row/frame-1.svg",
           "format": "svg",
-          "bytes": 27097
+          "bytes": 27515
         },
         {
           "frameIndex": 2,
           "path": "chest_supported_row/frame-2.svg",
           "format": "svg",
-          "bytes": 104152
+          "bytes": 104570
         },
         {
           "frameIndex": 3,
           "path": "chest_supported_row/frame-3.svg",
           "format": "svg",
-          "bytes": 34047
+          "bytes": 34465
         }
       ]
     },
@@ -614,25 +617,25 @@
       "upstreamId": "chin-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "chin_up/frame-1.svg",
           "format": "svg",
-          "bytes": 11213
+          "bytes": 11756
         },
         {
           "frameIndex": 2,
           "path": "chin_up/frame-2.svg",
           "format": "svg",
-          "bytes": 11800
+          "bytes": 12343
         },
         {
           "frameIndex": 3,
           "path": "chin_up/frame-3.svg",
           "format": "svg",
-          "bytes": 14262
+          "bytes": 14803
         }
       ]
     },
@@ -643,25 +646,25 @@
       "upstreamId": "close-grip-bench-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "close_grip_bench/frame-1.svg",
           "format": "svg",
-          "bytes": 15990
+          "bytes": 16533
         },
         {
           "frameIndex": 2,
           "path": "close_grip_bench/frame-2.svg",
           "format": "svg",
-          "bytes": 22050
+          "bytes": 22593
         },
         {
           "frameIndex": 3,
           "path": "close_grip_bench/frame-3.svg",
           "format": "svg",
-          "bytes": 15561
+          "bytes": 16104
         }
       ]
     },
@@ -672,25 +675,25 @@
       "upstreamId": "deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "conventional_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 11493
+          "bytes": 11939
         },
         {
           "frameIndex": 2,
           "path": "conventional_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 14841
+          "bytes": 15384
         },
         {
           "frameIndex": 3,
           "path": "conventional_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 12315
+          "bytes": 12858
         }
       ]
     },
@@ -701,25 +704,25 @@
       "upstreamId": "dumbbell-bench-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_bench_press/frame-1.svg",
           "format": "svg",
-          "bytes": 16878
+          "bytes": 17227
         },
         {
           "frameIndex": 2,
           "path": "db_bench_press/frame-2.svg",
           "format": "svg",
-          "bytes": 22834
+          "bytes": 23183
         },
         {
           "frameIndex": 3,
           "path": "db_bench_press/frame-3.svg",
           "format": "svg",
-          "bytes": 17842
+          "bytes": 18191
         }
       ]
     },
@@ -730,25 +733,25 @@
       "upstreamId": "bicep-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 13078
+          "bytes": 13355
         },
         {
           "frameIndex": 2,
           "path": "db_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 14438
+          "bytes": 14837
         },
         {
           "frameIndex": 3,
           "path": "db_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 17083
+          "bytes": 17482
         }
       ]
     },
@@ -759,25 +762,25 @@
       "upstreamId": "lateral-raise",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_lateral_raise/frame-1.svg",
           "format": "svg",
-          "bytes": 14906
+          "bytes": 15255
         },
         {
           "frameIndex": 2,
           "path": "db_lateral_raise/frame-2.svg",
           "format": "svg",
-          "bytes": 20058
+          "bytes": 20407
         },
         {
           "frameIndex": 3,
           "path": "db_lateral_raise/frame-3.svg",
           "format": "svg",
-          "bytes": 14707
+          "bytes": 15106
         }
       ]
     },
@@ -788,25 +791,25 @@
       "upstreamId": "dumbbell-romanian-deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_romanian_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 16790
+          "bytes": 17311
         },
         {
           "frameIndex": 2,
           "path": "db_romanian_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 13344
+          "bytes": 13865
         },
         {
           "frameIndex": 3,
           "path": "db_romanian_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 19303
+          "bytes": 19702
         }
       ]
     },
@@ -817,25 +820,25 @@
       "upstreamId": "seated-dumbbell-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_shoulder_press/frame-1.svg",
           "format": "svg",
-          "bytes": 23640
+          "bytes": 24039
         },
         {
           "frameIndex": 2,
           "path": "db_shoulder_press/frame-2.svg",
           "format": "svg",
-          "bytes": 54722
+          "bytes": 55121
         },
         {
           "frameIndex": 3,
           "path": "db_shoulder_press/frame-3.svg",
           "format": "svg",
-          "bytes": 56885
+          "bytes": 57284
         }
       ]
     },
@@ -846,25 +849,25 @@
       "upstreamId": "dumbbell-shrug",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "db_shrug/frame-1.svg",
           "format": "svg",
-          "bytes": 16773
+          "bytes": 17122
         },
         {
           "frameIndex": 2,
           "path": "db_shrug/frame-2.svg",
           "format": "svg",
-          "bytes": 18667
+          "bytes": 18996
         },
         {
           "frameIndex": 3,
           "path": "db_shrug/frame-3.svg",
           "format": "svg",
-          "bytes": 16844
+          "bytes": 17176
         }
       ]
     },
@@ -875,25 +878,25 @@
       "upstreamId": "dead-bug",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "dead_bug/frame-1.svg",
           "format": "svg",
-          "bytes": 13704
+          "bytes": 14001
         },
         {
           "frameIndex": 2,
           "path": "dead_bug/frame-2.svg",
           "format": "svg",
-          "bytes": 18480
+          "bytes": 18777
         },
         {
           "frameIndex": 3,
           "path": "dead_bug/frame-3.svg",
           "format": "svg",
-          "bytes": 21359
+          "bytes": 21656
         }
       ]
     },
@@ -904,25 +907,25 @@
       "upstreamId": "deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "close",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "deficit_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 11493
+          "bytes": 11927
         },
         {
           "frameIndex": 2,
           "path": "deficit_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 14841
+          "bytes": 15275
         },
         {
           "frameIndex": 3,
           "path": "deficit_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 12315
+          "bytes": 12749
         }
       ]
     },
@@ -933,25 +936,25 @@
       "upstreamId": "dip",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "dip/frame-1.svg",
           "format": "svg",
-          "bytes": 15092
+          "bytes": 15582
         },
         {
           "frameIndex": 2,
           "path": "dip/frame-2.svg",
           "format": "svg",
-          "bytes": 12391
+          "bytes": 12906
         },
         {
           "frameIndex": 3,
           "path": "dip/frame-3.svg",
           "format": "svg",
-          "bytes": 13963
+          "bytes": 14453
         }
       ]
     },
@@ -962,25 +965,25 @@
       "upstreamId": "farmer-carry",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "farmers_carry/frame-1.svg",
           "format": "svg",
-          "bytes": 17835
+          "bytes": 18457
         },
         {
           "frameIndex": 2,
           "path": "farmers_carry/frame-2.svg",
           "format": "svg",
-          "bytes": 47506
+          "bytes": 48132
         },
         {
           "frameIndex": 3,
           "path": "farmers_carry/frame-3.svg",
           "format": "svg",
-          "bytes": 69047
+          "bytes": 69669
         }
       ]
     },
@@ -997,13 +1000,13 @@
           "frameIndex": 1,
           "path": "floor_press/frame-1.svg",
           "format": "svg",
-          "bytes": 7939
+          "bytes": 8222
         },
         {
           "frameIndex": 2,
           "path": "floor_press/frame-2.svg",
           "format": "svg",
-          "bytes": 7958
+          "bytes": 8252
         }
       ]
     },
@@ -1014,25 +1017,25 @@
       "upstreamId": "goblet-squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "goblet_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 14251
+          "bytes": 14750
         },
         {
           "frameIndex": 2,
           "path": "goblet_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 29578
+          "bytes": 30077
         },
         {
           "frameIndex": 3,
           "path": "goblet_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 14777
+          "bytes": 15276
         }
       ]
     },
@@ -1043,25 +1046,25 @@
       "upstreamId": "good-morning",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "good_morning/frame-1.svg",
           "format": "svg",
-          "bytes": 11168
+          "bytes": 11866
         },
         {
           "frameIndex": 2,
           "path": "good_morning/frame-2.svg",
           "format": "svg",
-          "bytes": 12339
+          "bytes": 13037
         },
         {
           "frameIndex": 3,
           "path": "good_morning/frame-3.svg",
           "format": "svg",
-          "bytes": 13709
+          "bytes": 14432
         }
       ]
     },
@@ -1072,25 +1075,25 @@
       "upstreamId": "hack-squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "hack_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 12567
+          "bytes": 13073
         },
         {
           "frameIndex": 2,
           "path": "hack_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 22516
+          "bytes": 22997
         },
         {
           "frameIndex": 3,
           "path": "hack_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 13803
+          "bytes": 14309
         }
       ]
     },
@@ -1101,25 +1104,25 @@
       "upstreamId": "landmine-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "close",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "half_kneeling_landmine_press/frame-1.svg",
           "format": "svg",
-          "bytes": 18291
+          "bytes": 18914
         },
         {
           "frameIndex": 2,
           "path": "half_kneeling_landmine_press/frame-2.svg",
           "format": "svg",
-          "bytes": 66400
+          "bytes": 67023
         },
         {
           "frameIndex": 3,
           "path": "half_kneeling_landmine_press/frame-3.svg",
           "format": "svg",
-          "bytes": 33541
+          "bytes": 34164
         }
       ]
     },
@@ -1130,48 +1133,54 @@
       "upstreamId": "hammer-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "hammer_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 13430
+          "bytes": 13872
         },
         {
           "frameIndex": 2,
           "path": "hammer_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 17602
+          "bytes": 18139
         },
         {
           "frameIndex": 3,
           "path": "hammer_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 16130
+          "bytes": 16665
         }
       ]
     },
     "hang_power_clean": {
       "group": "u_mvp",
       "pattern": "hinge",
-      "source": "repdb",
-      "upstreamId": "hang-power-clean",
-      "license": "RepDB Free Tier License v1.0",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
       "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "hang_power_clean/frame-1.webp",
-          "format": "webp",
-          "bytes": 11364
+          "path": "hang_power_clean/frame-1.svg",
+          "format": "svg",
+          "bytes": 10521
         },
         {
           "frameIndex": 2,
-          "path": "hang_power_clean/frame-2.webp",
-          "format": "webp",
-          "bytes": 9902
+          "path": "hang_power_clean/frame-2.svg",
+          "format": "svg",
+          "bytes": 10563
+        },
+        {
+          "frameIndex": 3,
+          "path": "hang_power_clean/frame-3.svg",
+          "format": "svg",
+          "bytes": 10621
         }
       ]
     },
@@ -1182,25 +1191,25 @@
       "upstreamId": "hanging-leg-raise",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "hanging_leg_raise/frame-1.svg",
           "format": "svg",
-          "bytes": 20062
+          "bytes": 20359
         },
         {
           "frameIndex": 2,
           "path": "hanging_leg_raise/frame-2.svg",
           "format": "svg",
-          "bytes": 89395
+          "bytes": 89692
         },
         {
           "frameIndex": 3,
           "path": "hanging_leg_raise/frame-3.svg",
           "format": "svg",
-          "bytes": 22173
+          "bytes": 22470
         }
       ]
     },
@@ -1211,25 +1220,25 @@
       "upstreamId": "squat",
       "license": "CC BY-SA 4.0",
       "matchQuality": "close",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "high_bar_pause_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 14978
+          "bytes": 15571
         },
         {
           "frameIndex": 2,
           "path": "high_bar_pause_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 19206
+          "bytes": 19702
         },
         {
           "frameIndex": 3,
           "path": "high_bar_pause_squat/frame-3.svg",
           "format": "svg",
-          "bytes": 14427
+          "bytes": 14923
         }
       ]
     },
@@ -1240,25 +1249,25 @@
       "upstreamId": "incline-bench-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "incline_barbell_bench/frame-1.svg",
           "format": "svg",
-          "bytes": 18971
+          "bytes": 19370
         },
         {
           "frameIndex": 2,
           "path": "incline_barbell_bench/frame-2.svg",
           "format": "svg",
-          "bytes": 46829
+          "bytes": 47228
         },
         {
           "frameIndex": 3,
           "path": "incline_barbell_bench/frame-3.svg",
           "format": "svg",
-          "bytes": 19522
+          "bytes": 19921
         }
       ]
     },
@@ -1269,25 +1278,25 @@
       "upstreamId": "incline-dumbbell-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "incline_db_bench/frame-1.svg",
           "format": "svg",
-          "bytes": 15476
+          "bytes": 15875
         },
         {
           "frameIndex": 2,
           "path": "incline_db_bench/frame-2.svg",
           "format": "svg",
-          "bytes": 18021
+          "bytes": 18420
         },
         {
           "frameIndex": 3,
           "path": "incline_db_bench/frame-3.svg",
           "format": "svg",
-          "bytes": 17674
+          "bytes": 18073
         }
       ]
     },
@@ -1298,25 +1307,25 @@
       "upstreamId": "incline-dumbbell-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "incline_db_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 12466
+          "bytes": 12743
         },
         {
           "frameIndex": 2,
           "path": "incline_db_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 14119
+          "bytes": 14518
         },
         {
           "frameIndex": 3,
           "path": "incline_db_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 15956
+          "bytes": 16355
         }
       ]
     },
@@ -1327,42 +1336,54 @@
       "upstreamId": "inverted-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "inverted_row/frame-1.svg",
           "format": "svg",
-          "bytes": 14780
+          "bytes": 15423
         },
         {
           "frameIndex": 2,
           "path": "inverted_row/frame-2.svg",
           "format": "svg",
-          "bytes": 16714
+          "bytes": 17357
         },
         {
           "frameIndex": 3,
           "path": "inverted_row/frame-3.svg",
           "format": "svg",
-          "bytes": 14737
+          "bytes": 15380
         }
       ]
     },
     "kb_rack_carry": {
       "group": "s_swap",
       "pattern": "carry",
-      "source": "repdb",
-      "upstreamId": "kettlebell-rack-hold",
-      "license": "RepDB Free Tier License v1.0",
-      "matchQuality": "close",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
+      "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "kb_rack_carry/frame-1.webp",
-          "format": "webp",
-          "bytes": 10330
+          "path": "kb_rack_carry/frame-1.svg",
+          "format": "svg",
+          "bytes": 9091
+        },
+        {
+          "frameIndex": 2,
+          "path": "kb_rack_carry/frame-2.svg",
+          "format": "svg",
+          "bytes": 9641
+        },
+        {
+          "frameIndex": 3,
+          "path": "kb_rack_carry/frame-3.svg",
+          "format": "svg",
+          "bytes": 9355
         }
       ]
     },
@@ -1373,25 +1394,25 @@
       "upstreamId": "kettlebell-swing",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "kettlebell_swing/frame-1.svg",
           "format": "svg",
-          "bytes": 15206
+          "bytes": 15938
         },
         {
           "frameIndex": 2,
           "path": "kettlebell_swing/frame-2.svg",
           "format": "svg",
-          "bytes": 15886
+          "bytes": 16618
         },
         {
           "frameIndex": 3,
           "path": "kettlebell_swing/frame-3.svg",
           "format": "svg",
-          "bytes": 14336
+          "bytes": 15060
         }
       ]
     },
@@ -1402,25 +1423,25 @@
       "upstreamId": "landmine-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "landmine_press/frame-1.svg",
           "format": "svg",
-          "bytes": 18291
+          "bytes": 19126
         },
         {
           "frameIndex": 2,
           "path": "landmine_press/frame-2.svg",
           "format": "svg",
-          "bytes": 66400
+          "bytes": 67235
         },
         {
           "frameIndex": 3,
           "path": "landmine_press/frame-3.svg",
           "format": "svg",
-          "bytes": 33541
+          "bytes": 34376
         }
       ]
     },
@@ -1431,25 +1452,25 @@
       "upstreamId": "lat-pulldown",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "lat_pulldown/frame-1.svg",
           "format": "svg",
-          "bytes": 12780
+          "bytes": 13418
         },
         {
           "frameIndex": 2,
           "path": "lat_pulldown/frame-2.svg",
           "format": "svg",
-          "bytes": 14269
+          "bytes": 15124
         },
         {
           "frameIndex": 3,
           "path": "lat_pulldown/frame-3.svg",
           "format": "svg",
-          "bytes": 14989
+          "bytes": 15655
         }
       ]
     },
@@ -1460,25 +1481,25 @@
       "upstreamId": "leg-extension",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "leg_extension/frame-1.svg",
           "format": "svg",
-          "bytes": 15047
+          "bytes": 15563
         },
         {
           "frameIndex": 2,
           "path": "leg_extension/frame-2.svg",
           "format": "svg",
-          "bytes": 16447
+          "bytes": 16963
         },
         {
           "frameIndex": 3,
           "path": "leg_extension/frame-3.svg",
           "format": "svg",
-          "bytes": 14622
+          "bytes": 15138
         }
       ]
     },
@@ -1489,25 +1510,25 @@
       "upstreamId": "leg-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "leg_press/frame-1.svg",
           "format": "svg",
-          "bytes": 15454
+          "bytes": 16166
         },
         {
           "frameIndex": 2,
           "path": "leg_press/frame-2.svg",
           "format": "svg",
-          "bytes": 14999
+          "bytes": 15711
         },
         {
           "frameIndex": 3,
           "path": "leg_press/frame-3.svg",
           "format": "svg",
-          "bytes": 14666
+          "bytes": 15378
         }
       ]
     },
@@ -1518,25 +1539,25 @@
       "upstreamId": "lying-leg-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "lying_leg_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 12457
+          "bytes": 12855
         },
         {
           "frameIndex": 2,
           "path": "lying_leg_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 14603
+          "bytes": 15001
         },
         {
           "frameIndex": 3,
           "path": "lying_leg_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 14048
+          "bytes": 14496
         }
       ]
     },
@@ -1547,25 +1568,25 @@
       "upstreamId": "machine-chest-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "machine_chest_press/frame-1.svg",
           "format": "svg",
-          "bytes": 15851
+          "bytes": 16249
         },
         {
           "frameIndex": 2,
           "path": "machine_chest_press/frame-2.svg",
           "format": "svg",
-          "bytes": 23770
+          "bytes": 24168
         },
         {
           "frameIndex": 3,
           "path": "machine_chest_press/frame-3.svg",
           "format": "svg",
-          "bytes": 16779
+          "bytes": 17177
         }
       ]
     },
@@ -1576,25 +1597,25 @@
       "upstreamId": "machine-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "machine_row/frame-1.svg",
           "format": "svg",
-          "bytes": 33660
+          "bytes": 34108
         },
         {
           "frameIndex": 2,
           "path": "machine_row/frame-2.svg",
           "format": "svg",
-          "bytes": 68908
+          "bytes": 69356
         },
         {
           "frameIndex": 3,
           "path": "machine_row/frame-3.svg",
           "format": "svg",
-          "bytes": 47505
+          "bytes": 47953
         }
       ]
     },
@@ -1605,71 +1626,83 @@
       "upstreamId": "machine-shoulder-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "machine_shoulder_press/frame-1.svg",
           "format": "svg",
-          "bytes": 40600
+          "bytes": 40998
         },
         {
           "frameIndex": 2,
           "path": "machine_shoulder_press/frame-2.svg",
           "format": "svg",
-          "bytes": 60834
+          "bytes": 61232
         },
         {
           "frameIndex": 3,
           "path": "machine_shoulder_press/frame-3.svg",
           "format": "svg",
-          "bytes": 77852
+          "bytes": 78250
         }
       ]
     },
     "med_ball_rotational_slam": {
       "group": "u_mvp",
       "pattern": "core",
-      "source": "repdb",
-      "upstreamId": "medicine-ball-slam",
-      "license": "RepDB Free Tier License v1.0",
-      "matchQuality": "close",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
+      "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "med_ball_rotational_slam/frame-1.webp",
-          "format": "webp",
-          "bytes": 11084
+          "path": "med_ball_rotational_slam/frame-1.svg",
+          "format": "svg",
+          "bytes": 7855
         },
         {
           "frameIndex": 2,
-          "path": "med_ball_rotational_slam/frame-2.webp",
-          "format": "webp",
-          "bytes": 15000
+          "path": "med_ball_rotational_slam/frame-2.svg",
+          "format": "svg",
+          "bytes": 6795
+        },
+        {
+          "frameIndex": 3,
+          "path": "med_ball_rotational_slam/frame-3.svg",
+          "format": "svg",
+          "bytes": 7192
         }
       ]
     },
     "med_ball_slam": {
       "group": "s_swap",
       "pattern": "core",
-      "source": "repdb",
-      "upstreamId": "medicine-ball-slam",
-      "license": "RepDB Free Tier License v1.0",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
       "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "med_ball_slam/frame-1.webp",
-          "format": "webp",
-          "bytes": 11084
+          "path": "med_ball_slam/frame-1.svg",
+          "format": "svg",
+          "bytes": 4654
         },
         {
           "frameIndex": 2,
-          "path": "med_ball_slam/frame-2.webp",
-          "format": "webp",
-          "bytes": 15000
+          "path": "med_ball_slam/frame-2.svg",
+          "format": "svg",
+          "bytes": 4382
+        },
+        {
+          "frameIndex": 3,
+          "path": "med_ball_slam/frame-3.svg",
+          "format": "svg",
+          "bytes": 4587
         }
       ]
     },
@@ -1686,13 +1719,13 @@
           "frameIndex": 1,
           "path": "neutral_grip_pulldown/frame-1.svg",
           "format": "svg",
-          "bytes": 9577
+          "bytes": 10006
         },
         {
           "frameIndex": 2,
           "path": "neutral_grip_pulldown/frame-2.svg",
           "format": "svg",
-          "bytes": 8091
+          "bytes": 8505
         }
       ]
     },
@@ -1703,25 +1736,25 @@
       "upstreamId": "nordic-hamstring-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "nordic_hamstring_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 18426
+          "bytes": 18849
         },
         {
           "frameIndex": 2,
           "path": "nordic_hamstring_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 34689
+          "bytes": 35112
         },
         {
           "frameIndex": 3,
           "path": "nordic_hamstring_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 71057
+          "bytes": 71480
         }
       ]
     },
@@ -1732,25 +1765,25 @@
       "upstreamId": "overhead-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "overhead_press/frame-1.svg",
           "format": "svg",
-          "bytes": 19211
+          "bytes": 19556
         },
         {
           "frameIndex": 2,
           "path": "overhead_press/frame-2.svg",
           "format": "svg",
-          "bytes": 20622
+          "bytes": 20967
         },
         {
           "frameIndex": 3,
           "path": "overhead_press/frame-3.svg",
           "format": "svg",
-          "bytes": 26721
+          "bytes": 27030
         }
       ]
     },
@@ -1761,25 +1794,25 @@
       "upstreamId": "overhead-tricep-extension",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "overhead_tricep_ext/frame-1.svg",
           "format": "svg",
-          "bytes": 20629
+          "bytes": 20967
         },
         {
           "frameIndex": 2,
           "path": "overhead_tricep_ext/frame-2.svg",
           "format": "svg",
-          "bytes": 41371
+          "bytes": 41709
         },
         {
           "frameIndex": 3,
           "path": "overhead_tricep_ext/frame-3.svg",
           "format": "svg",
-          "bytes": 67930
+          "bytes": 68263
         }
       ]
     },
@@ -1790,25 +1823,25 @@
       "upstreamId": "pallof-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "pallof_press/frame-1.svg",
           "format": "svg",
-          "bytes": 30822
+          "bytes": 31167
         },
         {
           "frameIndex": 2,
           "path": "pallof_press/frame-2.svg",
           "format": "svg",
-          "bytes": 62129
+          "bytes": 62474
         },
         {
           "frameIndex": 3,
           "path": "pallof_press/frame-3.svg",
           "format": "svg",
-          "bytes": 55340
+          "bytes": 55685
         }
       ]
     },
@@ -1819,25 +1852,25 @@
       "upstreamId": "bench-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "close",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "pause_bench_press/frame-1.svg",
           "format": "svg",
-          "bytes": 20294
+          "bytes": 20603
         },
         {
           "frameIndex": 2,
           "path": "pause_bench_press/frame-2.svg",
           "format": "svg",
-          "bytes": 47484
+          "bytes": 47793
         },
         {
           "frameIndex": 3,
           "path": "pause_bench_press/frame-3.svg",
           "format": "svg",
-          "bytes": 20688
+          "bytes": 20997
         }
       ]
     },
@@ -1848,25 +1881,25 @@
       "upstreamId": "pec-deck",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "pec_deck/frame-1.svg",
           "format": "svg",
-          "bytes": 35377
+          "bytes": 35722
         },
         {
           "frameIndex": 2,
           "path": "pec_deck/frame-2.svg",
           "format": "svg",
-          "bytes": 71305
+          "bytes": 71650
         },
         {
           "frameIndex": 3,
           "path": "pec_deck/frame-3.svg",
           "format": "svg",
-          "bytes": 67583
+          "bytes": 67928
         }
       ]
     },
@@ -1877,25 +1910,25 @@
       "upstreamId": "pendlay-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "pendlay_row/frame-1.svg",
           "format": "svg",
-          "bytes": 17613
+          "bytes": 17959
         },
         {
           "frameIndex": 2,
           "path": "pendlay_row/frame-2.svg",
           "format": "svg",
-          "bytes": 18207
+          "bytes": 18557
         },
         {
           "frameIndex": 3,
           "path": "pendlay_row/frame-3.svg",
           "format": "svg",
-          "bytes": 41419
+          "bytes": 41769
         }
       ]
     },
@@ -1906,25 +1939,25 @@
       "upstreamId": "plank",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "plank/frame-1.svg",
           "format": "svg",
-          "bytes": 12483
+          "bytes": 12736
         },
         {
           "frameIndex": 2,
           "path": "plank/frame-2.svg",
           "format": "svg",
-          "bytes": 21517
+          "bytes": 21770
         },
         {
           "frameIndex": 3,
           "path": "plank/frame-3.svg",
           "format": "svg",
-          "bytes": 14665
+          "bytes": 14918
         }
       ]
     },
@@ -1935,25 +1968,25 @@
       "upstreamId": "pull-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "pull_up/frame-1.svg",
           "format": "svg",
-          "bytes": 12974
+          "bytes": 13397
         },
         {
           "frameIndex": 2,
           "path": "pull_up/frame-2.svg",
           "format": "svg",
-          "bytes": 13580
+          "bytes": 13998
         },
         {
           "frameIndex": 3,
           "path": "pull_up/frame-3.svg",
           "format": "svg",
-          "bytes": 14655
+          "bytes": 15078
         }
       ]
     },
@@ -1964,25 +1997,25 @@
       "upstreamId": "push-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "push_press/frame-1.svg",
           "format": "svg",
-          "bytes": 20046
+          "bytes": 20379
         },
         {
           "frameIndex": 2,
           "path": "push_press/frame-2.svg",
           "format": "svg",
-          "bytes": 74316
+          "bytes": 74649
         },
         {
           "frameIndex": 3,
           "path": "push_press/frame-3.svg",
           "format": "svg",
-          "bytes": 51110
+          "bytes": 51443
         }
       ]
     },
@@ -1993,25 +2026,25 @@
       "upstreamId": "push-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "push_up/frame-1.svg",
           "format": "svg",
-          "bytes": 12615
+          "bytes": 12859
         },
         {
           "frameIndex": 2,
           "path": "push_up/frame-2.svg",
           "format": "svg",
-          "bytes": 12212
+          "bytes": 12456
         },
         {
           "frameIndex": 3,
           "path": "push_up/frame-3.svg",
           "format": "svg",
-          "bytes": 10808
+          "bytes": 11052
         }
       ]
     },
@@ -2022,25 +2055,25 @@
       "upstreamId": "rear-delt-fly",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "rear_delt_fly/frame-1.svg",
           "format": "svg",
-          "bytes": 18588
+          "bytes": 19034
         },
         {
           "frameIndex": 2,
           "path": "rear_delt_fly/frame-2.svg",
           "format": "svg",
-          "bytes": 19056
+          "bytes": 19502
         },
         {
           "frameIndex": 3,
           "path": "rear_delt_fly/frame-3.svg",
           "format": "svg",
-          "bytes": 20455
+          "bytes": 20901
         }
       ]
     },
@@ -2051,25 +2084,25 @@
       "upstreamId": "reverse-lunge",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "reverse_lunge/frame-1.svg",
           "format": "svg",
-          "bytes": 15822
+          "bytes": 16229
         },
         {
           "frameIndex": 2,
           "path": "reverse_lunge/frame-2.svg",
           "format": "svg",
-          "bytes": 15546
+          "bytes": 15953
         },
         {
           "frameIndex": 3,
           "path": "reverse_lunge/frame-3.svg",
           "format": "svg",
-          "bytes": 15864
+          "bytes": 16271
         }
       ]
     },
@@ -2080,25 +2113,25 @@
       "upstreamId": "reverse-pec-deck",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "reverse_pec_deck/frame-1.svg",
           "format": "svg",
-          "bytes": 28550
+          "bytes": 28996
         },
         {
           "frameIndex": 2,
           "path": "reverse_pec_deck/frame-2.svg",
           "format": "svg",
-          "bytes": 112370
+          "bytes": 112816
         },
         {
           "frameIndex": 3,
           "path": "reverse_pec_deck/frame-3.svg",
           "format": "svg",
-          "bytes": 113598
+          "bytes": 114044
         }
       ]
     },
@@ -2109,37 +2142,56 @@
       "upstreamId": "romanian-deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "romanian_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 11965
+          "bytes": 12338
         },
         {
           "frameIndex": 2,
           "path": "romanian_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 10369
+          "bytes": 10669
         },
         {
           "frameIndex": 3,
           "path": "romanian_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 12063
+          "bytes": 12380
         }
       ]
     },
     "safety_bar_squat": {
       "group": "s_swap",
       "pattern": "squat",
-      "source": null,
+      "source": "original_clean",
       "upstreamId": null,
-      "license": null,
-      "matchQuality": "missing",
+      "license": "Original (Workout Shuffler)",
+      "matchQuality": "exact",
       "modified": false,
-      "frames": []
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "safety_bar_squat/frame-1.svg",
+          "format": "svg",
+          "bytes": 7513
+        },
+        {
+          "frameIndex": 2,
+          "path": "safety_bar_squat/frame-2.svg",
+          "format": "svg",
+          "bytes": 7495
+        },
+        {
+          "frameIndex": 3,
+          "path": "safety_bar_squat/frame-3.svg",
+          "format": "svg",
+          "bytes": 7439
+        }
+      ]
     },
     "seated_cable_row": {
       "group": "u_mvp",
@@ -2148,25 +2200,25 @@
       "upstreamId": "seated-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "seated_cable_row/frame-1.svg",
           "format": "svg",
-          "bytes": 12359
+          "bytes": 12652
         },
         {
           "frameIndex": 2,
           "path": "seated_cable_row/frame-2.svg",
           "format": "svg",
-          "bytes": 10566
+          "bytes": 10859
         },
         {
           "frameIndex": 3,
           "path": "seated_cable_row/frame-3.svg",
           "format": "svg",
-          "bytes": 14051
+          "bytes": 14346
         }
       ]
     },
@@ -2177,25 +2229,25 @@
       "upstreamId": "seated-calf-raise",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "seated_calf_raise/frame-1.svg",
           "format": "svg",
-          "bytes": 13624
+          "bytes": 13957
         },
         {
           "frameIndex": 2,
           "path": "seated_calf_raise/frame-2.svg",
           "format": "svg",
-          "bytes": 14051
+          "bytes": 14384
         },
         {
           "frameIndex": 3,
           "path": "seated_calf_raise/frame-3.svg",
           "format": "svg",
-          "bytes": 14191
+          "bytes": 14524
         }
       ]
     },
@@ -2206,25 +2258,25 @@
       "upstreamId": "seated-leg-curl",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "seated_leg_curl/frame-1.svg",
           "format": "svg",
-          "bytes": 15379
+          "bytes": 15678
         },
         {
           "frameIndex": 2,
           "path": "seated_leg_curl/frame-2.svg",
           "format": "svg",
-          "bytes": 24472
+          "bytes": 24771
         },
         {
           "frameIndex": 3,
           "path": "seated_leg_curl/frame-3.svg",
           "format": "svg",
-          "bytes": 16193
+          "bytes": 16492
         }
       ]
     },
@@ -2235,25 +2287,25 @@
       "upstreamId": "one-arm-dumbbell-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "single_arm_db_row/frame-1.svg",
           "format": "svg",
-          "bytes": 19510
+          "bytes": 19809
         },
         {
           "frameIndex": 2,
           "path": "single_arm_db_row/frame-2.svg",
           "format": "svg",
-          "bytes": 20446
+          "bytes": 20745
         },
         {
           "frameIndex": 3,
           "path": "single_arm_db_row/frame-3.svg",
           "format": "svg",
-          "bytes": 18119
+          "bytes": 18416
         }
       ]
     },
@@ -2264,25 +2316,25 @@
       "upstreamId": "single-leg-romanian-deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "single_leg_rdl/frame-1.svg",
           "format": "svg",
-          "bytes": 14854
+          "bytes": 15153
         },
         {
           "frameIndex": 2,
           "path": "single_leg_rdl/frame-2.svg",
           "format": "svg",
-          "bytes": 75195
+          "bytes": 75494
         },
         {
           "frameIndex": 3,
           "path": "single_leg_rdl/frame-3.svg",
           "format": "svg",
-          "bytes": 62242
+          "bytes": 62541
         }
       ]
     },
@@ -2293,25 +2345,25 @@
       "upstreamId": "skull-crusher",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "skull_crusher/frame-1.svg",
           "format": "svg",
-          "bytes": 15979
+          "bytes": 16278
         },
         {
           "frameIndex": 2,
           "path": "skull_crusher/frame-2.svg",
           "format": "svg",
-          "bytes": 17864
+          "bytes": 18163
         },
         {
           "frameIndex": 3,
           "path": "skull_crusher/frame-3.svg",
           "format": "svg",
-          "bytes": 17302
+          "bytes": 17601
         }
       ]
     },
@@ -2322,25 +2374,25 @@
       "upstreamId": "standing-calf-raise",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "standing_calf_raise/frame-1.svg",
           "format": "svg",
-          "bytes": 17508
+          "bytes": 17957
         },
         {
           "frameIndex": 2,
           "path": "standing_calf_raise/frame-2.svg",
           "format": "svg",
-          "bytes": 39245
+          "bytes": 39694
         },
         {
           "frameIndex": 3,
           "path": "standing_calf_raise/frame-3.svg",
           "format": "svg",
-          "bytes": 15742
+          "bytes": 16191
         }
       ]
     },
@@ -2351,25 +2403,25 @@
       "upstreamId": "standing-dumbbell-press",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "standing_db_press/frame-1.svg",
           "format": "svg",
-          "bytes": 18052
+          "bytes": 18401
         },
         {
           "frameIndex": 2,
           "path": "standing_db_press/frame-2.svg",
           "format": "svg",
-          "bytes": 34096
+          "bytes": 34445
         },
         {
           "frameIndex": 3,
           "path": "standing_db_press/frame-3.svg",
           "format": "svg",
-          "bytes": 23905
+          "bytes": 24254
         }
       ]
     },
@@ -2380,48 +2432,54 @@
       "upstreamId": "step-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "step_up/frame-1.svg",
           "format": "svg",
-          "bytes": 13995
+          "bytes": 14466
         },
         {
           "frameIndex": 2,
           "path": "step_up/frame-2.svg",
           "format": "svg",
-          "bytes": 18488
+          "bytes": 18934
         },
         {
           "frameIndex": 3,
           "path": "step_up/frame-3.svg",
           "format": "svg",
-          "bytes": 14978
+          "bytes": 15352
         }
       ]
     },
     "stiff_leg_deadlift": {
       "group": "s_swap",
       "pattern": "hinge",
-      "source": "repdb",
-      "upstreamId": "stiff-leg-deadlift",
-      "license": "RepDB Free Tier License v1.0",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
       "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "stiff_leg_deadlift/frame-1.webp",
-          "format": "webp",
-          "bytes": 15724
+          "path": "stiff_leg_deadlift/frame-1.svg",
+          "format": "svg",
+          "bytes": 4095
         },
         {
           "frameIndex": 2,
-          "path": "stiff_leg_deadlift/frame-2.webp",
-          "format": "webp",
-          "bytes": 15534
+          "path": "stiff_leg_deadlift/frame-2.svg",
+          "format": "svg",
+          "bytes": 4092
+        },
+        {
+          "frameIndex": 3,
+          "path": "stiff_leg_deadlift/frame-3.svg",
+          "format": "svg",
+          "bytes": 4071
         }
       ]
     },
@@ -2432,42 +2490,54 @@
       "upstreamId": "straight-arm-pulldown",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "straight_arm_pulldown/frame-1.svg",
           "format": "svg",
-          "bytes": 11474
+          "bytes": 11873
         },
         {
           "frameIndex": 2,
           "path": "straight_arm_pulldown/frame-2.svg",
           "format": "svg",
-          "bytes": 11278
+          "bytes": 11555
         },
         {
           "frameIndex": 3,
           "path": "straight_arm_pulldown/frame-3.svg",
           "format": "svg",
-          "bytes": 13528
+          "bytes": 13927
         }
       ]
     },
     "suitcase_carry": {
       "group": "u_mvp",
       "pattern": "carry",
-      "source": "repdb",
-      "upstreamId": "suitcase-carry",
-      "license": "RepDB Free Tier License v1.0",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
       "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "suitcase_carry/frame-1.webp",
-          "format": "webp",
-          "bytes": 13922
+          "path": "suitcase_carry/frame-1.svg",
+          "format": "svg",
+          "bytes": 6761
+        },
+        {
+          "frameIndex": 2,
+          "path": "suitcase_carry/frame-2.svg",
+          "format": "svg",
+          "bytes": 6563
+        },
+        {
+          "frameIndex": 3,
+          "path": "suitcase_carry/frame-3.svg",
+          "format": "svg",
+          "bytes": 6552
         }
       ]
     },
@@ -2478,25 +2548,25 @@
       "upstreamId": "sumo-deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "sumo_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 21939
+          "bytes": 22676
         },
         {
           "frameIndex": 2,
           "path": "sumo_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 82253
+          "bytes": 83234
         },
         {
           "frameIndex": 3,
           "path": "sumo_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 117877
+          "bytes": 118664
         }
       ]
     },
@@ -2507,37 +2577,56 @@
       "upstreamId": "t-bar-row",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "t_bar_row/frame-1.svg",
           "format": "svg",
-          "bytes": 20635
+          "bytes": 20933
         },
         {
           "frameIndex": 2,
           "path": "t_bar_row/frame-2.svg",
           "format": "svg",
-          "bytes": 21302
+          "bytes": 21599
         },
         {
           "frameIndex": 3,
           "path": "t_bar_row/frame-3.svg",
           "format": "svg",
-          "bytes": 21471
+          "bytes": 21770
         }
       ]
     },
     "trap_bar_carry": {
       "group": "s_swap",
       "pattern": "carry",
-      "source": null,
+      "source": "original_clean",
       "upstreamId": null,
-      "license": null,
-      "matchQuality": "missing",
+      "license": "Original (Workout Shuffler)",
+      "matchQuality": "exact",
       "modified": false,
-      "frames": []
+      "frames": [
+        {
+          "frameIndex": 1,
+          "path": "trap_bar_carry/frame-1.svg",
+          "format": "svg",
+          "bytes": 9081
+        },
+        {
+          "frameIndex": 2,
+          "path": "trap_bar_carry/frame-2.svg",
+          "format": "svg",
+          "bytes": 10046
+        },
+        {
+          "frameIndex": 3,
+          "path": "trap_bar_carry/frame-3.svg",
+          "format": "svg",
+          "bytes": 10054
+        }
+      ]
     },
     "trap_bar_deadlift": {
       "group": "u_mvp",
@@ -2546,25 +2635,25 @@
       "upstreamId": "trap-bar-deadlift",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "trap_bar_deadlift/frame-1.svg",
           "format": "svg",
-          "bytes": 22436
+          "bytes": 22788
         },
         {
           "frameIndex": 2,
           "path": "trap_bar_deadlift/frame-2.svg",
           "format": "svg",
-          "bytes": 85001
+          "bytes": 85353
         },
         {
           "frameIndex": 3,
           "path": "trap_bar_deadlift/frame-3.svg",
           "format": "svg",
-          "bytes": 110620
+          "bytes": 111135
         }
       ]
     },
@@ -2575,25 +2664,25 @@
       "upstreamId": "rope-tricep-pushdown",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "tricep_rope_pushdown/frame-1.svg",
           "format": "svg",
-          "bytes": 15091
+          "bytes": 15426
         },
         {
           "frameIndex": 2,
           "path": "tricep_rope_pushdown/frame-2.svg",
           "format": "svg",
-          "bytes": 13731
+          "bytes": 13976
         },
         {
           "frameIndex": 3,
           "path": "tricep_rope_pushdown/frame-3.svg",
           "format": "svg",
-          "bytes": 12922
+          "bytes": 13240
         }
       ]
     },
@@ -2604,25 +2693,25 @@
       "upstreamId": "walking-lunge",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "walking_lunge/frame-1.svg",
           "format": "svg",
-          "bytes": 15975
+          "bytes": 16366
         },
         {
           "frameIndex": 2,
           "path": "walking_lunge/frame-2.svg",
           "format": "svg",
-          "bytes": 14173
+          "bytes": 14564
         },
         {
           "frameIndex": 3,
           "path": "walking_lunge/frame-3.svg",
           "format": "svg",
-          "bytes": 16520
+          "bytes": 16911
         }
       ]
     },
@@ -2633,42 +2722,54 @@
       "upstreamId": "weighted-pull-up",
       "license": "CC BY-SA 4.0",
       "matchQuality": "exact",
-      "modified": false,
+      "modified": true,
       "frames": [
         {
           "frameIndex": 1,
           "path": "weighted_pull_up/frame-1.svg",
           "format": "svg",
-          "bytes": 24138
+          "bytes": 24473
         },
         {
           "frameIndex": 2,
           "path": "weighted_pull_up/frame-2.svg",
           "format": "svg",
-          "bytes": 47916
+          "bytes": 48251
         },
         {
           "frameIndex": 3,
           "path": "weighted_pull_up/frame-3.svg",
           "format": "svg",
-          "bytes": 23740
+          "bytes": 24075
         }
       ]
     },
     "zercher_carry": {
       "group": "s_swap",
       "pattern": "carry",
-      "source": "repdb",
-      "upstreamId": "barbell-zercher-hold",
-      "license": "RepDB Free Tier License v1.0",
-      "matchQuality": "close",
+      "source": "original_clean",
+      "upstreamId": null,
+      "license": "Original (Workout Shuffler)",
+      "matchQuality": "exact",
       "modified": false,
       "frames": [
         {
           "frameIndex": 1,
-          "path": "zercher_carry/frame-1.webp",
-          "format": "webp",
-          "bytes": 14190
+          "path": "zercher_carry/frame-1.svg",
+          "format": "svg",
+          "bytes": 8323
+        },
+        {
+          "frameIndex": 2,
+          "path": "zercher_carry/frame-2.svg",
+          "format": "svg",
+          "bytes": 8929
+        },
+        {
+          "frameIndex": 3,
+          "path": "zercher_carry/frame-3.svg",
+          "format": "svg",
+          "bytes": 8595
         }
       ]
     },
@@ -2685,13 +2786,13 @@
           "frameIndex": 1,
           "path": "zercher_squat/frame-1.svg",
           "format": "svg",
-          "bytes": 9852
+          "bytes": 10328
         },
         {
           "frameIndex": 2,
           "path": "zercher_squat/frame-2.svg",
           "format": "svg",
-          "bytes": 11385
+          "bytes": 11925
         }
       ]
     }

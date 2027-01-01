@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "check:assets": "node scripts/check-assets.mjs",
+    "check:assets": "node scripts/check-assets.mjs --strict-svg-only --require-muscle-layer",
     "eval": "tsx evals/run-evals.ts",
     "ci": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run check:assets && pnpm run eval"
   },

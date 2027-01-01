@@ -191,11 +191,12 @@ A shared **repository contract test suite** runs against the SQLite adapters in 
 
 - **Typed Theme Wrapper (`src/theme/`)**: Generated/validated directly from [`docs/design/tokens.json`](../design/tokens.json) (`v1.1.0`, **B1 — Stealth + Surgical Emerald**). Exposes `getTheme(mode)` (Dark default, Light AA pair) and `getDynamicismColor(score, mode)` (`>= 50` → `accent.primary`, `< 50` → `status.caution`). All typography readouts enable `fontVariant: ["tabular-nums"]`.
 - **Mock Alignment (`DES-001` v2)**: Screen implementations align with the 7 approved v2 static PNG mocks under `docs/design/mocks/` (including real vendored `assets/exercises/*.svg` artwork embedded in `03-routine-editor.png`, `04-shuffle-diff.png`, `05-active-workout.png`, and `06-summary-history.png`). Open `P0` asset tasks [`DES-003`](../design/svg-missing-exercises-task.md) and [`DES-004`](../design/svg-muscle-highlights-task.md) run non-blockingly ahead of the `v1.0.0` `01-exercise-library` final media gate (`ADR-002`).
-- **PR Celebration Direction (`DES-002` Option B)**: Product-Owner locked (`2027-01-01`) on **Option B — Trophy Stamp + Particle / Confetti Micro-Burst** for `04-workout-logging` (`FR-LOG-002`, `FR-LOG-005`). Implementation enforces:
-  - Strictly B1 palette (`accent.primary` + monochrome `text.primary` / `text.muted`; zero rainbow/gold particles; peak coverage within `<= 10%` `accentBudget`).
-  - Lightweight runtime budget inside `NFR-PERF-005` (`<= 150 MB`): prefer `lottie-react-native` (`~15–60 KB` vector JSON assets, `~0.4–1.5 MB` native delta) over `@shopify/react-native-skia` (`~3–6 MB` native delta) unless Skia is later justified for `P1` charts (`FR-DYN-006`).
+- **PR Celebration Direction (`DES-002` Option B / Sub-variant B2)**: Product-Owner locked (`2027-01-01`; PO directive: `"Prefer skia. Lets use hardware acceleration where possible."`) on **Option B — Trophy Stamp + Particle / Confetti Micro-Burst** powered by **`@shopify/react-native-skia` (Sub-variant B2)** (implementation pending in `04-workout-logging` for `FR-LOG-002`, `FR-LOG-005`). Implementation enforces:
+  - Strictly B1 palette (`accent.primary` + monochrome `text.primary` / `text.muted`; zero neon/rainbow/gold particles; peak coverage within `<= 10%` `accentBudget`).
+  - Hardware-accelerated runtime budget inside `NFR-PERF-005` (`<= 150 MB`): `@shopify/react-native-skia` (`0 KB` external JSON assets, `~3–6 MB` native runtime delta; replaces superseded Lottie B1 option).
   - Particle caps (`<= 24` Track A, `<= 60` Track B) maintaining `>= 60 fps` on mid-tier/API 26 hardware (`NFR-PERF-004`).
-  - Cross-platform `expo-haptics` helper that silently no-ops in Jest/Node CI or unsupported hardware.
+  - Graceful platform/runtime fallbacks: **Expo Web** ships a platform-split `.web.tsx` `react-native-reanimated` + `react-native-svg` fallback (avoiding CanvasKit WASM bundle overhead), and **Expo Go** (or any runtime where the native Skia module is absent) degrades safely via a capability check to `react-native-reanimated` + `react-native-svg` without crashing at import time.
+  - Cross-platform `expo-haptics` helper (progressive `<= 3`-pulse crescendo, `< 300 ms`) that silently no-ops in Jest/Node CI, when disabled, or on unsupported hardware.
   - Mandatory OS **`Reduce Motion`** static fallback (`useReducedMotion()` / `AccessibilityInfo.isReduceMotionEnabled()`) rendering static `★ PR` badge and full PR Spotlight Card immediately at `opacity: 1` (`NFR-A11Y-004`).
 - **Accessibility Primitives (`src/ui/`)**: Shared interactive components enforce minimum hit targets (`>= 44×44 pt` iOS / `>= 48×48 dp` Android via height or `hitSlop`, `NFR-A11Y-001`), required `accessibilityLabel`/`accessibilityRole`/`testID` (`NFR-A11Y-003`), and wrapping layouts tested up to `150%` OS Dynamic Type (`NFR-A11Y-004`).
 
@@ -274,7 +275,7 @@ export default [
   - Automated CI guards catch layering leaks and B1 color drift before code review.
 - **Negative / Trade-offs**:
   - Hand-written SQL row mappers require disciplined unit/contract test coverage whenever columns evolve.
-  - Expo SDK major upgrades require coordinating native modules (`expo-sqlite`, `react-native-reanimated`, `react-native-svg`, Lottie/Skia).
+  - Expo SDK major upgrades require coordinating native modules (`expo-sqlite`, `react-native-reanimated`, `react-native-svg`, `@shopify/react-native-skia`).
   - Pre-migration snapshots consume temporary disk space equal to ~1× DB size during upgrade (typically `< 5–20 MB` for years of logs; pruned post-verification).
 
 ### 4.2 Risks & Mitigations
@@ -282,7 +283,7 @@ export default [
 | Risk | Mitigation |
 | --- | --- |
 | Migration failure corrupts on-device workout history | `WAL` checkpoint + verified pre-migration snapshot + exclusive transaction + automatic rollback/restore + forward-test fixtures from every prior version (`NFR-REL-002`). |
-| Native dependency pushes binary over `<= 150 MB` | Automated build-size CI check (`NFR-PERF-005`); prefer `lottie-react-native` (`~0.4–1.5 MB`) over heavier runtimes for `DES-002` Option B; media kept `<= 10 MB` (`ADR-002`). |
+| Native dependency pushes binary over `<= 150 MB` | Automated build-size CI check (`NFR-PERF-005`); locked `DES-002` Option B / Sub-variant B2 (`@shopify/react-native-skia`, `~3–6 MB` native delta, `0 KB` JSON) with Expo Web (`.web.tsx`) & Expo Go absent-native-Skia Reanimated/SVG fallback avoids CanvasKit WASM bloat; media kept `<= 10 MB` (`ADR-002`). |
 | Cold-start lag from eager hydration or migrations | No-op migration fast path when schema is current; lazy-load secondary screens/history; measure median cold start `<= 2.0 s` on release builds (`NFR-PERF-001`). |
 | Particle burst drops frames on older API 26 Android GPUs | Cap Track A `<= 24` / Track B `<= 60` particles, UI-thread animations only, OS `Reduce Motion` static fallback (`NFR-PERF-004`, `NFR-A11Y-004`). |
 | Silent `v2.0` sync conflicts when going online | Client-generated UUID v4 IDs and ISO-8601 UTC timestamps are mandated on Day 1; auth, conflict resolution, and offline write-queue replay are scoped explicitly to `ADR-005` at `v2.0` kickoff. |

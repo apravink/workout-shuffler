@@ -4,3 +4,4 @@ export * from './types';
 export * from './prng';
 export * from './units';
 export * from './e1rm';
+export * from './catalog';

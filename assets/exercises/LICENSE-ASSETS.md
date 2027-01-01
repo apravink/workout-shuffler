@@ -1,39 +1,37 @@
 # Exercise Asset Licenses (`assets/exercises/`)
 
-This file governs **only** the visual media assets stored inside `assets/exercises/` (indexed in [`manifest.json`](manifest.json)). It does **not** alter the license of the application's own source code, architecture, or documentation.
+This file governs **only** the visual media assets stored inside `assets/exercises/` (`97/97` exercises, `287` `.svg` files, `0` `.webp` files, `7,189,390 B` / `7.189 MB` decimal / `6.856 MiB`, indexed in [`manifest.json`](manifest.json) `schemaVersion: "1.1.0"`). It does **not** alter the license of the application's own source code, architecture, or documentation.
 
 For per-exercise attribution, upstream IDs, and the list of modified files, see [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
 ---
 
-## A. Vector SVG Artwork (`257` files: `workout_guide` + `everkinetic`)
+## A. Adapted Upstream Vector SVG Artwork (`257` files: `workout_guide` + `everkinetic`)
 
 - **License**: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
 - **Legal Code & Deed**:
   - Summary Deed: <https://creativecommons.org/licenses/by-sa/4.0/>
   - Full Legal Text: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
 - **Applies to**:
-  - All `249` SVG files from [`bryllim/workout-guide`](https://github.com/bryllim/workout-guide) (`83` exercises, `modified: false`), including upstream first-pose traces derived from Everkinetic. *(Note: Bryl Lim's software/package code is MIT-licensed separately; only the artwork is CC BY-SA 4.0.)*
-  - All `8` adapted SVG files from [`everkinetic/data`](https://github.com/everkinetic/data) (`4` exercises: `barbell_curl`, `floor_press`, `neutral_grip_pulldown`, `zercher_squat`, `modified: true` — opaque white Potrace background layer `<g fill="#FFF">` removed and dark foreground normalized to `currentColor`).
+  - All `249` adapted SVG files from [`bryllim/workout-guide`](https://github.com/bryllim/workout-guide) (`83` exercises, `6,878,804 B`, `modified: true` — hardcoded `fill="#fff"` stripped and silhouette wrapped in `<g id="silhouette" fill="currentColor">`; `<g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">` added for primary muscles only), including upstream first-pose traces derived from Everkinetic. *(Note: Bryl Lim's software/package code is MIT-licensed separately; only the artwork is CC BY-SA 4.0.)*
+  - All `8` adapted SVG files from [`everkinetic/data`](https://github.com/everkinetic/data) (`4` exercises: `barbell_curl`, `floor_press`, `neutral_grip_pulldown`, `zercher_squat`, `82,469 B`, `modified: true` — opaque white Potrace background layer `<g fill="#FFF">` removed, dark foreground `#333` normalized to `currentColor` inside `<g id="silhouette" fill="currentColor">`, and `<g id="primary-muscle-highlight" data-role="exerciseMuscleHighlight" fill="var(--exercise-muscle-accent, currentColor)">` added for primary muscles only).
 - **Key Obligations**:
   1. **Attribution**: Retain credits to **Bryl Lim** (`bryllim.com`) and **Everkinetic** (`github.com/everkinetic/data`), link to CC BY-SA 4.0, and indicate the modifications documented in `ATTRIBUTION.md`.
-  2. **ShareAlike**: Any adapted or derivative SVG artwork (including the `4` normalized Everkinetic exercises here) must remain distributed under **CC BY-SA 4.0** (or a compatible license). Independent application source code packaged alongside these assets in a compilation is **not** required to be licensed under CC BY-SA 4.0.
+  2. **ShareAlike**: All adapted or derivative SVG artwork (`87` exercises / `257` `.svg` files) must remain distributed under **CC BY-SA 4.0** (or a compatible license). Independent application source code packaged alongside these assets in a compilation is **not** required to be licensed under CC BY-SA 4.0.
   3. **No DRM / TPM**: Do not apply effective technological measures or DRM that block recipients from extracting or exercising CC BY-SA 4.0 rights over the adapted SVG files.
   4. **No Warranty**: Provided "as-is" without warranty of any kind.
 
 ---
 
-## B. Raster WebP Gap Fills (`13` files: `repdb`)
+## B. Original Clean-Room Vector SVG Artwork (`30` files: `original_clean`)
 
-- **License**: **RepDB — Free Tier License (v1.0)**
-- **Upstream License Text**: <https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md>
-- **Licensor**: © 2026 Sergei Argutin (RepDB), Regener Str. 51, 10318 Berlin, Germany (`support@repdb.co`).
-- **Applies to**: The `13` flat `512 × 512` RGB `.webp` files listed with `"source": "repdb"` in `manifest.json` (`8` exercises: `cable_chest_press`, `hang_power_clean`, `kb_rack_carry`, `med_ball_rotational_slam`, `med_ball_slam`, `stiff_leg_deadlift`, `suitcase_carry`, `zercher_carry`).
-- **Summary of Key Terms** (refer to upstream `LICENSE-DATA.md` for binding text):
-  1. **Commercial & personal in-app use permitted** at no cost.
-  2. **Attribution required**: Display a visible link — **`Exercise data by RepDB (repdb.co)`** — in the app's **About / Credits** screen and repository root **`README.md`** (`rel="nofollow"` permitted).
-  3. **No dataset redistribution**: Do not republish, resell, or repackage these assets (or derivatives) as a dataset, dataset repository, or API. In-app use only. **No RepDB JSON dataset** is bundled in this repository.
-  4. **Image modifications**: Resizing, cropping, or recoloring for in-app use is permitted; background-removed or upscaled derivatives remain subject to Term 3.
-  5. **No generative-AI derivation**: Do **not** use RepDB images as input, reference, or conditioning material for generative models, style transfer, image-to-image restyling, or tracing/model training.
-  6. **No `premium-samples/`**: Paid-tier preview animations are evaluation-only and are strictly excluded from this repository.
-  7. **No warranty / not medical advice**: Provided "as is"; exercise imagery is informational only.
+- **License**: **Original (Workout Shuffler)** (`modified: false`, `upstreamId: null` in `manifest.json`)
+- **Applies to**: The `30` `512 × 512` transparent `.svg` files (`228,117 B`) listed with `"source": "original_clean"` in `manifest.json` (`10` exercises: `cable_chest_press`, `hang_power_clean`, `kb_rack_carry`, `med_ball_rotational_slam`, `med_ball_slam`, `safety_bar_squat`, `stiff_leg_deadlift`, `suitcase_carry`, `trap_bar_carry`, `zercher_carry`).
+- **Provenance (`DES-003`, Option 1A)**: Authored strictly from written biomechanical cues with zero `RepDB` image access, reference, tracing, or AI conditioning. These original assets are separate from the CC BY-SA 4.0 upstream vector artwork in Section A.
+- **No Warranty**: Provided "as-is" without warranty of any kind; exercise imagery is informational only.
+
+---
+
+## Historical Retirement Notice
+
+The `8` temporary `RepDB` Free Tier License v1.0 flat WebP gap fills (`13` `.webp` files) used during early scaffolding were permanently deleted on `2027-01-01` upon completion of `DES-003`. **`0` `RepDB` assets remain in this repository**, and no active `RepDB` attribution obligation applies.
