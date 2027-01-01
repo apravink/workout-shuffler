@@ -82,12 +82,12 @@ describe('migrations', () => {
     }
   });
 
-  it('applies initial migration 0 -> 1, creates tables/indexes, and calls snapshot hook once', async () => {
+  it('applies registered migrations 0 -> 2, creates tables/indexes, and calls snapshot hook once', async () => {
     const executor = createDb();
     const snapshotCalls: PreMigrationSnapshotContext[] = [];
     const preMigrationSnapshot = vi.fn(async (context: PreMigrationSnapshotContext) => {
       snapshotCalls.push(context);
-      return { snapshotId: 'snap-v0-to-v1' };
+      return { snapshotId: 'snap-v0-to-v2' };
     });
 
     const result = await runMigrations(executor, MIGRATIONS, {
@@ -97,15 +97,15 @@ describe('migrations', () => {
 
     expect(result).toEqual({
       previousVersion: 0,
-      appliedVersions: [1],
-      currentVersion: 1,
-      snapshotId: 'snap-v0-to-v1',
+      appliedVersions: [1, 2],
+      currentVersion: 2,
+      snapshotId: 'snap-v0-to-v2',
     });
     expect(preMigrationSnapshot).toHaveBeenCalledTimes(1);
     expect(snapshotCalls[0]).toEqual({
       currentVersion: 0,
-      targetVersion: 1,
-      pendingVersions: [1],
+      targetVersion: 2,
+      pendingVersions: [1, 2],
     });
 
     const tableRows = await executor.getAll<{ name: string }>(
@@ -151,6 +151,96 @@ describe('migrations', () => {
         name: '0001_initial',
         applied_at: '2027-01-01T00:00:00.000Z',
       },
+      {
+        version: 2,
+        name: '0002_onboarding_flag',
+        applied_at: '2027-01-01T00:00:00.000Z',
+      },
+    ]);
+  });
+
+  it('upgrades v1 -> v2 preserving existing user_preferences rows with safe defaults', async () => {
+    const executor = createDb();
+    await runMigrations(executor, [initialMigration], {
+      nowIso: () => '2027-01-01T00:00:00.000Z',
+    });
+
+    await executor.run(
+      `INSERT INTO user_preferences (
+        id, unit_system, default_rest_seconds, default_shuffle_intensity,
+        reference_bodyweight_grams, updated_at
+      ) VALUES (1, 'lb', 120, 'adventurous', 82000, '2027-01-01T00:00:00.000Z');`,
+    );
+
+    const preMigrationSnapshot = vi.fn(async (context: PreMigrationSnapshotContext) => {
+      expect(context).toEqual({
+        currentVersion: 1,
+        targetVersion: 2,
+        pendingVersions: [2],
+      });
+      return { snapshotId: 'snap-v1-to-v2' };
+    });
+
+    const result = await runMigrations(executor, MIGRATIONS, {
+      preMigrationSnapshot,
+      nowIso: () => '2027-01-02T00:00:00.000Z',
+    });
+
+    expect(result).toEqual({
+      previousVersion: 1,
+      appliedVersions: [2],
+      currentVersion: 2,
+      snapshotId: 'snap-v1-to-v2',
+    });
+    expect(preMigrationSnapshot).toHaveBeenCalledTimes(1);
+
+    const rows = await executor.getAll<{
+      id: number;
+      unit_system: string;
+      default_rest_seconds: number;
+      default_shuffle_intensity: string;
+      reference_bodyweight_grams: number;
+      updated_at: string;
+      onboarding_completed: number;
+      theme_mode: string;
+    }>('SELECT * FROM user_preferences;');
+    expect(rows).toEqual([
+      {
+        id: 1,
+        unit_system: 'lb',
+        default_rest_seconds: 120,
+        default_shuffle_intensity: 'adventurous',
+        reference_bodyweight_grams: 82000,
+        updated_at: '2027-01-01T00:00:00.000Z',
+        onboarding_completed: 0,
+        theme_mode: 'dark',
+      },
+    ]);
+
+    await expect(
+      executor.run('UPDATE user_preferences SET onboarding_completed = 2 WHERE id = 1;'),
+    ).rejects.toThrow(/CHECK constraint/);
+
+    await expect(
+      executor.run("UPDATE user_preferences SET theme_mode = 'system' WHERE id = 1;"),
+    ).rejects.toThrow(/CHECK constraint/);
+
+    const appliedRows = await executor.getAll<{
+      version: number;
+      name: string;
+      applied_at: string;
+    }>('SELECT version, name, applied_at FROM schema_migrations ORDER BY version ASC;');
+    expect(appliedRows).toEqual([
+      {
+        version: 1,
+        name: '0001_initial',
+        applied_at: '2027-01-01T00:00:00.000Z',
+      },
+      {
+        version: 2,
+        name: '0002_onboarding_flag',
+        applied_at: '2027-01-02T00:00:00.000Z',
+      },
     ]);
   });
 
@@ -159,14 +249,14 @@ describe('migrations', () => {
     const preMigrationSnapshot = vi.fn(async () => ({ snapshotId: 'snap-initial' }));
 
     const first = await runMigrations(executor, MIGRATIONS, { preMigrationSnapshot });
-    expect(first.appliedVersions).toEqual([1]);
+    expect(first.appliedVersions).toEqual([1, 2]);
     expect(preMigrationSnapshot).toHaveBeenCalledTimes(1);
 
     const second = await runMigrations(executor, MIGRATIONS, { preMigrationSnapshot });
     expect(second).toEqual({
-      previousVersion: 1,
+      previousVersion: 2,
       appliedVersions: [],
-      currentVersion: 1,
+      currentVersion: 2,
       snapshotId: null,
     });
     expect(preMigrationSnapshot).toHaveBeenCalledTimes(1);
@@ -174,7 +264,7 @@ describe('migrations', () => {
     const appliedRows = await executor.getAll<{ version: number }>(
       'SELECT version FROM schema_migrations ORDER BY version ASC;',
     );
-    expect(appliedRows).toEqual([{ version: 1 }]);
+    expect(appliedRows).toEqual([{ version: 1 }, { version: 2 }]);
   });
 
   it('rejects duplicate, out-of-order, non-positive, and non-integer versions before touching DB', async () => {

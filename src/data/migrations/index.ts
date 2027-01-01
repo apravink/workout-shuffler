@@ -1,9 +1,11 @@
 // Ordered migration registry and forward-only transactional runner (NFR-REL-002).
 
 import { initialMigration } from './0001_initial';
+import { onboardingFlagMigration } from './0002_onboarding_flag';
 import type { Migration, MigrationResult, MigrationRunnerOptions, SqlExecutor } from './types';
 
 export { initialMigration } from './0001_initial';
+export { onboardingFlagMigration } from './0002_onboarding_flag';
 export type {
   Migration,
   MigrationResult,
@@ -15,7 +17,7 @@ export type {
   SqlRunResult,
 } from './types';
 
-export const MIGRATIONS: readonly Migration[] = [initialMigration];
+export const MIGRATIONS: readonly Migration[] = [initialMigration, onboardingFlagMigration];
 
 const ENSURE_SCHEMA_MIGRATIONS_SQL = `
 CREATE TABLE IF NOT EXISTS schema_migrations (

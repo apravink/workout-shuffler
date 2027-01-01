@@ -16,6 +16,6 @@
     "android": {
       "package": "com.workoutshuffler.app"
     },
-    "plugins": ["expo-router"]
+    "plugins": ["expo-router", "expo-sqlite"]
   }
 }

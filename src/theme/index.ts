@@ -34,3 +34,6 @@ export type {
   TypographyScale,
   TypographyStyleToken,
 } from './tokens';
+
+export { ThemeProvider, useTheme } from './ThemeProvider';
+export type { ThemeContextValue, ThemeProviderProps } from './ThemeProvider';

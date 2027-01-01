@@ -199,6 +199,7 @@ export default [
   {
     // NFR-PLAT-004: UI, feature, theme, and app layers must not import SQLite directly.
     files: [
+      'src/store/**/*.{ts,tsx}',
       'src/features/**/*.{ts,tsx}',
       'src/ui/**/*.{ts,tsx}',
       'src/components/**/*.{ts,tsx}',
