@@ -6,19 +6,23 @@ import React, { createContext, useContext, useEffect, useState, type ReactNode }
 import { Platform, View } from 'react-native';
 
 import { getTheme } from '../theme';
+import { LocalDynamicismService } from './LocalDynamicismService';
 import { InMemoryExerciseRepository } from './memory/InMemoryExerciseRepository';
 import { InMemoryPreferencesRepository } from './memory/InMemoryPreferencesRepository';
 import { InMemoryRoutineRepository } from './memory/InMemoryRoutineRepository';
+import { InMemorySessionRepository } from './memory/InMemorySessionRepository';
 import { runMigrations } from './migrations';
-import type { ExerciseRepository, RoutineRepository } from './repositories';
+import type { ExerciseRepository, RoutineRepository, SessionRepository } from './repositories';
 import { seedCatalog } from './seedCatalog';
 import { seedStarterTemplates, STARTER_TEMPLATES } from './seedTemplates';
+import type { DynamicismService } from './services';
 import { SqliteExerciseRepository } from './sqlite/SqliteExerciseRepository';
 import {
   SqlitePreferencesRepository,
   type ExtendedPreferencesRepository,
 } from './sqlite/SqlitePreferencesRepository';
 import { SqliteRoutineRepository } from './sqlite/SqliteRoutineRepository';
+import { SqliteSessionRepository } from './sqlite/SqliteSessionRepository';
 
 const DATABASE_NAME = 'workout_shuffler.db';
 
@@ -26,7 +30,9 @@ export interface AppDataContainer {
   readonly mode: 'sqlite' | 'memory';
   readonly exercises: ExerciseRepository;
   readonly routines: RoutineRepository;
+  readonly sessions: SessionRepository;
   readonly preferences: ExtendedPreferencesRepository;
+  readonly dynamicism: DynamicismService;
   readonly resetForTests?: () => void;
 }
 
@@ -37,7 +43,9 @@ function createMemoryContainer(onReset: () => void): AppDataContainer {
     mode: 'memory',
     exercises: new InMemoryExerciseRepository(),
     routines: new InMemoryRoutineRepository(STARTER_TEMPLATES),
+    sessions: new InMemorySessionRepository(),
     preferences: new InMemoryPreferencesRepository(),
+    dynamicism: new LocalDynamicismService(),
     resetForTests: onReset,
   };
 }
@@ -95,7 +103,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
           mode: 'sqlite',
           exercises: new SqliteExerciseRepository(executor),
           routines: new SqliteRoutineRepository(executor),
+          sessions: new SqliteSessionRepository(executor),
           preferences: new SqlitePreferencesRepository(executor),
+          dynamicism: new LocalDynamicismService(),
         });
       } catch (error) {
         if (openedDb !== null) {

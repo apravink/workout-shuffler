@@ -256,4 +256,40 @@ export default [
       'workout-shuffler/no-raw-color-literals': 'error',
     },
   },
+  {
+    // ADR-003 / NFR-SAFE-002: Ban transcendental Math calls (and retain determinism bans,
+    // since flat-config no-restricted-properties replaces rather than merges earlier arrays).
+    files: ['src/domain/dynamicism/**/*.ts'],
+    ignores: ['**/*.test.ts', 'src/domain/dynamicism/**/__tests__/**'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'Math',
+          property: 'random',
+          message: 'Use deterministic seeded PRNG from src/domain/prng.ts (NFR-SAFE-002).',
+        },
+        {
+          object: 'Date',
+          property: 'now',
+          message: 'Pass explicit timestamps into domain functions (NFR-SAFE-002).',
+        },
+        {
+          object: 'Math',
+          property: 'pow',
+          message: 'Transcendental Math.pow is forbidden in src/domain/dynamicism/ (ADR-003).',
+        },
+        {
+          object: 'Math',
+          property: 'exp',
+          message: 'Transcendental Math.exp is forbidden in src/domain/dynamicism/ (ADR-003).',
+        },
+        {
+          object: 'Math',
+          property: 'log',
+          message: 'Transcendental Math.log is forbidden in src/domain/dynamicism/ (ADR-003).',
+        },
+      ],
+    },
+  },
 ];

@@ -19,6 +19,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { useAppData } from '../../src/data';
 import {
   computePlannedMuscleSets,
+  countConsecutiveUnshuffledSessions,
   reorderRoutineItems,
   validateRoutine,
   type Exercise,
@@ -26,7 +27,7 @@ import {
   type Routine,
   type RoutineExercise,
 } from '../../src/domain';
-import { usePreferencesStore, useRoutineStore } from '../../src/store';
+import { useHistoryStore, usePreferencesStore, useRoutineStore } from '../../src/store';
 import { useTheme } from '../../src/theme';
 import {
   ExerciseMediaFrame,
@@ -84,7 +85,6 @@ const PATTERN_LABELS: Readonly<Record<MovementPattern, string>> = {
 const DEFAULT_TARGET_SETS = 3;
 const DEFAULT_REP_MIN = 8;
 const DEFAULT_REP_MAX = 12;
-const UNSHUFFLED_PLACEHOLDER_TEXT = '0 consecutive sessions · unshuffled';
 const STRICT_UINT_RE = /^\d+$/;
 const SAVE_FEEDBACK_MS = 1800;
 
@@ -130,6 +130,11 @@ function formatSlotSummary(item: RoutineExercise): string {
         : `${item.repRangeMin}–${item.repRangeMax} reps`;
   const restLabel = Number.isFinite(item.restSeconds) ? `${item.restSeconds}s rest` : '— rest';
   return `${setsLabel} · ${repsLabel} · ${restLabel}`;
+}
+
+function formatUnshuffledStreak(count: number): string {
+  const noun = count === 1 ? 'session' : 'sessions';
+  return `${count} consecutive ${noun} · unshuffled`;
 }
 
 function areRoutinesEqual(a: Routine, b: Routine): boolean {
@@ -520,6 +525,7 @@ interface RoutineSlotCardProps {
   readonly index: number;
   readonly totalItems: number;
   readonly exercise: Exercise | undefined;
+  readonly consecutiveUnshuffledSessions: number;
   readonly draftTexts: Readonly<Record<string, string>>;
   readonly onMoveUp: (index: number) => void;
   readonly onMoveDown: (index: number) => void;
@@ -534,6 +540,7 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
   index,
   totalItems,
   exercise,
+  consecutiveUnshuffledSessions,
   draftTexts,
   onMoveUp,
   onMoveDown,
@@ -634,7 +641,7 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
             }}
             testID={`routine-slot-freshness-${index}`}
           >
-            {UNSHUFFLED_PLACEHOLDER_TEXT}
+            {formatUnshuffledStreak(consecutiveUnshuffledSessions)}
           </Text>
         </View>
 
@@ -785,7 +792,7 @@ export default function RoutineEditorScreen() {
   const routineId = Array.isArray(id) ? id[0] : id;
 
   const router = useRouter();
-  const { exercises: exerciseRepo, routines: routineRepo } = useAppData();
+  const { exercises: exerciseRepo, routines: routineRepo, sessions: sessionRepo } = useAppData();
   const { theme, mode } = useTheme();
   const { colors, typography, spacing, radius, borderWidth, accessibility } = theme;
 
@@ -797,6 +804,12 @@ export default function RoutineEditorScreen() {
   const saveRoutine = useRoutineStore((state) => state.saveRoutine);
   const duplicateRoutineById = useRoutineStore((state) => state.duplicateRoutineById);
   const deleteRoutineById = useRoutineStore((state) => state.deleteRoutineById);
+
+  const completedSessions = useHistoryStore((state) => state.completedSessions);
+  const historyHydrated = useHistoryStore((state) => state.hydrated);
+  const historySessionRepo = useHistoryStore((state) => state.sessionRepo);
+  const historyExerciseRepo = useHistoryStore((state) => state.exerciseRepo);
+  const hydrateHistory = useHistoryStore((state) => state.hydrate);
 
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -836,6 +849,23 @@ export default function RoutineEditorScreen() {
       void hydrateRoutines(routineRepo);
     }
   }, [storeHydrated, storeRepo, routineRepo, hydrateRoutines]);
+
+  useEffect(() => {
+    if (
+      !historyHydrated ||
+      historySessionRepo !== sessionRepo ||
+      historyExerciseRepo !== exerciseRepo
+    ) {
+      void hydrateHistory(sessionRepo, exerciseRepo);
+    }
+  }, [
+    historyHydrated,
+    historySessionRepo,
+    historyExerciseRepo,
+    sessionRepo,
+    exerciseRepo,
+    hydrateHistory,
+  ]);
 
   useEffect(() => {
     let active = true;
@@ -972,6 +1002,22 @@ export default function RoutineEditorScreen() {
     }
     return computePlannedMuscleSets(draftRoutine.items, exercisesById);
   }, [draftRoutine, exercisesById]);
+
+  const unshuffledStreaksByExerciseId = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (!draftRoutine) {
+      return counts;
+    }
+    for (const item of draftRoutine.items) {
+      if (!counts.has(item.exerciseId)) {
+        counts.set(
+          item.exerciseId,
+          countConsecutiveUnshuffledSessions(item.exerciseId, completedSessions, draftRoutine.id),
+        );
+      }
+    }
+    return counts;
+  }, [completedSessions, draftRoutine]);
 
   const isDirty = useMemo(() => {
     if (!baselineRoutine || !draftRoutine) {
@@ -1581,6 +1627,9 @@ export default function RoutineEditorScreen() {
             {draftRoutine.items.map((item, index) => (
               <RoutineSlotCard
                 key={item.slotId}
+                consecutiveUnshuffledSessions={
+                  unshuffledStreaksByExerciseId.get(item.exerciseId) ?? 0
+                }
                 draftTexts={numericDrafts}
                 exercise={exercisesById[item.exerciseId]}
                 index={index}

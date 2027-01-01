@@ -1,0 +1,767 @@
+{
+  "$schemaVersion": "1.0.0",
+  "suite": "EVAL-DYN-001",
+  "description": "P0 Dynamicism golden benchmark fixtures aligned with RES-003 §4.4 (DYN-G01..G12, DYN-G20) and ADR-003.",
+  "passThreshold": 0.95,
+  "cases": [
+    {
+      "id": "DYN-R-CURVE",
+      "phase": "P0",
+      "kind": "hill_curve",
+      "description": "Pure rational Hill curve anchors (R = 0 -> 0, 0.5 -> 50, 1 -> 80, 1.5 -> 90, 2 -> 94.12)",
+      "anchors": [
+        { "ratio": 0, "expectedScore": 0, "tolerance": 0.0001 },
+        { "ratio": 0.5, "expectedScore": 50, "tolerance": 0.0001 },
+        { "ratio": 1, "expectedScore": 80, "tolerance": 0.0001 },
+        { "ratio": 1.5, "expectedScore": 90, "tolerance": 0.0001 },
+        { "ratio": 2, "expectedScore": 94.12, "tolerance": 0.01 }
+      ]
+    },
+    {
+      "id": "DYN-G01",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "IBP 100 lb x 10 (1,000 lb) baseline anchor maps to 80.00 and 1,120.00 lb-eq",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "ibp-current",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "incline_barbell_bench",
+            "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 80,
+        "tolerance": 0.01,
+        "expectedEvLb": 1120,
+        "evLbTolerance": 0.05
+      }
+    },
+    {
+      "id": "DYN-G02",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Single-arm landmine press 25 lb/arm x 10 x 2 (500 lb, no RPE) vs IBP 1,000 lb parity (~79.92)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "lmp1a-parity",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 25, "reps": 10, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 80,
+        "tolerance": 5
+      }
+    },
+    {
+      "id": "DYN-G03",
+      "phase": "P0",
+      "kind": "rpe_rir_parity",
+      "description": "Single-arm landmine press 500 lb RPE 8 matches RIR 2 identically (~79.94)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "rpeSession": {
+        "id": "lmp1a-rpe8",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 25, "reps": 10, "rpe": 8, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "rirSession": {
+        "id": "lmp1a-rir2",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 25, "reps": 10, "rir": 2, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "targetScore": 80,
+      "tolerance": 1
+    },
+    {
+      "id": "DYN-G04",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Single-arm landmine press 17.5 lb/arm x 10 x 2 (350 lb under-effort) scores < 65 (~58.49)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "lmp1a-under",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 17.5, "reps": 10, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "maxScore": 64.99
+      }
+    },
+    {
+      "id": "DYN-G05",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Single-arm landmine press 30 lb/arm x 10 x 2 (600 lb progressive) scores > 85 (~87.39)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "lmp1a-progressive",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 30, "reps": 10, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "minScore": 85.01
+      }
+    },
+    {
+      "id": "DYN-G06a",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Two-hand landmine press 50 lb x 10 (500 lb) scores between 65 and 75 (~70.89)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "lmp2h-500",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "landmine_press",
+            "sets": [{ "weightLb": 50, "reps": 10, "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "minScore": 65,
+        "maxScore": 75
+      }
+    },
+    {
+      "id": "DYN-G06b",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Two-hand landmine press 59.1 lb x 10 (591 lb) hits parity (~79.97)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "lmp2h-591",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "landmine_press",
+            "sets": [{ "weightLb": 59.1, "reps": 10, "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 80,
+        "tolerance": 1
+      }
+    },
+    {
+      "id": "DYN-G07",
+      "phase": "P0",
+      "kind": "unilateral_symmetry",
+      "description": "Unilateral left + right rows match single both row identically in EV and score",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "ibp-h1",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        },
+        {
+          "id": "ibp-h2",
+          "sourceRoutineId": "routine-push",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "incline_barbell_bench",
+              "sets": [{ "weightLb": 100, "reps": 10, "completed": true }]
+            }
+          ]
+        }
+      ],
+      "bothSession": {
+        "id": "lmp1a-both",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [{ "weightLb": 25, "reps": 10, "side": "both", "completed": true }]
+          }
+        ]
+      },
+      "splitSession": {
+        "id": "lmp1a-split",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "shuffleSwap": {
+          "originalExerciseId": "incline_barbell_bench",
+          "proposedExerciseId": "half_kneeling_landmine_press"
+        },
+        "exercises": [
+          {
+            "exerciseId": "half_kneeling_landmine_press",
+            "sets": [
+              { "weightLb": 25, "reps": 10, "side": "left", "completed": true },
+              { "weightLb": 25, "reps": 10, "side": "right", "completed": true }
+            ]
+          }
+        ]
+      },
+      "evTolerance": 1e-9
+    },
+    {
+      "id": "DYN-G08",
+      "phase": "P0",
+      "kind": "over_assistance_clamp",
+      "description": "Assisted pull-up over-assistance clamps effective mass and EV to 0 with zero NaN",
+      "exerciseId": "assisted_pull_up",
+      "assistKg": 80,
+      "reps": 10,
+      "bodyweightKg": 75
+    },
+    {
+      "id": "DYN-G09",
+      "phase": "P0",
+      "kind": "unit_toggle_lossless",
+      "description": "10x kg<->lb toggle preserves canonical weightKg and integer scoreBps with 0 drift",
+      "weightsKg": [20, 60, 100, 142.5],
+      "toggleCount": 10,
+      "tolerance": 1e-11,
+      "sampleScore": 79.94
+    },
+    {
+      "id": "DYN-G10a",
+      "phase": "P0",
+      "kind": "cold_start_empty",
+      "description": "Cold start S0 returns null average Dynamicism"
+    },
+    {
+      "id": "DYN-G10b-1",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Cold start S1 with 1 completed set scales down to 26.67 (< 35)",
+      "bodyweightKg": 75,
+      "history": [],
+      "session": {
+        "id": "s1-1set",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "barbell_back_squat",
+            "sets": [{ "weightKg": 100, "reps": 5, "completed": true }]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 26.67,
+        "tolerance": 0.01,
+        "maxScore": 34.99,
+        "coldStartTier": 1,
+        "isColdStartBaseline": true
+      }
+    },
+    {
+      "id": "DYN-G10b-2",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Cold start S1 with 2 completed sets scales to 53.33",
+      "bodyweightKg": 75,
+      "history": [],
+      "session": {
+        "id": "s1-2sets",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "barbell_back_squat",
+            "sets": [
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 53.33,
+        "tolerance": 0.01,
+        "coldStartTier": 1,
+        "isColdStartBaseline": true
+      }
+    },
+    {
+      "id": "DYN-G10b-12",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Cold start S1 with 12 completed sets earns baseline 80.00",
+      "bodyweightKg": 75,
+      "history": [],
+      "session": {
+        "id": "s1-12sets",
+        "sourceRoutineId": "routine-push",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "barbell_back_squat",
+            "sets": [
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true },
+              { "weightKg": 100, "reps": 5, "completed": true }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "targetScore": 80,
+        "tolerance": 0.01,
+        "coldStartTier": 1,
+        "isColdStartBaseline": true
+      }
+    },
+    {
+      "id": "DYN-G10c",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "Cold start S2 applies 0.75 damping on raw R = 0.70 (70.61 vs 66.22 undamped)",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "s1-seed",
+          "sourceRoutineId": "routine-squat",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "barbell_back_squat",
+              "sets": [
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true }
+              ]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "s2-damped",
+        "sourceRoutineId": "routine-squat",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "barbell_back_squat",
+            "sets": [
+              { "weightKg": 100, "reps": 7, "rpe": 8, "completed": true },
+              { "weightKg": 100, "reps": 7, "rpe": 8, "completed": true },
+              { "weightKg": 100, "reps": 7, "rpe": 8, "completed": true },
+              { "weightKg": 100, "reps": 7, "rpe": 8, "completed": true }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "minScore": 66.23,
+        "maxScore": 80,
+        "targetScore": 70.61,
+        "tolerance": 0.05,
+        "coldStartTier": 2
+      }
+    },
+    {
+      "id": "DYN-G11",
+      "phase": "P0",
+      "kind": "session_score",
+      "description": "+ Add Exercise bonus cap limits unmatched curls to <= 15% of planned baseline EV",
+      "bodyweightKg": 75,
+      "history": [
+        {
+          "id": "sq-h1",
+          "sourceRoutineId": "routine-squat",
+          "completedAt": "2026-12-10T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "barbell_back_squat",
+              "sets": [
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sq-h2",
+          "sourceRoutineId": "routine-squat",
+          "completedAt": "2026-12-17T10:00:00.000Z",
+          "exercises": [
+            {
+              "exerciseId": "barbell_back_squat",
+              "sets": [
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+                { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true }
+              ]
+            }
+          ]
+        }
+      ],
+      "session": {
+        "id": "sq-half-plus-curls",
+        "sourceRoutineId": "routine-squat",
+        "completedAt": "2026-12-24T10:00:00.000Z",
+        "exercises": [
+          {
+            "exerciseId": "barbell_back_squat",
+            "sets": [
+              { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true },
+              { "weightKg": 100, "reps": 10, "rpe": 8, "completed": true }
+            ]
+          },
+          {
+            "exerciseId": "barbell_curl",
+            "sets": [
+              { "weightKg": 20, "reps": 10, "rpe": 8, "completed": true },
+              { "weightKg": 20, "reps": 10, "rpe": 8, "completed": true },
+              { "weightKg": 20, "reps": 10, "rpe": 8, "completed": true },
+              { "weightKg": 20, "reps": 10, "rpe": 8, "completed": true }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "maxEffortRatio": 0.65,
+        "maxScore": 63
+      }
+    },
+    {
+      "id": "DYN-G12",
+      "phase": "P0",
+      "kind": "retained_rollup_continuity",
+      "description": "FR-DAT-004 retained-rollup continuity: 50 pruned + 5 live === 55 live (0.00 drift)",
+      "prunedScoresBps": [
+        7210, 7450, 7820, 8000, 8130, 6950, 7580, 7740, 7910, 8240, 7320, 7610, 7890, 8050, 8190,
+        7040, 7480, 7770, 7960, 8310, 7150, 7520, 7800, 8020, 8160, 6880, 7410, 7690, 7880, 8200,
+        7270, 7560, 7850, 8070, 8280, 7090, 7440, 7720, 7930, 8120, 7180, 7500, 7790, 7980, 8140,
+        7360, 7630, 7870, 8040, 8220
+      ],
+      "liveScoresBps": [7992, 8000, 8152, 7429, 7642],
+      "tolerance": 0
+    },
+    {
+      "id": "DYN-G20a",
+      "phase": "P0",
+      "kind": "logging_unit_non_reps",
+      "description": "60s Plank (BW = 75 kg, bwRatio = 0.64) scores repEquiv = 6.0, EV = 288.0 kg-eq, excluded from e1RM",
+      "exerciseId": "plank",
+      "weightKg": 0,
+      "reps": 60,
+      "bodyweightKg": 75,
+      "expectedRepEquiv": 6,
+      "expectedEvKg": 288,
+      "tolerance": 0.001
+    },
+    {
+      "id": "DYN-G20b",
+      "phase": "P0",
+      "kind": "logging_unit_non_reps",
+      "description": "40m Farmers Carry (25 kg/hand, lm = 2, kappa = 1.05) scores repEquiv = 4.0, EV = 210.0 kg-eq, excluded from e1RM",
+      "exerciseId": "farmers_carry",
+      "weightKg": 25,
+      "reps": 40,
+      "bodyweightKg": 75,
+      "expectedRepEquiv": 4,
+      "expectedEvKg": 210,
+      "tolerance": 0.001
+    },
+    {
+      "id": "DYN-WARMUP",
+      "phase": "P0",
+      "kind": "warmup_dampening",
+      "description": "Warm-up set at 50% of baseline e1RM auto-dampens to phi_int = 0.75 and 37.5% EV with zero setType",
+      "exerciseId": "barbell_back_squat",
+      "workingWeightKg": 100,
+      "warmupRatio": 0.5,
+      "reps": 10,
+      "bodyweightKg": 75,
+      "expectedPhiInt": 0.75,
+      "expectedEvRatio": 0.375,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "DYN-TAPER",
+      "phase": "P0",
+      "kind": "endurance_taper",
+      "description": "Endurance taper is continuous across 15 reps and flat-capped at 1.75 from 30+ reps while PR e1RM stops at 15",
+      "weightKg": 100,
+      "points": [
+        { "reps": 1, "expectedMultiplier": 1 },
+        { "reps": 10, "expectedMultiplier": 1.3333333333 },
+        { "reps": 15, "expectedMultiplier": 1.5 },
+        { "reps": 20, "expectedMultiplier": 1.5833333333 },
+        { "reps": 25, "expectedMultiplier": 1.6666666667 },
+        { "reps": 30, "expectedMultiplier": 1.75 },
+        { "reps": 50, "expectedMultiplier": 1.75 }
+      ],
+      "prExcludedReps": 16,
+      "tolerance": 0.0001
+    },
+    {
+      "id": "DYN-SENS",
+      "phase": "P0",
+      "kind": "kappa_sensitivity",
+      "description": "Perturbing LMP_1A kappa by +-10% keeps parity score within +-5.0 pts of 80.0",
+      "baselineExerciseId": "incline_barbell_bench",
+      "baselineWeightLb": 100,
+      "baselineReps": 10,
+      "candidateExerciseId": "half_kneeling_landmine_press",
+      "candidateWeightLbPerArm": 25,
+      "candidateReps": 10,
+      "rpe": 8,
+      "perturbationsPct": [-10, -5, 0, 5, 10],
+      "targetScore": 80,
+      "maxDeltaPts": 5
+    }
+  ]
+}

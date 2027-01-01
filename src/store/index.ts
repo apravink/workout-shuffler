@@ -4,3 +4,11 @@ export { usePreferencesStore } from './usePreferencesStore';
 export type { PreferencesStoreState } from './usePreferencesStore';
 export { useRoutineStore } from './useRoutineStore';
 export type { RoutineStoreState } from './useRoutineStore';
+export {
+  useHistoryStore,
+  selectTotalVolumeKg,
+  selectTotalSessions,
+  selectAverageDynamicism,
+  selectWeeklyStreakDays,
+} from './useHistoryStore';
+export type { HistoryStoreState } from './useHistoryStore';

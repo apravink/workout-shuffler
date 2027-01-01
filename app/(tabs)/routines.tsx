@@ -1,12 +1,12 @@
-import { useRouter, type Href } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAppData } from '../../src/data';
-import type { Routine } from '../../src/domain';
-import { useRoutineStore } from '../../src/store';
-import { useTheme } from '../../src/theme';
+import { formatRelativeDaysAgo, type Routine, type WorkoutSession } from '../../src/domain';
+import { useHistoryStore, useRoutineStore } from '../../src/store';
+import { getDynamicismColor, useTheme } from '../../src/theme';
 import {
   PrimaryButton,
   ScreenHeader,
@@ -56,10 +56,78 @@ function formatExerciseCount(count: number): string {
   return count === 1 ? '1 exercise' : `${count} exercises`;
 }
 
+interface RoutineHistoryMeta {
+  readonly lastSessionIso: string | null;
+  readonly lastSessionMs: number;
+  readonly lastShuffleIso: string | null;
+  readonly lastShuffleMs: number;
+  readonly latestDynamicismScore: number | null;
+  readonly latestDynamicismMs: number;
+}
+
+function buildRoutineHistoryMetaById(
+  completedSessions: readonly WorkoutSession[],
+): Readonly<Record<string, RoutineHistoryMeta>> {
+  const metaById: Record<string, RoutineHistoryMeta> = {};
+
+  for (const session of completedSessions) {
+    if (session.status !== 'completed' || session.sourceRoutineId === null) {
+      continue;
+    }
+    const iso = session.completedAt ?? session.startedAt;
+    const ms = Date.parse(iso);
+    if (!Number.isFinite(ms)) {
+      continue;
+    }
+
+    const routineId = session.sourceRoutineId;
+    const existing = Object.hasOwn(metaById, routineId)
+      ? metaById[routineId]
+      : {
+          lastSessionIso: null,
+          lastSessionMs: -Infinity,
+          lastShuffleIso: null,
+          lastShuffleMs: -Infinity,
+          latestDynamicismScore: null,
+          latestDynamicismMs: -Infinity,
+        };
+
+    const hasSwap =
+      session.shuffleMetadata?.changes.some(
+        (change) => change.changeType === 'swapped' || change.changeType === 'superset_swap',
+      ) ?? false;
+
+    const nextLastSessionIso = ms > existing.lastSessionMs ? iso : existing.lastSessionIso;
+    const nextLastSessionMs = ms > existing.lastSessionMs ? ms : existing.lastSessionMs;
+    const nextLastShuffleIso =
+      hasSwap && ms > existing.lastShuffleMs ? iso : existing.lastShuffleIso;
+    const nextLastShuffleMs = hasSwap && ms > existing.lastShuffleMs ? ms : existing.lastShuffleMs;
+    const nextLatestDynamicismScore =
+      session.dynamicismScore !== null && ms > existing.latestDynamicismMs
+        ? session.dynamicismScore
+        : existing.latestDynamicismScore;
+    const nextLatestDynamicismMs =
+      session.dynamicismScore !== null && ms > existing.latestDynamicismMs
+        ? ms
+        : existing.latestDynamicismMs;
+
+    metaById[routineId] = {
+      lastSessionIso: nextLastSessionIso,
+      lastSessionMs: nextLastSessionMs,
+      lastShuffleIso: nextLastShuffleIso,
+      lastShuffleMs: nextLastShuffleMs,
+      latestDynamicismScore: nextLatestDynamicismScore,
+      latestDynamicismMs: nextLatestDynamicismMs,
+    };
+  }
+
+  return metaById;
+}
+
 export default function RoutinesScreen() {
   const router = useRouter();
   const data = useAppData();
-  const { theme } = useTheme();
+  const { theme, mode } = useTheme();
   const { colors, typography, spacing, accessibility } = theme;
   const maxFontScale = accessibility.maxFontScaleSupport;
 
@@ -67,6 +135,20 @@ export default function RoutinesScreen() {
   const hydrated = useRoutineStore((state) => state.hydrated);
   const repo = useRoutineStore((state) => state.repo);
   const hydrate = useRoutineStore((state) => state.hydrate);
+
+  const completedSessions = useHistoryStore((state) => state.completedSessions);
+  const historyHydrated = useHistoryStore((state) => state.hydrated);
+  const sessionRepo = useHistoryStore((state) => state.sessionRepo);
+  const exerciseRepo = useHistoryStore((state) => state.exerciseRepo);
+  const hydrateHistory = useHistoryStore((state) => state.hydrate);
+
+  const [nowIso, setNowIso] = useState(() => new Date().toISOString());
+
+  useFocusEffect(
+    useCallback(() => {
+      setNowIso(new Date().toISOString());
+    }, []),
+  );
 
   const [musclesByExerciseId, setMusclesByExerciseId] = useState<
     Readonly<Record<string, readonly string[]>>
@@ -77,6 +159,17 @@ export default function RoutinesScreen() {
       void hydrate(data.routines);
     }
   }, [data.routines, hydrate, hydrated, repo]);
+
+  useEffect(() => {
+    if (!historyHydrated || sessionRepo !== data.sessions || exerciseRepo !== data.exercises) {
+      void hydrateHistory(data.sessions, data.exercises);
+    }
+  }, [data.exercises, data.sessions, exerciseRepo, historyHydrated, hydrateHistory, sessionRepo]);
+
+  const routineHistoryMetaById = useMemo(
+    () => buildRoutineHistoryMetaById(completedSessions),
+    [completedSessions],
+  );
 
   useEffect(() => {
     const uniqueIds = Array.from(
@@ -211,6 +304,26 @@ export default function RoutinesScreen() {
               const muscleSummary = getRoutineMuscleSummary(routine, musclesByExerciseId);
               const subtitle =
                 muscleSummary.length > 0 ? `${countLabel} · ${muscleSummary}` : countLabel;
+              const historyMeta = Object.hasOwn(routineHistoryMetaById, routine.id)
+                ? routineHistoryMetaById[routine.id]
+                : null;
+              const lastSessionText = historyMeta?.lastSessionIso
+                ? formatRelativeDaysAgo(historyMeta.lastSessionIso, nowIso)
+                : '—';
+              const lastShuffleText = historyMeta?.lastShuffleIso
+                ? formatRelativeDaysAgo(historyMeta.lastShuffleIso, nowIso)
+                : '—';
+              const dynamicismScore = historyMeta?.latestDynamicismScore ?? null;
+              const dynamicismLabel =
+                dynamicismScore === null ? '—' : String(Math.round(dynamicismScore));
+              const dynamicismColor =
+                dynamicismScore === null
+                  ? colors.text.muted
+                  : getDynamicismColor(dynamicismScore, mode);
+              const dynamicismA11yLabel =
+                dynamicismScore === null
+                  ? `Dynamicism score unavailable for ${routine.name}`
+                  : `Dynamicism score ${dynamicismLabel} for ${routine.name}`;
 
               return (
                 <SurfaceCard
@@ -256,22 +369,22 @@ export default function RoutinesScreen() {
                           fontVariant: ['tabular-nums'],
                         }}
                       >
-                        Last session: — · Last shuffle: —
+                        {`Last session: ${lastSessionText} · Last shuffle: ${lastShuffleText}`}
                       </Text>
                     </View>
 
-                    {/* Dynamicism score slot is neutral '—' in Spec 03; wired live in Spec 05. */}
                     <View
                       accessible
                       accessibilityRole="text"
-                      accessibilityLabel={`Dynamicism score unavailable for ${routine.name}`}
+                      accessibilityLabel={dynamicismA11yLabel}
                       testID={`routine-dynamicism-${routine.id}`}
                       style={[styles.dynamicismBadge, { gap: spacing.xs }]}
                     >
                       <Text
                         maxFontSizeMultiplier={maxFontScale}
+                        testID={`routine-dynamicism-value-${routine.id}`}
                         style={{
-                          color: colors.text.muted,
+                          color: dynamicismColor,
                           fontSize: typography.scale.screenTitle.fontSize,
                           fontWeight: typography.scale.screenTitle.fontWeight,
                           lineHeight: typography.scale.screenTitle.lineHeight,
@@ -279,7 +392,7 @@ export default function RoutinesScreen() {
                           fontVariant: ['tabular-nums'],
                         }}
                       >
-                        —
+                        {dynamicismLabel}
                       </Text>
                       <Text
                         maxFontSizeMultiplier={maxFontScale}
