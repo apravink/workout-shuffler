@@ -6,6 +6,7 @@ import { create } from 'zustand';
 
 import type { ShuffleService } from '../data/services';
 import type {
+  DynamicismRecord,
   Routine,
   RoutineExercise,
   ShuffleIntensity,
@@ -25,6 +26,7 @@ export interface ShuffleStoreState {
   readonly intensity: ShuffleIntensity;
   readonly previewLockedSlotIds: readonly string[];
   readonly avoidProposalFingerprints: readonly string[];
+  readonly dynamicismSignals: readonly DynamicismRecord[];
   readonly proposal: ShuffleProposal | null;
   readonly seedCounter: number;
   readonly isShuffling: boolean;
@@ -36,6 +38,7 @@ export interface ShuffleStoreState {
     historyWindow: readonly WorkoutSession[],
     service: ShuffleService,
     baseSeed?: string,
+    dynamicismSignals?: readonly DynamicismRecord[],
   ) => Promise<ShuffleProposal>;
   readonly shuffleAgain: (
     historyWindow: readonly WorkoutSession[],
@@ -59,6 +62,7 @@ const PREVIEW_RESET_STATE = {
   intensity: 'balanced' as ShuffleIntensity,
   previewLockedSlotIds: [] as readonly string[],
   avoidProposalFingerprints: [] as readonly string[],
+  dynamicismSignals: [] as readonly DynamicismRecord[],
   proposal: null,
   seedCounter: 0,
   isShuffling: false,
@@ -87,12 +91,20 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
     acceptedOneTimeDraft: null,
     pendingShuffleMetadataByRoutineId: {},
 
-    async startShuffleSession(routine, intensity, historyWindow, service, baseSeed) {
+    async startShuffleSession(
+      routine,
+      intensity,
+      historyWindow,
+      service,
+      baseSeed,
+      dynamicismSignals,
+    ) {
       const requestId = ++activeRequestId;
       const routineSnapshot = cloneRoutine(routine);
       const previewLockedSlotIds = routineSnapshot.items
         .filter((item) => item.isLockedByDefault)
         .map((item) => item.slotId);
+      const nextDynamicismSignals = dynamicismSignals ? [...dynamicismSignals] : [];
 
       if (baseSeed !== undefined) {
         activeBaseSeed = baseSeed;
@@ -108,6 +120,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
         intensity,
         previewLockedSlotIds,
         avoidProposalFingerprints: [],
+        dynamicismSignals: nextDynamicismSignals,
         proposal: null,
         seedCounter: 0,
         isShuffling: true,
@@ -117,6 +130,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
         const proposal = await service.propose({
           routineSnapshot,
           historyWindow,
+          dynamicismSignals: nextDynamicismSignals,
           intensity,
           lockedSlotIds: [...previewLockedSlotIds],
           seed,
@@ -153,6 +167,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
           ? [...prevAvoided, currentFingerprint]
           : [...prevAvoided];
       const lockedSlotIds = [...state.previewLockedSlotIds];
+      const dynamicismSignals = [...state.dynamicismSignals];
       const baseSeed = activeBaseSeed ?? routineSnapshot.id;
       const seed = deriveSeed(baseSeed, nextSeedCounter);
 
@@ -166,6 +181,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
         const proposal = await service.propose({
           routineSnapshot,
           historyWindow,
+          dynamicismSignals,
           intensity: state.intensity,
           lockedSlotIds,
           seed,
@@ -201,6 +217,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
       const prevIntensity = state.intensity;
       const lockedSlotIds = [...state.previewLockedSlotIds];
       const avoidProposalFingerprints = [...state.avoidProposalFingerprints];
+      const dynamicismSignals = [...state.dynamicismSignals];
       const baseSeed = activeBaseSeed ?? routineSnapshot.id;
       const seed = deriveSeed(baseSeed, state.seedCounter);
 
@@ -210,6 +227,7 @@ export const useShuffleStore = create<ShuffleStoreState>()((set, get) => {
         const proposal = await service.propose({
           routineSnapshot,
           historyWindow,
+          dynamicismSignals,
           intensity,
           lockedSlotIds,
           seed,

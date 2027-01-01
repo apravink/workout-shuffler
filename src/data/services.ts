@@ -29,6 +29,7 @@ export interface SessionDynamicismInput {
   readonly historyWindow: readonly WorkoutSession[];
   readonly referenceBodyweightKg: number;
   readonly computedAt: string;
+  readonly enableFreshness?: boolean;
 }
 
 export interface SupersetCandidateItem {

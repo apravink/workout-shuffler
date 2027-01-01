@@ -212,10 +212,197 @@ export function duplicateRoutine(
   };
 }
 
+function getValidSupersetGroupId(supersetGroupId?: string): string | undefined {
+  if (supersetGroupId === undefined || supersetGroupId.trim().length === 0) {
+    return undefined;
+  }
+  return supersetGroupId;
+}
+
+function omitSupersetGroupId(item: RoutineExercise, orderIndex: number): RoutineExercise {
+  const { supersetGroupId: _omitted, ...rest } = item;
+  return { ...rest, orderIndex };
+}
+
+function suffixForDuplicateRun(occurrence: number): string {
+  if (occurrence >= 1 && occurrence <= 25) {
+    return String.fromCharCode(97 + occurrence);
+  }
+  return String(occurrence + 1);
+}
+
+function allocateUniqueSupersetGroupId(baseGid: string, reservedIds: Set<string>): string {
+  let occurrence = 1;
+  while (true) {
+    const candidate = `${baseGid}-${suffixForDuplicateRun(occurrence)}`;
+    if (!reservedIds.has(candidate)) {
+      reservedIds.add(candidate);
+      return candidate;
+    }
+    occurrence += 1;
+  }
+}
+
+function findContiguousSupersetRuns(
+  items: readonly { readonly supersetGroupId?: string }[],
+): readonly { readonly gid: string; readonly start: number; readonly end: number }[] {
+  const runs: { readonly gid: string; readonly start: number; readonly end: number }[] = [];
+  let i = 0;
+
+  while (i < items.length) {
+    const gid = getValidSupersetGroupId(items[i].supersetGroupId);
+    if (gid === undefined) {
+      i += 1;
+      continue;
+    }
+    let end = i + 1;
+    while (end < items.length && items[end].supersetGroupId === gid) {
+      end += 1;
+    }
+    if (end - i >= 2) {
+      runs.push({ gid, start: i, end });
+    }
+    i = end;
+  }
+
+  return runs;
+}
+
 /**
- * Immutably moves the routine slot at `fromIndex` to `toIndex` and re-indexes
- * `orderIndex` contiguously across `0..N-1`. Out-of-bounds or no-op moves
- * return an immutable re-indexed copy without throwing.
+ * Normalizes superset grouping on `items` in array order and re-indexes `orderIndex`
+ * contiguously across `0..N-1`: keeps `supersetGroupId` only on contiguous runs of
+ * length >= 2, omits the key on orphans/blank IDs, and deterministically suffixes
+ * duplicate non-adjacent runs (`${gid}-b`, `${gid}-c`, ...).
+ */
+export function normalizeSupersetGroups(
+  items: readonly RoutineExercise[],
+): readonly RoutineExercise[] {
+  if (items.length === 0) {
+    return [];
+  }
+
+  const runs = findContiguousSupersetRuns(items);
+  const reservedIds = new Set<string>(runs.map((run) => run.gid));
+  const seenPrimaryIds = new Set<string>();
+  const assignedGidByIndex = new Map<number, string>();
+
+  for (const run of runs) {
+    let finalGid: string;
+    if (!seenPrimaryIds.has(run.gid)) {
+      seenPrimaryIds.add(run.gid);
+      finalGid = run.gid;
+    } else {
+      finalGid = allocateUniqueSupersetGroupId(run.gid, reservedIds);
+    }
+
+    for (let i = run.start; i < run.end; i += 1) {
+      assignedGidByIndex.set(i, finalGid);
+    }
+  }
+
+  return items.map((item, orderIndex) => {
+    const finalGid = assignedGidByIndex.get(orderIndex);
+    if (finalGid === undefined) {
+      return omitSupersetGroupId(item, orderIndex);
+    }
+    return { ...item, supersetGroupId: finalGid, orderIndex };
+  });
+}
+
+/**
+ * Toggles superset linkage between `items[index]` and `items[index + 1]`:
+ * unlinks at that boundary when already paired (assigning a fresh ID if the
+ * suffix retains >= 2 slots), or links/merges both slots (absorbing the right
+ * contiguous run into the left group ID when both already belong to groups).
+ */
+export function toggleSupersetLinkWithNext(
+  items: readonly RoutineExercise[],
+  index: number,
+  createGroupId: () => string,
+): readonly RoutineExercise[] {
+  if (!Number.isInteger(index) || index < 0 || index >= items.length - 1) {
+    return normalizeSupersetGroups(items);
+  }
+
+  const leftGid = getValidSupersetGroupId(items[index].supersetGroupId);
+  const rightGid = getValidSupersetGroupId(items[index + 1].supersetGroupId);
+  const next = items.map((item) => ({ ...item }));
+
+  if (leftGid !== undefined && leftGid === rightGid) {
+    let runEnd = index + 2;
+    while (runEnd < next.length && next[runEnd].supersetGroupId === leftGid) {
+      runEnd += 1;
+    }
+    const suffixLength = runEnd - (index + 1);
+    if (suffixLength >= 2) {
+      const suffixGid = createGroupId();
+      for (let i = index + 1; i < runEnd; i += 1) {
+        next[i] = { ...next[i], supersetGroupId: suffixGid };
+      }
+    } else {
+      next[index + 1] = omitSupersetGroupId(next[index + 1], next[index + 1].orderIndex);
+    }
+    return normalizeSupersetGroups(next);
+  }
+
+  const sharedGid = leftGid ?? rightGid ?? createGroupId();
+  next[index] = { ...next[index], supersetGroupId: sharedGid };
+  next[index + 1] = { ...next[index + 1], supersetGroupId: sharedGid };
+
+  if (rightGid !== undefined && rightGid !== sharedGid) {
+    let i = index + 2;
+    while (i < next.length && next[i].supersetGroupId === rightGid) {
+      next[i] = { ...next[i], supersetGroupId: sharedGid };
+      i += 1;
+    }
+  }
+
+  return normalizeSupersetGroups(next);
+}
+
+/**
+ * Removes `supersetGroupId` from the slot matching `slotId` and normalizes
+ * any resulting orphan or split superset runs.
+ */
+export function ungroupSupersetSlot(
+  items: readonly RoutineExercise[],
+  slotId: string,
+): readonly RoutineExercise[] {
+  const next = items.map((item) =>
+    item.slotId === slotId ? omitSupersetGroupId(item, item.orderIndex) : item,
+  );
+  return normalizeSupersetGroups(next);
+}
+
+/**
+ * Maps each valid contiguous superset run (length >= 2) in array order to a
+ * sequential display label (`'Superset A'` .. `'Superset Z'`, `'Superset 27'`, ...).
+ */
+export function getSupersetGroupLabels(
+  items: readonly { readonly supersetGroupId?: string }[],
+): Readonly<Record<string, string>> {
+  const labels: Record<string, string> = {};
+  const runs = findContiguousSupersetRuns(items);
+  let labelIndex = 0;
+
+  for (const run of runs) {
+    if (Object.hasOwn(labels, run.gid)) {
+      continue;
+    }
+    labels[run.gid] =
+      labelIndex < 26
+        ? `Superset ${String.fromCharCode(65 + labelIndex)}`
+        : `Superset ${labelIndex + 1}`;
+    labelIndex += 1;
+  }
+
+  return labels;
+}
+
+/**
+ * Immutably moves the routine slot at `fromIndex` to `toIndex`, normalizes
+ * superset runs, and re-indexes `orderIndex` contiguously across `0..N-1`.
+ * Out-of-bounds or no-op moves return an immutable normalized copy without throwing.
  */
 export function reorderRoutineItems(
   items: readonly RoutineExercise[],
@@ -234,13 +421,13 @@ export function reorderRoutineItems(
     toIndex < items.length;
 
   if (!indicesValid || fromIndex === toIndex) {
-    return items.map((item, orderIndex) => ({ ...item, orderIndex }));
+    return normalizeSupersetGroups(items);
   }
 
   const next = [...items];
   const [moved] = next.splice(fromIndex, 1);
   next.splice(toIndex, 0, moved);
-  return next.map((item, orderIndex) => ({ ...item, orderIndex }));
+  return normalizeSupersetGroups(next);
 }
 
 /**

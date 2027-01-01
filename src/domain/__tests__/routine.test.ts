@@ -6,7 +6,11 @@ import {
   countConsecutiveUnshuffledSessions,
   duplicateRoutine,
   formatRelativeDaysAgo,
+  getSupersetGroupLabels,
+  normalizeSupersetGroups,
   reorderRoutineItems,
+  toggleSupersetLinkWithNext,
+  ungroupSupersetSlot,
   validateRoutine,
 } from '../index';
 import type { Exercise, Routine, RoutineExercise, SlotChange, WorkoutSession } from '../types';
@@ -336,5 +340,142 @@ describe('routine domain helpers', () => {
     expect(formatRelativeDaysAgo('2026-12-26T12:00:00Z', nowIso)).toBe('6d ago');
     expect(formatRelativeDaysAgo('2026-12-25T12:00:00Z', nowIso)).toBe('1w ago');
     expect(formatRelativeDaysAgo('2026-12-11T12:00:00Z', nowIso)).toBe('3w ago');
+  });
+
+  it('normalizes superset groups, omits orphan/blank keys, and disambiguates split duplicate runs', () => {
+    const items: readonly RoutineExercise[] = [
+      makeSlot({ slotId: 'a', orderIndex: 5, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'b', orderIndex: 9, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'c', orderIndex: 2, supersetGroupId: '   ' }),
+      makeSlot({ slotId: 'd', orderIndex: 4, supersetGroupId: 'orphan' }),
+      makeSlot({ slotId: 'e', orderIndex: 7, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'f', orderIndex: 8, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'g', orderIndex: 10, supersetGroupId: 'g1-b' }),
+      makeSlot({ slotId: 'h', orderIndex: 11, supersetGroupId: 'g1-b' }),
+    ];
+
+    const normalized = normalizeSupersetGroups(items);
+    expect(normalized.map((item) => item.orderIndex)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(normalized.map((item) => item.supersetGroupId)).toEqual([
+      'g1',
+      'g1',
+      undefined,
+      undefined,
+      'g1-c',
+      'g1-c',
+      'g1-b',
+      'g1-b',
+    ]);
+    expect('supersetGroupId' in normalized[2]).toBe(false);
+    expect('supersetGroupId' in normalized[3]).toBe(false);
+    expect(normalizeSupersetGroups([])).toEqual([]);
+  });
+
+  it('links, merges adjacent runs, and unlinks boundaries with toggleSupersetLinkWithNext', () => {
+    let seq = 0;
+    const nextId = () => {
+      seq += 1;
+      return `ss-${seq}`;
+    };
+
+    const base: readonly RoutineExercise[] = [
+      makeSlot({ slotId: 's0', orderIndex: 0 }),
+      makeSlot({ slotId: 's1', orderIndex: 1 }),
+      makeSlot({ slotId: 's2', orderIndex: 2 }),
+      makeSlot({ slotId: 's3', orderIndex: 3 }),
+    ];
+
+    // Link [0,1] -> ss-1, link [2,3] -> ss-2
+    const twoPairs = toggleSupersetLinkWithNext(
+      toggleSupersetLinkWithNext(base, 0, nextId),
+      2,
+      nextId,
+    );
+    expect(twoPairs.map((item) => item.supersetGroupId)).toEqual(['ss-1', 'ss-1', 'ss-2', 'ss-2']);
+
+    // Merge adjacent runs at index 1 -> absorbs right run into ss-1
+    const merged = toggleSupersetLinkWithNext(twoPairs, 1, nextId);
+    expect(merged.map((item) => item.supersetGroupId)).toEqual(['ss-1', 'ss-1', 'ss-1', 'ss-1']);
+
+    // Unlink middle boundary (index 1) -> suffix has length 2, gets fresh ss-3
+    const splitMid = toggleSupersetLinkWithNext(merged, 1, nextId);
+    expect(splitMid.map((item) => item.supersetGroupId)).toEqual(['ss-1', 'ss-1', 'ss-3', 'ss-3']);
+
+    // Unlink 2-slot pair -> both become singletons and lose supersetGroupId
+    const unlinkedLeft = toggleSupersetLinkWithNext(splitMid, 0, nextId);
+    expect(unlinkedLeft.map((item) => item.supersetGroupId)).toEqual([
+      undefined,
+      undefined,
+      'ss-3',
+      'ss-3',
+    ]);
+    expect('supersetGroupId' in unlinkedLeft[0]).toBe(false);
+    expect('supersetGroupId' in unlinkedLeft[1]).toBe(false);
+
+    // Out-of-bounds index still returns normalized copy
+    expect(
+      toggleSupersetLinkWithNext(unlinkedLeft, 3, nextId).map((i) => i.supersetGroupId),
+    ).toEqual([undefined, undefined, 'ss-3', 'ss-3']);
+  });
+
+  it('normalizes supersets when reorderRoutineItems breaks a run or splits non-adjacent pairs', () => {
+    const quadRun: readonly RoutineExercise[] = [
+      makeSlot({ slotId: 'a', orderIndex: 0, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'b', orderIndex: 1, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'c', orderIndex: 2, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'd', orderIndex: 3, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 'x', orderIndex: 4 }),
+    ];
+
+    // Move 'x' into index 2 -> [a(g1), b(g1), x, c(g1-b), d(g1-b)]
+    const split = reorderRoutineItems(quadRun, 4, 2);
+    expect(split.map((i) => [i.slotId, i.supersetGroupId])).toEqual([
+      ['a', 'g1'],
+      ['b', 'g1'],
+      ['x', undefined],
+      ['c', 'g1-b'],
+      ['d', 'g1-b'],
+    ]);
+
+    // Move 'a' to the end -> 'b' becomes singleton and loses supersetGroupId
+    const broken = reorderRoutineItems(split, 0, 4);
+    expect(broken.map((i) => [i.slotId, i.supersetGroupId])).toEqual([
+      ['b', undefined],
+      ['x', undefined],
+      ['c', 'g1-b'],
+      ['d', 'g1-b'],
+      ['a', undefined],
+    ]);
+    expect('supersetGroupId' in broken[0]).toBe(false);
+    expect('supersetGroupId' in broken[4]).toBe(false);
+  });
+
+  it('ungroups a single slot and cleans up any orphaned neighbor', () => {
+    const trio: readonly RoutineExercise[] = [
+      makeSlot({ slotId: 's0', orderIndex: 0, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 's1', orderIndex: 1, supersetGroupId: 'g1' }),
+      makeSlot({ slotId: 's2', orderIndex: 2, supersetGroupId: 'g1' }),
+    ];
+
+    const dropMiddle = ungroupSupersetSlot(trio, 's1');
+    expect(dropMiddle.map((i) => i.supersetGroupId)).toEqual([undefined, undefined, undefined]);
+    expect('supersetGroupId' in dropMiddle[0]).toBe(false);
+
+    const dropFirst = ungroupSupersetSlot(trio, 's0');
+    expect(dropFirst.map((i) => i.supersetGroupId)).toEqual([undefined, 'g1', 'g1']);
+  });
+
+  it('labels contiguous superset runs A..Z and then 27+', () => {
+    const items: { readonly supersetGroupId?: string }[] = [];
+    for (let i = 0; i < 27; i += 1) {
+      items.push({ supersetGroupId: `grp-${i}` }, { supersetGroupId: `grp-${i}` });
+    }
+    items.push({ supersetGroupId: 'orphan' });
+
+    const labels = getSupersetGroupLabels(items);
+    expect(labels['grp-0']).toBe('Superset A');
+    expect(labels['grp-25']).toBe('Superset Z');
+    expect(labels['grp-26']).toBe('Superset 27');
+    expect(labels['orphan']).toBeUndefined();
   });
 });

@@ -188,7 +188,7 @@ export const useHistoryStore = create<HistoryStoreState>()((set, get) => {
     }
 
     const recomputed = sortCompletedSessionsDesc(
-      recomputeSessionHistory(reloaded, exercisesById, bodyweightKg),
+      recomputeSessionHistory(reloaded, exercisesById, bodyweightKg, { enableFreshness: true }),
     );
     const prevById = new Map<string, WorkoutSession>();
     for (const prev of reloaded) {

@@ -2,6 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import type {
+  DynamicismRecord,
   Exercise,
   Routine,
   RoutineExercise,
@@ -12,7 +13,10 @@ import type {
 import {
   buildRecencySummary,
   buildSlotAllowlists,
+  estimateRoutineEffortProxy,
+  getBaseSlotId,
   proposeShuffle,
+  SUPERSET_COMPANION_SUFFIX,
   validateShuffleProposal,
 } from '../index';
 
@@ -460,28 +464,223 @@ describe('shuffle domain engine (ADR-004)', () => {
         expect(p1).toEqual(p2);
         expect(p1.safetyReport.passed).toBe(true);
         expect(p1.safetyReport.violations).toEqual([]);
-        expect(p1.proposedItems).toHaveLength(items.length);
+        expect(p1.proposedItems.length).toBeGreaterThanOrEqual(items.length);
 
         const lockedSet = new Set(lockedSlotIds);
         const unlockedIds = new Set<string>();
         const origBySlotId = new Map(items.map((item) => [item.slotId, item]));
-        for (const proposed of p1.proposedItems) {
-          const orig = origBySlotId.get(proposed.slotId);
-          expect(orig).toBeDefined();
+        const orderedProposed = [...p1.proposedItems].sort(
+          (a, b) =>
+            a.orderIndex - b.orderIndex || (a.slotId < b.slotId ? -1 : a.slotId > b.slotId ? 1 : 0),
+        );
+        const posBySlotId = new Map(orderedProposed.map((item, idx) => [item.slotId, idx]));
+        const seenSlotIds = new Set<string>();
+
+        for (const proposed of orderedProposed) {
+          expect(seenSlotIds.has(proposed.slotId)).toBe(false);
+          seenSlotIds.add(proposed.slotId);
           expect(CATALOG_BY_ID[proposed.exerciseId]).toBeDefined();
-          if (lockedSet.has(proposed.slotId) && orig) {
-            expect(proposed.exerciseId).toBe(orig.exerciseId);
-            expect(proposed.targetSets).toBe(orig.targetSets);
-            expect(proposed.repRangeMin).toBe(orig.repRangeMin);
-            expect(proposed.repRangeMax).toBe(orig.repRangeMax);
-            expect(proposed.restSeconds).toBe(orig.restSeconds);
+
+          const orig = origBySlotId.get(proposed.slotId);
+          if (orig) {
+            if (lockedSet.has(proposed.slotId)) {
+              expect(proposed.exerciseId).toBe(orig.exerciseId);
+              expect(proposed.targetSets).toBe(orig.targetSets);
+              expect(proposed.repRangeMin).toBe(orig.repRangeMin);
+              expect(proposed.repRangeMax).toBe(orig.repRangeMax);
+              expect(proposed.restSeconds).toBe(orig.restSeconds);
+            } else {
+              expect(unlockedIds.has(proposed.exerciseId)).toBe(false);
+              unlockedIds.add(proposed.exerciseId);
+            }
           } else {
+            expect(proposed.slotId.endsWith(SUPERSET_COMPANION_SUFFIX)).toBe(true);
+            const baseSlotId = getBaseSlotId(proposed.slotId);
+            expect(origBySlotId.has(baseSlotId)).toBe(true);
+            expect(lockedSet.has(baseSlotId)).toBe(false);
+            const basePos = posBySlotId.get(baseSlotId);
+            const compPos = posBySlotId.get(proposed.slotId);
+            expect(basePos).toBeDefined();
+            expect(compPos).toBeDefined();
+            expect(Math.abs((basePos ?? -99) - (compPos ?? 99))).toBe(1);
+            const baseItem = orderedProposed[basePos as number];
+            expect(proposed.supersetGroupId).toBeTruthy();
+            expect(baseItem?.supersetGroupId).toBe(proposed.supersetGroupId);
             expect(unlockedIds.has(proposed.exerciseId)).toBe(false);
             unlockedIds.add(proposed.exerciseId);
           }
         }
+
+        for (const orig of items) {
+          expect(seenSlotIds.has(orig.slotId)).toBe(true);
+        }
       }),
       { numRuns: 1000 },
+    );
+  });
+
+  it('prioritizes swapping stagnant exercises via dynamicismSignals swapPriorityWeight under conservative intensity', () => {
+    const routine = makeRoutine('rtn-signals', [
+      makeSlot('slot-0', 'squat_a', 0, 4),
+      makeSlot('slot-1', 'hpush_a', 1, 4),
+    ]);
+
+    const makeSignal = (exerciseId: string, weight: number): DynamicismRecord => ({
+      id: `sig-${exerciseId}`,
+      scope: 'exercise',
+      targetId: exerciseId,
+      score: weight > 1 ? 35 : 85,
+      scoreBps: weight > 1 ? 3500 : 8500,
+      computedAt: '2027-01-01T00:00:00.000Z',
+      breakdown: {
+        effortScore: 70,
+        effortRatio: 1,
+        effortEquivalentVolumeKg: 1000,
+        baselineEquivalentVolumeKg: 1000,
+        isColdStartBaseline: false,
+        coldStartTier: 3,
+        swapPriorityWeight: weight,
+      },
+    });
+
+    const swapSlot1 = proposeShuffle(
+      {
+        routineSnapshot: routine,
+        historyWindow: [],
+        dynamicismSignals: [makeSignal('squat_a', 0.7), makeSignal('hpush_a', 1.4)],
+        intensity: 'conservative',
+        lockedSlotIds: [],
+        seed: 'seed:sig:1',
+        avoidProposalFingerprints: [],
+      },
+      CATALOG,
+    );
+    expect(swapSlot1.safetyReport.passed).toBe(true);
+    expect(swapSlot1.changes.find((c) => c.slotId === 'slot-1')?.changeType).toBe('swapped');
+    expect(swapSlot1.changes.find((c) => c.slotId === 'slot-0')?.changeType).toBe('kept');
+
+    const swapSlot0 = proposeShuffle(
+      {
+        routineSnapshot: routine,
+        historyWindow: [],
+        dynamicismSignals: [makeSignal('squat_a', 1.4), makeSignal('hpush_a', 0.7)],
+        intensity: 'conservative',
+        lockedSlotIds: [],
+        seed: 'seed:sig:1',
+        avoidProposalFingerprints: [],
+      },
+      CATALOG,
+    );
+    expect(swapSlot0.safetyReport.passed).toBe(true);
+    expect(swapSlot0.changes.find((c) => c.slotId === 'slot-0')?.changeType).toBe('swapped');
+    expect(swapSlot0.changes.find((c) => c.slotId === 'slot-1')?.changeType).toBe('kept');
+  });
+
+  it('breaks unlocked supersets cleanly without leaving orphan singleton supersetGroupIds', () => {
+    const routine = makeRoutine('rtn-break-ss', [
+      { ...makeSlot('slot-0', 'squat_a', 0, 4), supersetGroupId: 'ss-pair' },
+      { ...makeSlot('slot-1', 'hpush_a', 1, 4), supersetGroupId: 'ss-pair' },
+      makeSlot('slot-2', 'hinge_a', 2, 3),
+    ]);
+
+    const signalStagnant: DynamicismRecord = {
+      id: 'sig-squat',
+      scope: 'exercise',
+      targetId: 'squat_a',
+      score: 30,
+      scoreBps: 3000,
+      computedAt: '2027-01-01T00:00:00.000Z',
+      breakdown: {
+        effortScore: 60,
+        effortRatio: 0.9,
+        effortEquivalentVolumeKg: 900,
+        baselineEquivalentVolumeKg: 1000,
+        isColdStartBaseline: false,
+        coldStartTier: 3,
+        swapPriorityWeight: 1.8,
+      },
+    };
+
+    const proposal = proposeShuffle(
+      {
+        routineSnapshot: routine,
+        historyWindow: [],
+        dynamicismSignals: [signalStagnant],
+        intensity: 'conservative',
+        lockedSlotIds: [],
+        seed: 'seed:break-ss:1',
+        avoidProposalFingerprints: [],
+      },
+      CATALOG,
+    );
+
+    expect(proposal.safetyReport.passed).toBe(true);
+    expect(proposal.changes.find((c) => c.slotId === 'slot-0')?.changeType).toBe('swapped');
+    expect(proposal.changes.find((c) => c.slotId === 'slot-1')?.changeType).toBe('kept');
+    for (const item of proposal.proposedItems) {
+      expect(item.supersetGroupId).toBeUndefined();
+    }
+  });
+
+  it('produces valid adventurous superset_swap with ::ss companion, effort parity <= 15%, and RES-003 gamma_ss density bonus', () => {
+    const request: ShuffleRequest = {
+      routineSnapshot: STANDARD_ROUTINE,
+      historyWindow: [],
+      intensity: 'adventurous',
+      lockedSlotIds: [],
+      seed: 'seed:ss-adv:1',
+      avoidProposalFingerprints: [],
+    };
+    const proposal = proposeShuffle(request, CATALOG);
+
+    expect(proposal.safetyReport.passed).toBe(true);
+    expect(Math.abs(proposal.estimatedEffortDeltaPct)).toBeLessThanOrEqual(15);
+
+    const companion = proposal.proposedItems.find((item) =>
+      item.slotId.endsWith(SUPERSET_COMPANION_SUFFIX),
+    );
+    expect(companion).toBeDefined();
+    const baseSlotId = getBaseSlotId(companion!.slotId);
+    const baseOrig = STANDARD_ROUTINE.items.find((item) => item.slotId === baseSlotId);
+    const baseProp = proposal.proposedItems.find((item) => item.slotId === baseSlotId);
+    expect(baseOrig).toBeDefined();
+    expect(baseProp).toBeDefined();
+    expect(companion!.supersetGroupId).toBeTruthy();
+    expect(baseProp!.supersetGroupId).toBe(companion!.supersetGroupId);
+    expect(Math.abs(companion!.orderIndex - baseProp!.orderIndex)).toBe(1);
+    expect(baseProp!.targetSets + companion!.targetSets).toBe(baseOrig!.targetSets);
+
+    const ssChanges = proposal.changes.filter((c) => c.changeType === 'superset_swap');
+    expect(ssChanges).toHaveLength(2);
+    expect(ssChanges.every((c) => c.originalExerciseId === baseOrig!.exerciseId)).toBe(true);
+
+    // Verify exact RES-003 §2.9 density multiplier gamma_ss for agonist (cMu=0.10) vs non-agonist (cMu=0.05).
+    const agonistPair: readonly RoutineExercise[] = [
+      { ...makeSlot('a', 'squat_b', 0, 2), restSeconds: 15, supersetGroupId: 'ss-a' },
+      { ...makeSlot('a::ss', 'squat_c', 1, 2), restSeconds: 90, supersetGroupId: 'ss-a' },
+    ];
+    const agonistBase = estimateRoutineEffortProxy(
+      agonistPair.map(({ supersetGroupId: _omit, ...rest }) => rest),
+      CATALOG_BY_ID,
+    );
+    const expectedAgonistGamma = 1.0 + 0.1 * ((90 - 15) / 90);
+    expect(estimateRoutineEffortProxy(agonistPair, CATALOG_BY_ID)).toBeCloseTo(
+      agonistBase * expectedAgonistGamma,
+      10,
+    );
+
+    const nonAgonistPair: readonly RoutineExercise[] = [
+      { ...makeSlot('b', 'squat_b', 0, 2), restSeconds: 15, supersetGroupId: 'ss-b' },
+      { ...makeSlot('b::ss', 'hpush_b', 1, 2), restSeconds: 90, supersetGroupId: 'ss-b' },
+    ];
+    const nonAgonistBase = estimateRoutineEffortProxy(
+      nonAgonistPair.map(({ supersetGroupId: _omit, ...rest }) => rest),
+      CATALOG_BY_ID,
+    );
+    const expectedNonAgonistGamma = 1.0 + 0.05 * ((90 - 15) / 90);
+    expect(estimateRoutineEffortProxy(nonAgonistPair, CATALOG_BY_ID)).toBeCloseTo(
+      nonAgonistBase * expectedNonAgonistGamma,
+      10,
     );
   });
 });

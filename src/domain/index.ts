@@ -11,3 +11,4 @@ export * from './shuffle';
 export * from './workout';
 export * from './backup';
 export * from './exerciseHistory';
+export * from './exerciseTrends';

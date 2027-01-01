@@ -14,10 +14,23 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAppData } from '../../src/data';
-import { kgToLb, type UnitSystem, type WorkoutSession } from '../../src/domain';
+import {
+  buildRoutineTrendSeries,
+  kgToLb,
+  roundDisplayWeight,
+  type UnitSystem,
+  type WorkoutSession,
+} from '../../src/domain';
 import { useHistoryStore, usePreferencesStore, useRoutineStore } from '../../src/store';
 import { getDynamicismColor, useTheme } from '../../src/theme';
-import { PrimaryButton, ScreenHeader, SecondaryButton, SurfaceCard } from '../../src/ui';
+import {
+  PrimaryButton,
+  ProgressTrendChart,
+  ScreenHeader,
+  SecondaryButton,
+  SurfaceCard,
+  type TrendMetricConfig,
+} from '../../src/ui';
 
 const ALL_FILTER_KEY = '__all__';
 const QUICK_SESSION_FILTER_KEY = '__quick__';
@@ -362,6 +375,45 @@ export default function HistoryScreen() {
     );
   }, [completedSessions, effectiveFilter, routineNameById]);
 
+  const trendPoints = useMemo(
+    () => (filteredSessions.length >= 2 ? buildRoutineTrendSeries(filteredSessions, null) : []),
+    [filteredSessions],
+  );
+
+  const trendMetrics = useMemo<readonly TrendMetricConfig[]>(() => {
+    if (trendPoints.length < 2) {
+      return [];
+    }
+    return [
+      {
+        key: 'dynamicism',
+        label: 'Dynamicism',
+        points: trendPoints.map((p) => ({
+          id: p.sessionId,
+          performedAt: p.performedAt,
+          value: p.dynamicismScore,
+          isShuffleTransition: p.isShuffleTransition,
+        })),
+        formatValue: (v) => String(Math.round(v)),
+      },
+      {
+        key: 'volume',
+        label: 'Volume',
+        points: trendPoints.map((p) => {
+          const safeKg =
+            Number.isFinite(p.totalVolumeKg) && p.totalVolumeKg >= 0 ? p.totalVolumeKg : 0;
+          return {
+            id: p.sessionId,
+            performedAt: p.performedAt,
+            value: roundDisplayWeight(unitSystem === 'lb' ? kgToLb(safeKg) : safeKg, 1),
+            isShuffleTransition: p.isShuffleTransition,
+          };
+        }),
+        formatValue: (v) => `${Math.round(v).toLocaleString()} ${unitSystem}`,
+      },
+    ];
+  }, [trendPoints, unitSystem]);
+
   const handleOpenSession = useCallback(
     (sessionId: string) => {
       router.push(`/history/${sessionId}` as Href);
@@ -454,6 +506,15 @@ export default function HistoryScreen() {
           </ScrollView>
         ) : null}
 
+        {trendMetrics.length > 0 ? (
+          <ProgressTrendChart
+            testID="history-trends-card"
+            title="PROGRESS TRENDS"
+            initialMetricKey="dynamicism"
+            metrics={trendMetrics}
+          />
+        ) : null}
+
         {filteredSessions.length > 0 ? (
           <Text
             maxFontSizeMultiplier={maxFontScale}
@@ -493,6 +554,7 @@ export default function HistoryScreen() {
       spacing.lg,
       spacing.md,
       spacing.sm,
+      trendMetrics,
       typography.scale.body.fontSize,
       typography.scale.body.lineHeight,
       typography.scale.microLabel.fontSize,

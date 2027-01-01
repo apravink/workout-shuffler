@@ -19,7 +19,10 @@ import type {
  */
 export class LocalDynamicismService implements DynamicismService {
   async computeSessionScore(input: SessionDynamicismInput): Promise<DynamicismRecord> {
-    return scoreSessionDynamicism(input);
+    return scoreSessionDynamicism({
+      ...input,
+      enableFreshness: input.enableFreshness ?? true,
+    });
   }
 
   async computeDashboardAverage(

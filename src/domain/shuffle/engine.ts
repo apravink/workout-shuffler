@@ -3,15 +3,18 @@
 // Uses parent-pointer backtracking nodes inside Beam Search to eliminate per-expansion
 // Set/typed-array cloning, with zero React/Expo/Node I/O or Math.random/Date.now calls.
 
+import { computeMuscleOverlap } from '../dynamicism/equivalence';
 import { fnv1a32, mulberry32 } from '../prng';
 import { computePlannedMuscleSets } from '../routine';
 import type {
+  DynamicismRecord,
   EngineSource,
   Exercise,
   RoutineExercise,
   ShuffleIntensity,
   ShuffleProposal,
   ShuffleRequest,
+  ShuffleSafetyReport,
   SlotChange,
   SlotChangeType,
 } from '../types';
@@ -24,6 +27,7 @@ import {
 import {
   computeProposalFingerprint,
   estimateRoutineEffortProxy,
+  SUPERSET_COMPANION_SUFFIX,
   validateShuffleProposal,
 } from './validator';
 
@@ -43,6 +47,10 @@ const SLOT_KEEP_JITTER_SCALE = 0.55;
 const RETRY_JITTER_STEP = 0.4;
 const MAX_AVOID_ATTEMPTS = 3;
 const EFFORT_TOLERANCE_RATIO = 0.2;
+const SUPERSET_AGONIST_OVERLAP_THRESHOLD = 0.25;
+const SUPERSET_INTRA_REST_SECONDS = 15;
+const SUPERSET_EFFORT_TOLERANCE_RATIO = 0.15;
+const MAX_SUPERSET_PARTNERS_PER_SLOT = 12;
 
 interface IntensityBudget {
   readonly minSwaps: number;
@@ -138,12 +146,19 @@ function buildChanges(
   sortedSlots: readonly RoutineExercise[],
   proposedItems: readonly RoutineExercise[],
   lockedSlotSet: ReadonlySet<string>,
+  supersetBaseSlotId?: string,
+  supersetCompanionSlotId?: string,
 ): readonly SlotChange[] {
   const proposedBySlotId = new Map<string, RoutineExercise>();
   for (let i = 0; i < proposedItems.length; i += 1) {
     const item = proposedItems[i];
     proposedBySlotId.set(item.slotId, item);
   }
+
+  const companionItem =
+    supersetCompanionSlotId !== undefined
+      ? proposedBySlotId.get(supersetCompanionSlotId)
+      : undefined;
 
   const changes: SlotChange[] = [];
   for (let i = 0; i < sortedSlots.length; i += 1) {
@@ -152,6 +167,8 @@ function buildChanges(
     let changeType: SlotChangeType;
     if (lockedSlotSet.has(orig.slotId)) {
       changeType = 'locked';
+    } else if (supersetBaseSlotId !== undefined && orig.slotId === supersetBaseSlotId) {
+      changeType = 'superset_swap';
     } else if (proposed.exerciseId !== orig.exerciseId) {
       changeType = 'swapped';
     } else if (proposed.orderIndex !== orig.orderIndex) {
@@ -165,6 +182,18 @@ function buildChanges(
       proposedExerciseId: proposed.exerciseId,
       changeType,
     });
+    if (
+      supersetBaseSlotId !== undefined &&
+      orig.slotId === supersetBaseSlotId &&
+      companionItem !== undefined
+    ) {
+      changes.push({
+        slotId: companionItem.slotId,
+        originalExerciseId: orig.exerciseId,
+        proposedExerciseId: companionItem.exerciseId,
+        changeType: 'superset_swap',
+      });
+    }
   }
 
   return changes;
@@ -351,6 +380,451 @@ function buildFallbackProposal(
   };
 }
 
+function omitSupersetGroupId(item: RoutineExercise): RoutineExercise {
+  if (item.supersetGroupId === undefined) {
+    return item;
+  }
+  const { supersetGroupId: _removed, ...rest } = item;
+  return rest;
+}
+
+function stripSingletonSupersets(
+  items: RoutineExercise[],
+  _lockedSlotSet?: ReadonlySet<string>,
+): void {
+  let i = 0;
+  while (i < items.length) {
+    const rawGroup = items[i].supersetGroupId;
+    const groupId = rawGroup !== undefined ? rawGroup.trim() : '';
+    if (groupId.length === 0) {
+      if (rawGroup !== undefined) {
+        items[i] = omitSupersetGroupId(items[i]);
+      }
+      i += 1;
+      continue;
+    }
+
+    let j = i + 1;
+    while (j < items.length && items[j].supersetGroupId === rawGroup) {
+      j += 1;
+    }
+
+    if (j - i < 2) {
+      items[i] = omitSupersetGroupId(items[i]);
+    }
+    i = j;
+  }
+}
+
+function buildSwapPriorityByExerciseId(
+  signals: readonly DynamicismRecord[] | undefined,
+  sortedSlots: readonly RoutineExercise[],
+): Map<string, number> {
+  const weights = new Map<string, number>();
+  if (signals === undefined || signals.length === 0) {
+    return weights;
+  }
+
+  const routineExIds = new Set<string>();
+  for (let i = 0; i < sortedSlots.length; i += 1) {
+    routineExIds.add(sortedSlots[i].exerciseId);
+  }
+
+  const metaByExId = new Map<string, { isExerciseScope: boolean; computedAt: string }>();
+  for (let i = 0; i < signals.length; i += 1) {
+    const signal = signals[i];
+    const isExerciseScope = signal.scope === 'exercise';
+    if (!isExerciseScope && !routineExIds.has(signal.targetId)) {
+      continue;
+    }
+    const rawWeight = signal.breakdown?.swapPriorityWeight ?? 1.0;
+    const finiteWeight = Number.isFinite(rawWeight) ? rawWeight : 1.0;
+    const clampedWeight = Math.min(2.0, Math.max(0.7, finiteWeight));
+    const prev = metaByExId.get(signal.targetId);
+    if (
+      prev === undefined ||
+      (isExerciseScope && !prev.isExerciseScope) ||
+      (isExerciseScope === prev.isExerciseScope &&
+        compareStrings(signal.computedAt, prev.computedAt) > 0)
+    ) {
+      metaByExId.set(signal.targetId, { isExerciseScope, computedAt: signal.computedAt });
+      weights.set(signal.targetId, clampedWeight);
+    }
+  }
+
+  return weights;
+}
+
+interface SupersetSwapResult {
+  readonly items: RoutineExercise[];
+  readonly safetyReport: ShuffleSafetyReport;
+  readonly supersetBaseSlotId: string;
+  readonly supersetCompanionSlotId: string;
+}
+
+function normalizeMuscleKey(muscle: string): string {
+  return muscle.trim().toLowerCase();
+}
+
+interface EligibleSupersetSlot {
+  readonly itemIdx: number;
+  readonly item: RoutineExercise;
+  readonly origSlot: RoutineExercise;
+  readonly origPos: number;
+  readonly exB: Exercise;
+  readonly priority: number;
+}
+
+function buildRepMuscleIndex(
+  catalog: readonly Exercise[],
+  exercisesById: Readonly<Record<string, Exercise>>,
+): Map<string, Exercise[]> {
+  const muscleToExercises = new Map<string, Exercise[]>();
+  for (let i = 0; i < catalog.length; i += 1) {
+    const ex = catalog[i];
+    if (!Object.hasOwn(exercisesById, ex.id)) {
+      continue;
+    }
+    if ((ex.equivalenceFactors.loggingUnit ?? 'reps') !== 'reps') {
+      continue;
+    }
+    const seenMuscles = new Set<string>();
+    for (let m = 0; m < ex.primaryMuscles.length; m += 1) {
+      const key = normalizeMuscleKey(ex.primaryMuscles[m]);
+      if (key.length === 0 || seenMuscles.has(key)) {
+        continue;
+      }
+      seenMuscles.add(key);
+      let bucket = muscleToExercises.get(key);
+      if (bucket === undefined) {
+        bucket = [];
+        muscleToExercises.set(key, bucket);
+      }
+      bucket.push(ex);
+    }
+  }
+  return muscleToExercises;
+}
+
+function collectEligibleSupersetSlots(
+  sortedSlots: readonly RoutineExercise[],
+  baseProposedItems: readonly RoutineExercise[],
+  lockedSlotSet: ReadonlySet<string>,
+  exercisesById: Readonly<Record<string, Exercise>>,
+  swapPriorityByExId: ReadonlyMap<string, number>,
+): {
+  readonly eligible: EligibleSupersetSlot[];
+  readonly usedExerciseIds: Set<string>;
+  readonly existingGroupIds: Set<string>;
+} {
+  const origBySlotId = new Map<string, { slot: RoutineExercise; pos: number }>();
+  for (let i = 0; i < sortedSlots.length; i += 1) {
+    origBySlotId.set(sortedSlots[i].slotId, { slot: sortedSlots[i], pos: i });
+  }
+
+  const eligible: EligibleSupersetSlot[] = [];
+  const usedExerciseIds = new Set<string>();
+  const existingGroupIds = new Set<string>();
+
+  for (let i = 0; i < baseProposedItems.length; i += 1) {
+    const item = baseProposedItems[i];
+    usedExerciseIds.add(item.exerciseId);
+    const rawGroup = item.supersetGroupId;
+    if (rawGroup !== undefined && rawGroup.trim().length > 0) {
+      existingGroupIds.add(rawGroup);
+    }
+
+    if (lockedSlotSet.has(item.slotId)) {
+      continue;
+    }
+    const origEntry = origBySlotId.get(item.slotId);
+    if (origEntry === undefined) {
+      continue;
+    }
+    const origSlot = origEntry.slot;
+    if (item.exerciseId === origSlot.exerciseId) {
+      continue;
+    }
+    if (origSlot.targetSets < 3 || item.targetSets < 3) {
+      continue;
+    }
+    const origGroup = origSlot.supersetGroupId !== undefined ? origSlot.supersetGroupId.trim() : '';
+    const currGroup = rawGroup !== undefined ? rawGroup.trim() : '';
+    if (origGroup.length > 0 || currGroup.length > 0) {
+      continue;
+    }
+    if (!Object.hasOwn(exercisesById, item.exerciseId)) {
+      continue;
+    }
+    const exB = exercisesById[item.exerciseId];
+    if ((exB.equivalenceFactors.loggingUnit ?? 'reps') !== 'reps') {
+      continue;
+    }
+
+    eligible.push({
+      itemIdx: i,
+      item,
+      origSlot,
+      origPos: origEntry.pos,
+      exB,
+      priority: swapPriorityByExId.get(origSlot.exerciseId) ?? 1.0,
+    });
+  }
+
+  eligible.sort((a, b) => {
+    if (b.priority !== a.priority) {
+      return b.priority - a.priority;
+    }
+    return a.origPos - b.origPos;
+  });
+
+  return { eligible, usedExerciseIds, existingGroupIds };
+}
+
+function rankSupersetPartners(
+  slot: EligibleSupersetSlot,
+  exercisesById: Readonly<Record<string, Exercise>>,
+  muscleToExercises: ReadonlyMap<string, readonly Exercise[]>,
+  usedExerciseIds: ReadonlySet<string>,
+  recency: RecencySummary,
+): Exercise[] {
+  const origEx = Object.hasOwn(exercisesById, slot.origSlot.exerciseId)
+    ? exercisesById[slot.origSlot.exerciseId]
+    : undefined;
+  const origKappa = computeKappaLite(origEx);
+
+  const seenPartners = new Set<string>();
+  const partners: {
+    exercise: Exercise;
+    sameMechanics: number;
+    notRecentTwo: number;
+    muscleMatch: number;
+    overlap: number;
+    kappaDiff: number;
+  }[] = [];
+
+  for (let m = 0; m < slot.exB.primaryMuscles.length; m += 1) {
+    const key = normalizeMuscleKey(slot.exB.primaryMuscles[m]);
+    const bucket = muscleToExercises.get(key);
+    if (bucket === undefined) {
+      continue;
+    }
+    for (let p = 0; p < bucket.length; p += 1) {
+      const cand = bucket[p];
+      if (cand.id === slot.exB.id || seenPartners.has(cand.id) || usedExerciseIds.has(cand.id)) {
+        continue;
+      }
+      seenPartners.add(cand.id);
+      const overlap = computeMuscleOverlap(slot.exB, cand);
+      if (overlap < SUPERSET_AGONIST_OVERLAP_THRESHOLD) {
+        continue;
+      }
+      partners.push({
+        exercise: cand,
+        sameMechanics: cand.mechanics === slot.exB.mechanics ? 1 : 0,
+        notRecentTwo: isInRecentTwo(cand.id, recency) ? 0 : 1,
+        muscleMatch: computePrimaryMuscleMatchBonus(origEx, cand),
+        overlap,
+        kappaDiff: Math.abs(computeKappaLite(cand) - origKappa),
+      });
+    }
+  }
+
+  partners.sort(
+    (a, b) =>
+      b.sameMechanics - a.sameMechanics ||
+      b.notRecentTwo - a.notRecentTwo ||
+      b.muscleMatch - a.muscleMatch ||
+      b.overlap - a.overlap ||
+      a.kappaDiff - b.kappaDiff ||
+      compareStrings(a.exercise.id, b.exercise.id),
+  );
+
+  const limit = Math.min(partners.length, MAX_SUPERSET_PARTNERS_PER_SLOT);
+  const top: Exercise[] = new Array<Exercise>(limit);
+  for (let k = 0; k < limit; k += 1) {
+    top[k] = partners[k].exercise;
+  }
+  return top;
+}
+
+function hasAvoidFingerprintCollision(
+  tempItems: readonly RoutineExercise[],
+  avoidSet: ReadonlySet<string>,
+  sortedSlots: readonly RoutineExercise[],
+  lockedSlotSet: ReadonlySet<string>,
+  exercisesById: Readonly<Record<string, Exercise>>,
+  recency: RecencySummary,
+  swapPriorityByExId: ReadonlyMap<string, number>,
+  muscleToExercises: ReadonlyMap<string, readonly Exercise[]> | null,
+): boolean {
+  if (avoidSet.has(computeProposalFingerprint(tempItems))) {
+    return true;
+  }
+  if (muscleToExercises === null) {
+    return false;
+  }
+
+  const { eligible, usedExerciseIds, existingGroupIds } = collectEligibleSupersetSlots(
+    sortedSlots,
+    tempItems,
+    lockedSlotSet,
+    exercisesById,
+    swapPriorityByExId,
+  );
+  if (eligible.length === 0) {
+    return false;
+  }
+
+  const basePairs = tempItems.map((item) => `${item.slotId}:${item.exerciseId}`);
+  for (let e = 0; e < eligible.length; e += 1) {
+    const slot = eligible[e];
+    const groupId = `ss-${slot.origSlot.slotId}`;
+    if (existingGroupIds.has(groupId)) {
+      continue;
+    }
+    const partners = rankSupersetPartners(
+      slot,
+      exercisesById,
+      muscleToExercises,
+      usedExerciseIds,
+      recency,
+    );
+    const companionSlotId = `${slot.origSlot.slotId}${SUPERSET_COMPANION_SUFFIX}`;
+    for (let k = 0; k < partners.length; k += 1) {
+      const pairs = [...basePairs, `${companionSlotId}:${partners[k].id}`].sort(compareStrings);
+      const fp = fnv1a32(pairs.join('|')).toString(16).padStart(8, '0');
+      if (avoidSet.has(fp)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+function attemptSupersetSwap(
+  request: ShuffleRequest,
+  sortedSlots: readonly RoutineExercise[],
+  baseProposedItems: readonly RoutineExercise[],
+  lockedSlotSet: ReadonlySet<string>,
+  catalog: readonly Exercise[],
+  exercisesById: Readonly<Record<string, Exercise>>,
+  recency: RecencySummary,
+  swapPriorityByExId: ReadonlyMap<string, number>,
+  baselineReport: ShuffleSafetyReport,
+  effortBefore: number,
+  avoidSet: ReadonlySet<string>,
+  muscleToExercisesOverride: ReadonlyMap<string, readonly Exercise[]> | null,
+): SupersetSwapResult | null {
+  const { eligible, usedExerciseIds, existingGroupIds } = collectEligibleSupersetSlots(
+    sortedSlots,
+    baseProposedItems,
+    lockedSlotSet,
+    exercisesById,
+    swapPriorityByExId,
+  );
+
+  if (eligible.length === 0) {
+    return null;
+  }
+
+  const muscleToExercises =
+    muscleToExercisesOverride ?? buildRepMuscleIndex(catalog, exercisesById);
+
+  const startOffset = avoidSet.size > 0 ? avoidSet.size % eligible.length : 0;
+  for (let offset = 0; offset < eligible.length; offset += 1) {
+    const slot = eligible[(startOffset + offset) % eligible.length];
+    const groupId = `ss-${slot.origSlot.slotId}`;
+    if (existingGroupIds.has(groupId)) {
+      continue;
+    }
+
+    const partners = rankSupersetPartners(
+      slot,
+      exercisesById,
+      muscleToExercises,
+      usedExerciseIds,
+      recency,
+    );
+    if (partners.length === 0) {
+      continue;
+    }
+
+    const setsB = Math.ceil(slot.origSlot.targetSets / 2);
+    const setsC = Math.floor(slot.origSlot.targetSets / 2);
+    const companionSlotId = `${slot.origSlot.slotId}${SUPERSET_COMPANION_SUFFIX}`;
+
+    for (let k = 0; k < partners.length; k += 1) {
+      const partner = partners[k];
+      const updatedB: RoutineExercise = {
+        ...slot.item,
+        targetSets: setsB,
+        restSeconds: SUPERSET_INTRA_REST_SECONDS,
+        supersetGroupId: groupId,
+      };
+      const companionC: RoutineExercise = {
+        slotId: companionSlotId,
+        exerciseId: partner.id,
+        orderIndex: 0,
+        targetSets: setsC,
+        repRangeMin: slot.item.repRangeMin,
+        repRangeMax: slot.item.repRangeMax,
+        restSeconds: slot.origSlot.restSeconds,
+        supersetGroupId: groupId,
+        isLockedByDefault: false,
+        notes: '',
+      };
+
+      const candidateItems: RoutineExercise[] = new Array<RoutineExercise>(
+        baseProposedItems.length + 1,
+      );
+      let outIdx = 0;
+      for (let i = 0; i < baseProposedItems.length; i += 1) {
+        if (i === slot.itemIdx) {
+          candidateItems[outIdx] = { ...updatedB, orderIndex: outIdx };
+          outIdx += 1;
+          candidateItems[outIdx] = { ...companionC, orderIndex: outIdx };
+          outIdx += 1;
+        } else {
+          candidateItems[outIdx] = { ...baseProposedItems[i], orderIndex: outIdx };
+          outIdx += 1;
+        }
+      }
+
+      const candidateReport = validateShuffleProposal(request, candidateItems, exercisesById);
+      if (!candidateReport.passed) {
+        continue;
+      }
+      if (candidateReport.warnings.length > baselineReport.warnings.length) {
+        continue;
+      }
+
+      const effortAfter = estimateRoutineEffortProxy(candidateItems, exercisesById);
+      if (effortBefore > 0) {
+        if (Math.abs(effortAfter - effortBefore) / effortBefore > SUPERSET_EFFORT_TOLERANCE_RATIO) {
+          continue;
+        }
+      } else if (effortAfter > 0) {
+        continue;
+      }
+
+      if (avoidSet.has(computeProposalFingerprint(candidateItems))) {
+        continue;
+      }
+
+      return {
+        items: candidateItems,
+        safetyReport: candidateReport,
+        supersetBaseSlotId: slot.origSlot.slotId,
+        supersetCompanionSlotId: companionSlotId,
+      };
+    }
+  }
+
+  return null;
+}
+
 function buildProposedItemsFromAssignment(
   sortedSlots: readonly RoutineExercise[],
   assignment: Int32Array,
@@ -365,10 +839,14 @@ function buildProposedItemsFromAssignment(
       items[i] = { ...orig };
     } else {
       const nextId = intToId[assignment[i]];
-      items[i] = nextId === orig.exerciseId ? { ...orig } : { ...orig, exerciseId: nextId };
+      items[i] =
+        nextId === orig.exerciseId
+          ? { ...orig }
+          : { ...omitSupersetGroupId(orig), exerciseId: nextId };
     }
   }
   applyCompoundFirstOrdering(items, lockedFlags, exercisesById);
+  stripSingletonSupersets(items);
   return items;
 }
 
@@ -629,6 +1107,22 @@ export function proposeShuffle(
   );
   const scratchMuscleSets = new Float64Array(numMuscles);
   const avoidSet = new Set<string>(request.avoidProposalFingerprints);
+  const avoidMuscleIndex =
+    request.intensity === 'adventurous' && avoidSet.size > 0
+      ? buildRepMuscleIndex(catalog, exercisesById)
+      : null;
+  const swapPriorityByExId = buildSwapPriorityByExerciseId(request.dynamicismSignals, sortedSlots);
+  const slotKeepSignalDelta = new Float64Array(slotCount);
+  if (swapPriorityByExId.size > 0) {
+    for (let i = 0; i < slotCount; i += 1) {
+      const weight = swapPriorityByExId.get(sortedSlots[i].exerciseId) ?? 1.0;
+      if (weight > 1.0) {
+        slotKeepSignalDelta[i] = (weight - 1.0) * 14;
+      } else if (weight < 1.0) {
+        slotKeepSignalDelta[i] = -(1.0 - weight) * 10;
+      }
+    }
+  }
 
   // Run Beam Search (with deterministic jitter escalation only if all leaves hit avoidSet).
   const maxAttempts = avoidSet.size > 0 ? MAX_AVOID_ATTEMPTS : 1;
@@ -686,7 +1180,8 @@ export function proposeShuffle(
           const keepPenalty =
             (origIsRecentTwo[pos] ? RECENT_KEEP_PENALTY : 0) +
             (keepCollides ? HARD_COLLISION_PENALTY : 0) +
-            (canSkipKeep ? 0 : UNDER_MIN_SWAP_PENALTY);
+            (canSkipKeep ? 0 : UNDER_MIN_SWAP_PENALTY) +
+            slotKeepSignalDelta[pos];
           nextBeam.push({
             parent: node,
             slotPos: pos,
@@ -800,8 +1295,16 @@ export function proposeShuffle(
           lockedFlags,
           exercisesById,
         );
-        const fp = computeProposalFingerprint(tempItems);
-        avoided = avoidSet.has(fp);
+        avoided = hasAvoidFingerprintCollision(
+          tempItems,
+          avoidSet,
+          sortedSlots,
+          lockedSlotSet,
+          exercisesById,
+          recency,
+          swapPriorityByExId,
+          avoidMuscleIndex,
+        );
       }
 
       const leafScore =
@@ -904,7 +1407,18 @@ export function proposeShuffle(
               lockedFlags,
               exercisesById,
             );
-            if (avoidSet.has(computeProposalFingerprint(tempItems))) {
+            if (
+              hasAvoidFingerprintCollision(
+                tempItems,
+                avoidSet,
+                sortedSlots,
+                lockedSlotSet,
+                exercisesById,
+                recency,
+                swapPriorityByExId,
+                avoidMuscleIndex,
+              )
+            ) {
               currentAssignment[pos] = currentEx;
               continue;
             }
@@ -930,7 +1444,7 @@ export function proposeShuffle(
   }
 
   // Finalize items with stable compound-before-isolation ordering (locked slots pinned).
-  const proposedItems = buildProposedItemsFromAssignment(
+  const baseProposedItems = buildProposedItemsFromAssignment(
     sortedSlots,
     currentAssignment,
     intToId,
@@ -939,8 +1453,8 @@ export function proposeShuffle(
   );
 
   // Mandatory validation gate through shared ConstraintValidator (ADR-004 §2.1).
-  const safetyReport = validateShuffleProposal(request, proposedItems, exercisesById);
-  if (!safetyReport.passed) {
+  const baselineReport = validateShuffleProposal(request, baseProposedItems, exercisesById);
+  if (!baselineReport.passed) {
     return buildFallbackProposal(
       request,
       sortedSlots,
@@ -952,14 +1466,48 @@ export function proposeShuffle(
     );
   }
 
+  const effortBefore = estimateRoutineEffortProxy(sortedSlots, exercisesById);
+  let proposedItems = baseProposedItems;
+  let safetyReport = baselineReport;
+  let supersetBaseSlotId: string | undefined;
+  let supersetCompanionSlotId: string | undefined;
+
+  if (request.intensity === 'adventurous') {
+    const supersetResult = attemptSupersetSwap(
+      request,
+      sortedSlots,
+      baseProposedItems,
+      lockedSlotSet,
+      catalog,
+      exercisesById,
+      recency,
+      swapPriorityByExId,
+      baselineReport,
+      effortBefore,
+      avoidSet,
+      avoidMuscleIndex,
+    );
+    if (supersetResult !== null) {
+      proposedItems = supersetResult.items;
+      safetyReport = supersetResult.safetyReport;
+      supersetBaseSlotId = supersetResult.supersetBaseSlotId;
+      supersetCompanionSlotId = supersetResult.supersetCompanionSlotId;
+    }
+  }
+
   const muscleVolumeBefore = computePlannedMuscleSets(sortedSlots, exercisesById);
   const muscleVolumeAfter = computePlannedMuscleSets(proposedItems, exercisesById);
-  const effortBefore = estimateRoutineEffortProxy(sortedSlots, exercisesById);
   const effortAfter = estimateRoutineEffortProxy(proposedItems, exercisesById);
   const estimatedEffortDeltaPct =
     effortBefore > 0 ? Math.round(((effortAfter - effortBefore) / effortBefore) * 10000) / 100 : 0;
   const proposalFingerprint = computeProposalFingerprint(proposedItems);
-  const changes = buildChanges(sortedSlots, proposedItems, lockedSlotSet);
+  const changes = buildChanges(
+    sortedSlots,
+    proposedItems,
+    lockedSlotSet,
+    supersetBaseSlotId,
+    supersetCompanionSlotId,
+  );
 
   return {
     proposalId: buildDeterministicProposalId(seedStr, request.intensity, proposalFingerprint),

@@ -21,6 +21,7 @@ import { useHistoryStore, usePreferencesStore, useRoutineStore } from '../../../
 import { getDynamicismColor, useTheme } from '../../../src/theme';
 import {
   ExerciseMediaFrame,
+  LowDynamicismBadge,
   PrCelebration,
   PrimaryButton,
   ScreenHeader,
@@ -1134,6 +1135,17 @@ export default function WorkoutSummaryScreen() {
               })}
             </View>
           </View>
+        ) : null}
+
+        {/* Low Dynamicism Hint Pill (FR-DYN-004) — neutral monochrome, never blocks Done */}
+        {session.dynamicismBreakdown?.freshnessBand === 'low' &&
+        session.dynamicismBreakdown.lowBandReason &&
+        session.sourceRoutineId !== null ? (
+          <LowDynamicismBadge
+            reason={session.dynamicismBreakdown.lowBandReason}
+            onPress={() => router.push(`/shuffle/${session.sourceRoutineId}` as Href)}
+            testID="summary-low-dynamicism-badge"
+          />
         ) : null}
 
         {/* Primary Done CTA — always immediately tappable, never gated behind animation */}

@@ -22,7 +22,10 @@ import { useAppData } from '../../src/data';
 import {
   computePlannedMuscleSets,
   countConsecutiveUnshuffledSessions,
+  getSupersetGroupLabels,
+  normalizeSupersetGroups,
   reorderRoutineItems,
+  toggleSupersetLinkWithNext,
   validateRoutine,
   type Exercise,
   type MovementPattern,
@@ -92,6 +95,8 @@ const DEFAULT_REP_MIN = 8;
 const DEFAULT_REP_MAX = 12;
 const STRICT_UINT_RE = /^\d+$/;
 const SAVE_FEEDBACK_MS = 1800;
+const SUPERSET_CONNECTOR_LINKED_HEIGHT = 48;
+const SUPERSET_CONNECTOR_UNLINKED_HEIGHT = 36;
 
 /** Pure-JS UUID-v4-like ID generator safe on Hermes and Android API 26 without crypto.randomUUID. */
 function generateSlotId(): string {
@@ -159,7 +164,8 @@ function areRoutinesEqual(a: Routine, b: Routine): boolean {
       left.repRangeMax !== right.repRangeMax ||
       left.restSeconds !== right.restSeconds ||
       left.isLockedByDefault !== right.isLockedByDefault ||
-      left.notes !== right.notes
+      left.notes !== right.notes ||
+      left.supersetGroupId !== right.supersetGroupId
     ) {
       return false;
     }
@@ -539,6 +545,7 @@ interface RoutineSlotCardProps {
   readonly index: number;
   readonly totalItems: number;
   readonly exercise: Exercise | undefined;
+  readonly supersetLabel?: string;
   readonly consecutiveUnshuffledSessions: number;
   readonly draftTexts: Readonly<Record<string, string>>;
   readonly isDragging: boolean;
@@ -562,6 +569,7 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
   index,
   totalItems,
   exercise,
+  supersetLabel,
   consecutiveUnshuffledSessions,
   draftTexts,
   isDragging,
@@ -688,6 +696,40 @@ const RoutineSlotCard = memo(function RoutineSlotCard({
           >
             <GripDotsIcon color={isDragging ? colors.text.primary : colors.icon.default} />
           </View>
+
+          {supersetLabel ? (
+            <View
+              accessible
+              accessibilityLabel={`${supersetLabel} group`}
+              style={[
+                styles.supersetBadge,
+                {
+                  backgroundColor: colors.bg.surfaceElevated,
+                  borderColor: colors.border.strong,
+                  borderWidth: borderWidth.hairline,
+                  borderRadius: radius.pill,
+                  paddingHorizontal: spacing.sm,
+                  paddingVertical: 2,
+                  marginHorizontal: spacing.xs,
+                },
+              ]}
+              testID={`routine-slot-superset-badge-${index}`}
+            >
+              <Text
+                maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                style={{
+                  color: colors.text.secondary,
+                  fontSize: typography.scale.microLabel.fontSize,
+                  fontWeight: typography.scale.microLabel.fontWeight,
+                  lineHeight: typography.scale.microLabel.lineHeight,
+                  letterSpacing: typography.scale.microLabel.letterSpacing,
+                  textTransform: typography.scale.microLabel.textTransform,
+                }}
+              >
+                {supersetLabel.toUpperCase()}
+              </Text>
+            </View>
+          ) : null}
 
           <Pressable
             accessible
@@ -1138,6 +1180,13 @@ export default function RoutineEditorScreen() {
     return counts;
   }, [completedSessions, draftRoutine]);
 
+  const draftItems = draftRoutine?.items;
+  const supersetLabels = useMemo(
+    () =>
+      draftItems ? getSupersetGroupLabels(draftItems) : ({} as Readonly<Record<string, string>>),
+    [draftItems],
+  );
+
   const isDirty = useMemo(() => {
     if (!baselineRoutine || !draftRoutine) {
       return false;
@@ -1205,7 +1254,6 @@ export default function RoutineEditorScreen() {
       if (!state) {
         return;
       }
-      const gap = spacing.layout.sectionGap;
       let localDy = dy - state.baseDy;
       let currentIndex = state.currentIndex;
       let currentItems = itemsRef.current;
@@ -1214,9 +1262,15 @@ export default function RoutineEditorScreen() {
 
       // Cross neighbor midpoints one step at a time using measured card heights.
       while (currentIndex < currentItems.length - 1) {
+        const currentItem = currentItems[currentIndex];
         const nextItem = currentItems[currentIndex + 1];
         const nextHeight = (nextItem ? cardHeightsRef.current[nextItem.slotId] : undefined) ?? 260;
-        const step = nextHeight + gap;
+        const linkedBetween = Boolean(
+          currentItem?.supersetGroupId && currentItem.supersetGroupId === nextItem?.supersetGroupId,
+        );
+        const step =
+          nextHeight +
+          (linkedBetween ? SUPERSET_CONNECTOR_LINKED_HEIGHT : SUPERSET_CONNECTOR_UNLINKED_HEIGHT);
         if (localDy > step / 2) {
           currentItems = reorderRoutineItems(currentItems, currentIndex, currentIndex + 1);
           currentIndex += 1;
@@ -1229,9 +1283,15 @@ export default function RoutineEditorScreen() {
       }
 
       while (currentIndex > 0) {
+        const currentItem = currentItems[currentIndex];
         const prevItem = currentItems[currentIndex - 1];
         const prevHeight = (prevItem ? cardHeightsRef.current[prevItem.slotId] : undefined) ?? 260;
-        const step = prevHeight + gap;
+        const linkedBetween = Boolean(
+          prevItem?.supersetGroupId && prevItem.supersetGroupId === currentItem?.supersetGroupId,
+        );
+        const step =
+          prevHeight +
+          (linkedBetween ? SUPERSET_CONNECTOR_LINKED_HEIGHT : SUPERSET_CONNECTOR_UNLINKED_HEIGHT);
         if (localDy < -step / 2) {
           currentItems = reorderRoutineItems(currentItems, currentIndex, currentIndex - 1);
           currentIndex -= 1;
@@ -1252,7 +1312,7 @@ export default function RoutineEditorScreen() {
       }
       dragY.setValue(localDy);
     },
-    [dragY, spacing.layout.sectionGap],
+    [dragY],
   );
 
   const handleDragEnd = useCallback(() => {
@@ -1283,16 +1343,31 @@ export default function RoutineEditorScreen() {
     });
   }, []);
 
+  const handleToggleSupersetLink = useCallback((index: number) => {
+    setActionError(null);
+    setDraftRoutine((prev) => {
+      if (!prev) {
+        return prev;
+      }
+      return {
+        ...prev,
+        items: toggleSupersetLinkWithNext(
+          prev.items,
+          index,
+          () => `ss-${generateSlotId().slice(0, 8)}`,
+        ),
+      };
+    });
+  }, []);
+
   const handleRemoveSlot = useCallback((slotId: string) => {
     setActionError(null);
     setDraftRoutine((prev) => {
       if (!prev) {
         return prev;
       }
-      const nextItems = prev.items
-        .filter((item) => item.slotId !== slotId)
-        .map((item, idx) => ({ ...item, orderIndex: idx }));
-      return { ...prev, items: nextItems };
+      const remaining = prev.items.filter((item) => item.slotId !== slotId);
+      return { ...prev, items: normalizeSupersetGroups(remaining) };
     });
     setNumericDrafts((prev) => {
       const next: Record<string, string> = {};
@@ -1881,34 +1956,124 @@ export default function RoutineEditorScreen() {
 
           <PlannedMuscleSummary muscleCounts={plannedMuscleSets} />
 
-          <View style={{ gap: spacing.layout.sectionGap }}>
-            {draftRoutine.items.map((item, index) => (
-              <RoutineSlotCard
-                key={item.slotId}
-                consecutiveUnshuffledSessions={
-                  unshuffledStreaksByExerciseId.get(item.exerciseId) ?? 0
-                }
-                dragY={dragY}
-                draftTexts={numericDrafts}
-                exercise={exercisesById[item.exerciseId]}
-                index={index}
-                isAnyDragging={draggingSlotId !== null}
-                isDragging={draggingSlotId === item.slotId}
-                item={item}
-                onCardLayout={handleCardLayout}
-                onChangeFieldText={handleChangeFieldText}
-                onDragEnd={handleDragEnd}
-                onDragMove={handleDragMove}
-                onDragStart={handleDragStart}
-                onMoveDown={handleMoveDown}
-                onMoveUp={handleMoveUp}
-                onOpenExerciseDetail={handleOpenExerciseDetail}
-                onRemove={handleRemoveSlot}
-                onStepField={handleStepField}
-                onToggleLock={handleToggleLock}
-                totalItems={draftRoutine.items.length}
-              />
-            ))}
+          <View style={{ gap: 0 }}>
+            {draftRoutine.items.map((item, index) => {
+              const nextItem = draftRoutine.items[index + 1];
+              const isLinked = Boolean(
+                nextItem &&
+                item.supersetGroupId &&
+                item.supersetGroupId === nextItem.supersetGroupId,
+              );
+              const supersetLabel = item.supersetGroupId
+                ? supersetLabels[item.supersetGroupId]
+                : undefined;
+              const currentName =
+                exercisesById[item.exerciseId]?.name ?? item.exerciseId.replace(/_/g, ' ');
+              const nextName = nextItem
+                ? (exercisesById[nextItem.exerciseId]?.name ??
+                  nextItem.exerciseId.replace(/_/g, ' '))
+                : '';
+              const linkedLabel = supersetLabel ?? 'Superset';
+              return (
+                <React.Fragment key={item.slotId}>
+                  <RoutineSlotCard
+                    consecutiveUnshuffledSessions={
+                      unshuffledStreaksByExerciseId.get(item.exerciseId) ?? 0
+                    }
+                    dragY={dragY}
+                    draftTexts={numericDrafts}
+                    exercise={exercisesById[item.exerciseId]}
+                    index={index}
+                    isAnyDragging={draggingSlotId !== null}
+                    isDragging={draggingSlotId === item.slotId}
+                    item={item}
+                    onCardLayout={handleCardLayout}
+                    onChangeFieldText={handleChangeFieldText}
+                    onDragEnd={handleDragEnd}
+                    onDragMove={handleDragMove}
+                    onDragStart={handleDragStart}
+                    onMoveDown={handleMoveDown}
+                    onMoveUp={handleMoveUp}
+                    onOpenExerciseDetail={handleOpenExerciseDetail}
+                    onRemove={handleRemoveSlot}
+                    onStepField={handleStepField}
+                    onToggleLock={handleToggleLock}
+                    supersetLabel={supersetLabel}
+                    totalItems={draftRoutine.items.length}
+                  />
+                  {nextItem ? (
+                    <View
+                      pointerEvents={draggingSlotId !== null ? 'none' : 'auto'}
+                      style={[
+                        styles.supersetConnectorRow,
+                        {
+                          gap: 0,
+                          paddingVertical: isLinked ? 0 : spacing.xs,
+                          opacity: draggingSlotId !== null ? 0.5 : 1,
+                        },
+                      ]}
+                    >
+                      {isLinked ? (
+                        <View
+                          accessible={false}
+                          style={[
+                            styles.supersetConnectorBar,
+                            { backgroundColor: colors.border.strong },
+                          ]}
+                        />
+                      ) : null}
+                      <Pressable
+                        accessible
+                        accessibilityLabel={
+                          isLinked
+                            ? `Unlink ${linkedLabel} between ${currentName} and ${nextName}`
+                            : `Link ${currentName} and ${nextName} as superset`
+                        }
+                        accessibilityRole="button"
+                        hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }}
+                        onPress={() => handleToggleSupersetLink(index)}
+                        testID={`routine-superset-toggle-${index}`}
+                        style={({ pressed }) => [
+                          styles.supersetTogglePill,
+                          {
+                            backgroundColor: isLinked
+                              ? colors.bg.surfaceElevated
+                              : colors.bg.surface,
+                            borderColor: isLinked ? colors.border.strong : colors.border.hairline,
+                            borderWidth: borderWidth.hairline,
+                            borderRadius: radius.pill,
+                            paddingHorizontal: spacing.md,
+                            paddingVertical: spacing.xs,
+                            opacity: pressed ? 0.72 : 1,
+                          },
+                        ]}
+                      >
+                        <Text
+                          maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                          style={{
+                            color: isLinked ? colors.text.secondary : colors.text.muted,
+                            fontSize: 12,
+                            fontWeight: isLinked ? '600' : '500',
+                            lineHeight: 16,
+                          }}
+                        >
+                          {isLinked ? `${linkedLabel} · Unlink` : 'Link Superset'}
+                        </Text>
+                      </Pressable>
+                      {isLinked ? (
+                        <View
+                          accessible={false}
+                          style={[
+                            styles.supersetConnectorBar,
+                            { backgroundColor: colors.border.strong },
+                          ]}
+                        />
+                      ) : null}
+                    </View>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
           </View>
 
           <Pressable
@@ -2381,6 +2546,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  supersetBadge: {
+    flexShrink: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  supersetConnectorRow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
+  supersetConnectorBar: {
+    width: 2,
+    height: 10,
+  },
+  supersetTogglePill: {
+    minHeight: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   dragHandleButton: {
     alignItems: 'center',

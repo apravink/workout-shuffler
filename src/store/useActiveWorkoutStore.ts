@@ -11,6 +11,7 @@ import {
   computeSessionTotalVolumeKg,
   createSessionFromRoutine,
   evaluateSetPr,
+  getElapsedSessionSeconds,
   gramsToKg,
   kgToGrams,
   pauseRestTimer,
@@ -34,6 +35,13 @@ const INITIAL_REST_TIMER: RestTimerState = {
   durationMs: 0,
   isRunning: false,
 };
+
+const INITIAL_SESSION_PAUSE_STATE = {
+  isSessionPaused: false,
+  pauseStartedAtMs: null,
+  pausedTotalMs: 0,
+  pausedRestBySessionPause: false,
+} as const;
 
 /** Pure-JS UUID-v4-like ID generator safe on Hermes and Android API 26 without crypto.randomUUID. */
 function generateId(): string {
@@ -118,6 +126,10 @@ function mapSessionExercise(
 export interface ActiveWorkoutStoreState {
   readonly activeSession: WorkoutSession | null;
   readonly restTimer: RestTimerState;
+  readonly isSessionPaused: boolean;
+  readonly pauseStartedAtMs: number | null;
+  readonly pausedTotalMs: number;
+  readonly pausedRestBySessionPause: boolean;
   readonly hydrated: boolean;
   readonly sessionRepo: SessionRepository | null;
   readonly dynamicismService: DynamicismService | null;
@@ -150,6 +162,7 @@ export interface ActiveWorkoutStoreState {
   readonly addSet: (sessionExerciseId: string) => Promise<void>;
   readonly deleteSet: (sessionExerciseId: string, setId: string) => Promise<void>;
   readonly addExercise: (exerciseId: string, defaultSets?: number) => Promise<void>;
+  readonly toggleSessionPause: (nowMs?: number) => void;
   readonly startRest: (durationSeconds: number) => void;
   readonly pauseRest: () => void;
   readonly resumeRest: () => void;
@@ -161,6 +174,26 @@ export interface ActiveWorkoutStoreState {
   }) => Promise<WorkoutSession | null>;
   readonly abandonWorkout: () => Promise<void>;
   readonly clearLastPrHit: () => void;
+}
+
+/**
+ * Computes active workout elapsed seconds excluding paused intervals.
+ * Clamps `effectiveNowMs` to `>= 0` before delegating to `getElapsedSessionSeconds`.
+ */
+export function computeActiveElapsedSeconds(
+  state: Pick<
+    ActiveWorkoutStoreState,
+    'activeSession' | 'isSessionPaused' | 'pauseStartedAtMs' | 'pausedTotalMs'
+  >,
+  nowMs: number,
+): number {
+  if (!state.activeSession) {
+    return 0;
+  }
+  const anchor =
+    state.isSessionPaused && state.pauseStartedAtMs !== null ? state.pauseStartedAtMs : nowMs;
+  const effectiveNowMs = Math.max(0, anchor - state.pausedTotalMs);
+  return getElapsedSessionSeconds(state.activeSession.startedAt, effectiveNowMs);
 }
 
 export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get) => {
@@ -180,6 +213,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
   return {
     activeSession: null,
     restTimer: INITIAL_REST_TIMER,
+    ...INITIAL_SESSION_PAUSE_STATE,
     hydrated: false,
     sessionRepo: null,
     dynamicismService: null,
@@ -204,7 +238,11 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
       }
 
       if (requestId === hydrateRequestId && epochAtStart === sessionEpoch) {
-        set({ activeSession: persisted, hydrated: true });
+        set(
+          persisted === null
+            ? { activeSession: null, hydrated: true, ...INITIAL_SESSION_PAUSE_STATE }
+            : { activeSession: persisted, hydrated: true },
+        );
         return persisted;
       }
 
@@ -228,6 +266,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
       set({
         activeSession: session,
         restTimer: INITIAL_REST_TIMER,
+        ...INITIAL_SESSION_PAUSE_STATE,
         lastPrHit: null,
       });
 
@@ -462,8 +501,50 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
       await enqueuePersist(() => sessionRepo.save(updated));
     },
 
+    toggleSessionPause(nowMs) {
+      const now = typeof nowMs === 'number' && Number.isFinite(nowMs) ? nowMs : Date.now();
+      set((state) => {
+        if (!state.isSessionPaused) {
+          if (state.restTimer.isRunning) {
+            return {
+              isSessionPaused: true,
+              pauseStartedAtMs: now,
+              restTimer: pauseRestTimer(state.restTimer, now),
+              pausedRestBySessionPause: true,
+            };
+          }
+          return {
+            isSessionPaused: true,
+            pauseStartedAtMs: now,
+            pausedRestBySessionPause: false,
+          };
+        }
+
+        const pauseDeltaMs = Math.max(0, now - (state.pauseStartedAtMs ?? now));
+        const pausedTotalMs = state.pausedTotalMs + pauseDeltaMs;
+        if (state.pausedRestBySessionPause) {
+          return {
+            isSessionPaused: false,
+            pauseStartedAtMs: null,
+            pausedTotalMs,
+            restTimer: resumeRestTimer(state.restTimer, now),
+            pausedRestBySessionPause: false,
+          };
+        }
+        return {
+          isSessionPaused: false,
+          pauseStartedAtMs: null,
+          pausedTotalMs,
+          pausedRestBySessionPause: false,
+        };
+      });
+    },
+
     startRest(durationSeconds) {
-      set({ restTimer: startRestTimer(durationSeconds, Date.now()) });
+      set((state) => ({
+        restTimer: startRestTimer(durationSeconds, Date.now()),
+        pausedRestBySessionPause: state.isSessionPaused ? state.pausedRestBySessionPause : false,
+      }));
     },
 
     pauseRest() {
@@ -471,11 +552,14 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
     },
 
     resumeRest() {
-      set((state) => ({ restTimer: resumeRestTimer(state.restTimer, Date.now()) }));
+      set((state) => ({
+        restTimer: resumeRestTimer(state.restTimer, Date.now()),
+        pausedRestBySessionPause: false,
+      }));
     },
 
     clearRest() {
-      set({ restTimer: INITIAL_REST_TIMER });
+      set({ restTimer: INITIAL_REST_TIMER, pausedRestBySessionPause: false });
     },
 
     async finishWorkout(ctx) {
@@ -507,6 +591,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
         historyWindow: ctx.priorCompletedSessions,
         referenceBodyweightKg: ctx.referenceBodyweightKg,
         computedAt: completedAt,
+        enableFreshness: true,
       });
 
       if (get().sessionRepo !== sessionRepo || get().activeSession?.id !== draftCompleted.id) {
@@ -527,6 +612,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
         set({
           activeSession: null,
           restTimer: INITIAL_REST_TIMER,
+          ...INITIAL_SESSION_PAUSE_STATE,
           lastPrHit: null,
         });
       }
@@ -542,7 +628,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
       sessionEpoch += 1;
 
       if (!current) {
-        set({ restTimer: INITIAL_REST_TIMER, lastPrHit: null });
+        set({ restTimer: INITIAL_REST_TIMER, ...INITIAL_SESSION_PAUSE_STATE, lastPrHit: null });
         return;
       }
 
@@ -552,6 +638,7 @@ export const useActiveWorkoutStore = create<ActiveWorkoutStoreState>()((set, get
         set({
           activeSession: null,
           restTimer: INITIAL_REST_TIMER,
+          ...INITIAL_SESSION_PAUSE_STATE,
           lastPrHit: null,
         });
       }

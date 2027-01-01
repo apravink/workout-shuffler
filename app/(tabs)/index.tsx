@@ -6,9 +6,12 @@ import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
 import { useAppData } from '../../src/data';
 import {
+  computeRoutineFreshnessSummary,
   computeWeeklyStreakDays,
   formatDashboardVolume,
   formatRelativeDaysAgo,
+  type Exercise,
+  type RoutineFreshnessSummary,
   type WorkoutSession,
 } from '../../src/domain';
 import {
@@ -20,7 +23,13 @@ import {
   useRoutineStore,
 } from '../../src/store';
 import { getDynamicismColor, useTheme } from '../../src/theme';
-import { PrimaryButton, ScreenHeader, ShuffleButton, SurfaceCard } from '../../src/ui';
+import {
+  LowDynamicismBadge,
+  PrimaryButton,
+  ScreenHeader,
+  ShuffleButton,
+  SurfaceCard,
+} from '../../src/ui';
 
 const WEEK_DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'] as const;
 const WEEK_DAY_NAMES = [
@@ -152,6 +161,9 @@ export default function DashboardScreen() {
   const maxFontScale = accessibility.maxFontScaleSupport;
 
   const unitSystem = usePreferencesStore((state) => state.preferences.unitSystem);
+  const referenceBodyweightKg = usePreferencesStore(
+    (state) => state.preferences.referenceBodyweightKg,
+  );
 
   const userRoutines = useRoutineStore((state) => state.userRoutines);
   const routinesHydrated = useRoutineStore((state) => state.hydrated);
@@ -169,6 +181,7 @@ export default function DashboardScreen() {
   const avgDynamicism = useHistoryStore(selectAverageDynamicism);
 
   const [nowIso, setNowIso] = useState(() => new Date().toISOString());
+  const [exercisesById, setExercisesById] = useState<Readonly<Record<string, Exercise>>>({});
 
   useFocusEffect(
     useCallback(() => {
@@ -188,6 +201,29 @@ export default function DashboardScreen() {
     }
   }, [data.exercises, data.sessions, exerciseRepo, historyHydrated, hydrateHistory, sessionRepo]);
 
+  useEffect(() => {
+    let active = true;
+    void data.exercises
+      .listAll()
+      .then((list) => {
+        if (!active) {
+          return;
+        }
+        const map: Record<string, Exercise> = {};
+        for (const exercise of list) {
+          map[exercise.id] = exercise;
+        }
+        setExercisesById(map);
+      })
+      .catch(() => {
+        // Freshness badge gracefully falls back to session-level data if catalog lookup fails.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [data.exercises]);
+
   const weeklyStreak = useMemo(
     () => computeWeeklyStreakDays(completedSessions, nowIso),
     [completedSessions, nowIso],
@@ -196,6 +232,27 @@ export default function DashboardScreen() {
   const lastSessionByRoutineId = useMemo(
     () => buildLastSessionByRoutineId(completedSessions),
     [completedSessions],
+  );
+
+  const freshnessByRoutineId = useMemo<Readonly<Record<string, RoutineFreshnessSummary>>>(() => {
+    const map: Record<string, RoutineFreshnessSummary> = {};
+    for (const routine of userRoutines) {
+      map[routine.id] = computeRoutineFreshnessSummary(
+        routine,
+        completedSessions,
+        exercisesById,
+        nowIso,
+        referenceBodyweightKg,
+      );
+    }
+    return map;
+  }, [completedSessions, exercisesById, nowIso, referenceBodyweightKg, userRoutines]);
+
+  const handleOpenShuffle = useCallback(
+    (routineId: string) => {
+      router.push(`/shuffle/${routineId}` as Href);
+    },
+    [router],
   );
 
   const formattedVolume = formatDashboardVolume(totalVolumeKg, unitSystem);
@@ -555,6 +612,9 @@ export default function DashboardScreen() {
                   : null;
                 const lastSessionLabel = formatRelativeDaysAgo(lastSessionIso, nowIso);
                 const countLabel = formatExerciseCount(routine.items.length);
+                const freshness = Object.hasOwn(freshnessByRoutineId, routine.id)
+                  ? freshnessByRoutineId[routine.id]
+                  : null;
 
                 return (
                   <SurfaceCard
@@ -591,12 +651,20 @@ export default function DashboardScreen() {
                       </Text>
                     </View>
 
+                    {freshness?.freshnessBand === 'low' && freshness.lowBandReason !== null ? (
+                      <LowDynamicismBadge
+                        reason={freshness.lowBandReason}
+                        onPress={() => handleOpenShuffle(routine.id)}
+                        testID={`dashboard-low-dynamicism-badge-${routine.id}`}
+                      />
+                    ) : null}
+
                     <View style={[styles.routineActions, { gap: spacing.sm }]}>
                       <ShuffleButton
                         label="Shuffle"
                         disabled={routine.items.length === 0}
                         accessibilityLabel={`Shuffle ${routine.name}`}
-                        onPress={() => router.push(`/shuffle/${routine.id}` as Href)}
+                        onPress={() => handleOpenShuffle(routine.id)}
                         testID={`dashboard-routine-shuffle-${routine.id}`}
                         style={{
                           paddingHorizontal: spacing.lg,

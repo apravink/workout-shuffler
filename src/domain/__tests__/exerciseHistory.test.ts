@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildExerciseHistory, formatExerciseHistorySet } from '../exerciseHistory';
-import type { LoggedSet, Routine, SessionExercise, WorkoutSession } from '../types';
+import {
+  buildExerciseHistory,
+  computeExercisePersonalBest,
+  formatExerciseHistorySet,
+} from '../exerciseHistory';
+import type { Exercise, LoggedSet, Routine, SessionExercise, WorkoutSession } from '../types';
 
 function makeSet(overrides: Partial<LoggedSet> & Pick<LoggedSet, 'id' | 'setIndex'>): LoggedSet {
   return {
@@ -335,5 +339,286 @@ describe('exerciseHistory', () => {
     expect(formatExerciseHistorySet({ weightKg: 40, reps: 50 }, 'kg', 'meters')).toBe(
       '40 kg × 50m',
     );
+  });
+});
+
+function makeExercise(overrides: Partial<Exercise> & Pick<Exercise, 'id' | 'name'>): Exercise {
+  return {
+    aliases: [],
+    primaryMuscles: ['chest'],
+    secondaryMuscles: [],
+    movementPattern: 'horizontal_push',
+    equipment: 'barbell',
+    mechanics: 'compound',
+    laterality: 'bilateral',
+    loadType: 'external',
+    mediaFrames: [],
+    isBundled: true,
+    equivalenceFactors: {
+      leverageLoadFactor: 1,
+      stabilizationFactor: 1,
+      unilateralFactor: 1,
+      romWorkFactor: 1,
+      loadMultiplier: 1,
+      bodyweightRatio: 0,
+      loggingUnit: 'reps',
+    },
+    substitutionEdges: [],
+    ...overrides,
+  };
+}
+
+describe('computeExercisePersonalBest', () => {
+  it('selects the highest Epley 1RM across completed sessions and ignores incomplete data', () => {
+    const bench = makeExercise({ id: 'bench', name: 'Bench Press' });
+    const sessions: WorkoutSession[] = [
+      makeSession({
+        id: 's-heavy-single',
+        completedAt: '2026-05-01T10:00:00Z',
+        exercises: [
+          makeSessionExercise({
+            id: 'se-1',
+            exerciseId: 'bench',
+            orderIndex: 0,
+            sets: [makeSet({ id: 'st-1', setIndex: 0, weightKg: 100, reps: 1 })],
+          }),
+        ],
+      }),
+      makeSession({
+        id: 's-rep-pr',
+        completedAt: '2026-05-05T10:00:00Z',
+        exercises: [
+          makeSessionExercise({
+            id: 'se-2',
+            exerciseId: 'bench',
+            orderIndex: 0,
+            sets: [
+              makeSet({ id: 'st-2', setIndex: 0, weightKg: 90, reps: 5 }), // 90 * (1 + 5/30) = 105
+              makeSet({ id: 'st-3', setIndex: 1, weightKg: 140, reps: 5, completed: false }),
+            ],
+          }),
+        ],
+      }),
+      makeSession({
+        id: 's-in-progress',
+        status: 'in_progress',
+        completedAt: null,
+        exercises: [
+          makeSessionExercise({
+            id: 'se-3',
+            exerciseId: 'bench',
+            orderIndex: 0,
+            sets: [makeSet({ id: 'st-4', setIndex: 0, weightKg: 160, reps: 5 })],
+          }),
+        ],
+      }),
+    ];
+
+    const pb = computeExercisePersonalBest('bench', sessions, '2026-05-10T10:00:00Z', bench, 75);
+    expect(pb).toEqual({
+      bestE1rmKg: 105,
+      sourceWeightKg: 90,
+      sourceReps: 5,
+      achievedAt: '2026-05-05T10:00:00Z',
+      daysSince: 5,
+      isBodyweightOnly: false,
+    });
+  });
+
+  it('tie-breaks by highest sourceWeightKg, highest reps, then newest performedAt', () => {
+    const dbRow = makeExercise({
+      id: 'db-row',
+      name: 'Single-Arm DB Row',
+      laterality: 'unilateral',
+    });
+    const sessions: WorkoutSession[] = [
+      // 60 x 10 -> 80 e1RM (lower weight than 80 x 1)
+      makeSession({
+        id: 's-1',
+        completedAt: '2026-05-02T10:00:00Z',
+        exercises: [
+          makeSessionExercise({
+            id: 'se-1',
+            exerciseId: 'squat',
+            orderIndex: 0,
+            sets: [makeSet({ id: 'st-1', setIndex: 0, weightKg: 60, reps: 10 })],
+          }),
+        ],
+      }),
+      // 80 x 1 -> 80 e1RM (wins sourceWeightKg tie-break)
+      makeSession({
+        id: 's-2',
+        completedAt: '2026-05-01T10:00:00Z',
+        exercises: [
+          makeSessionExercise({
+            id: 'se-2',
+            exerciseId: 'squat',
+            orderIndex: 0,
+            sets: [makeSet({ id: 'st-2', setIndex: 0, weightKg: 80, reps: 1 })],
+          }),
+        ],
+      }),
+      // Exact same weight & reps, newer date wins UTF-16 comparison.
+      makeSession({
+        id: 's-3',
+        completedAt: '2026-05-08T10:00:00Z',
+        exercises: [
+          makeSessionExercise({
+            id: 'se-3',
+            exerciseId: 'squat',
+            orderIndex: 0,
+            sets: [makeSet({ id: 'st-3', setIndex: 0, weightKg: 80, reps: 1 })],
+          }),
+        ],
+      }),
+    ];
+
+    expect(computeExercisePersonalBest('squat', sessions, '2026-05-09T10:00:00Z')).toEqual({
+      bestE1rmKg: 80,
+      sourceWeightKg: 80,
+      sourceReps: 1,
+      achievedAt: '2026-05-08T10:00:00Z',
+      daysSince: 1,
+      isBodyweightOnly: false,
+    });
+
+    // Unilateral single-side set doubles effective mass for e1RM consistency.
+    const uniSession = makeSession({
+      id: 's-uni',
+      completedAt: '2026-05-08T12:00:00Z',
+      exercises: [
+        makeSessionExercise({
+          id: 'se-uni',
+          exerciseId: 'db-row',
+          orderIndex: 0,
+          sets: [makeSet({ id: 'st-uni', setIndex: 0, weightKg: 25, reps: 6, side: 'left' })],
+        }),
+      ],
+    });
+    expect(
+      computeExercisePersonalBest('db-row', [uniSession], '2026-05-08T18:00:00Z', dbRow),
+    ).toEqual({
+      bestE1rmKg: 60,
+      sourceWeightKg: 25,
+      sourceReps: 6,
+      achievedAt: '2026-05-08T12:00:00Z',
+      daysSince: 0,
+      isBodyweightOnly: false,
+    });
+  });
+
+  it('computes bodyweight-only personal bests and clamps daysSince at zero', () => {
+    const pullUp = makeExercise({
+      id: 'pull-up',
+      name: 'Pull-Up',
+      loadType: 'bodyweight',
+      equivalenceFactors: {
+        leverageLoadFactor: 1,
+        stabilizationFactor: 1,
+        unilateralFactor: 1,
+        romWorkFactor: 1,
+        loadMultiplier: 1,
+        bodyweightRatio: 1,
+        loggingUnit: 'reps',
+      },
+    });
+    const session = makeSession({
+      id: 's-bw',
+      completedAt: '2026-05-10T10:00:00Z',
+      exercises: [
+        makeSessionExercise({
+          id: 'se-bw',
+          exerciseId: 'pull-up',
+          orderIndex: 0,
+          sets: [makeSet({ id: 'st-bw', setIndex: 0, weightKg: 0, reps: 10 })],
+        }),
+      ],
+    });
+
+    const futurePb = computeExercisePersonalBest(
+      'pull-up',
+      [session],
+      '2026-05-13T09:59:59Z',
+      pullUp,
+      75,
+    );
+    expect(futurePb).toEqual({
+      bestE1rmKg: 100,
+      sourceWeightKg: 0,
+      sourceReps: 10,
+      achievedAt: '2026-05-10T10:00:00Z',
+      daysSince: 2,
+      isBodyweightOnly: true,
+    });
+
+    const clampedPb = computeExercisePersonalBest(
+      'pull-up',
+      [session],
+      '2026-05-09T00:00:00Z',
+      pullUp,
+      75,
+    );
+    expect(clampedPb?.daysSince).toBe(0);
+  });
+
+  it('returns null for empty sessions, missing positive sets, and non-rep logging units', () => {
+    const plank = makeExercise({
+      id: 'plank',
+      name: 'Plank',
+      equivalenceFactors: {
+        leverageLoadFactor: 1,
+        stabilizationFactor: 1,
+        unilateralFactor: 1,
+        romWorkFactor: 1,
+        loadMultiplier: 1,
+        bodyweightRatio: 0.5,
+        loggingUnit: 'seconds',
+      },
+    });
+    const carry = makeExercise({
+      id: 'carry',
+      name: 'Farmer Carry',
+      equivalenceFactors: {
+        leverageLoadFactor: 1,
+        stabilizationFactor: 1,
+        unilateralFactor: 1,
+        romWorkFactor: 1,
+        loadMultiplier: 2,
+        bodyweightRatio: 0,
+        loggingUnit: 'meters',
+      },
+    });
+    const session = makeSession({
+      id: 's-non-rep',
+      exercises: [
+        makeSessionExercise({
+          id: 'se-1',
+          exerciseId: 'plank',
+          orderIndex: 0,
+          sets: [makeSet({ id: 'st-1', setIndex: 0, weightKg: 0, reps: 60 })],
+        }),
+        makeSessionExercise({
+          id: 'se-2',
+          exerciseId: 'carry',
+          orderIndex: 1,
+          sets: [makeSet({ id: 'st-2', setIndex: 0, weightKg: 30, reps: 40 })],
+        }),
+        makeSessionExercise({
+          id: 'se-3',
+          exerciseId: 'bw-no-ex',
+          orderIndex: 2,
+          sets: [makeSet({ id: 'st-3', setIndex: 0, weightKg: 0, reps: 10 })],
+        }),
+      ],
+    });
+
+    expect(computeExercisePersonalBest('bench', [], '2026-05-10T00:00:00Z')).toBeNull();
+    expect(
+      computeExercisePersonalBest('plank', [session], '2026-05-10T00:00:00Z', plank),
+    ).toBeNull();
+    expect(
+      computeExercisePersonalBest('carry', [session], '2026-05-10T00:00:00Z', carry),
+    ).toBeNull();
+    expect(computeExercisePersonalBest('bw-no-ex', [session], '2026-05-10T00:00:00Z')).toBeNull();
   });
 });

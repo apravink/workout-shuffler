@@ -10,7 +10,7 @@
 | --- | --- |
 | **Product Name** | Workout Shuffler (working title) |
 | **Document ID** | `BRD-001` |
-| **Version** | `1.5.0` |
+| **Version** | `1.6.0` |
 | **Status** | Approved Baseline — Ready for Pre-Implementation Research & Design |
 | **Target Release** | MVP (`v1.0.0` — `P0` scope first, followed by `P1` fast-follow and `P2` post-MVP) |
 | **Target Platforms** | iOS `>= 15.0`, Android `>= API 26` (8.0 Oreo) via React Native + Expo + TypeScript |
@@ -31,6 +31,7 @@
 | `1.3.0` | 2026-12-31 | Loosened `NFR-PERF-005` install size budget to `<= 150 MB`; added pre-implementation UI design deliverable **`DES-001`** (user provides design inspiration → agent creates static PNG mocks of key `P0` screens for approval before UI implementation). |
 | `1.4.0` | 2027-01-01 | Incorporated all 7 `DES-001` mock review updates (Theme Kit `v1.1.0` + 7 revised PNG mocks): Dashboard Weekly Streak card (`M–S`) + compact stats tray rolling in numeric-only Avg Dynamicism (emerald `>= 50`, caution orange `< 50`) + full `Routines` list (`FR-DYN-001`); simplified Routines screen (user routines only, recency + Dynamicism) + dedicated `+ New` Starter Templates screen (`FR-RTN-001`, `FR-RTN-004`, `02-routines.png`, `02b-starter-templates.png`); Routine Editor exercise frame thumbnails, consecutive unshuffled session counts, and emerald/monochrome lock icons (`FR-RTN-002`); Shuffle Diff semantic red strikethrough on replaced exercises, emerald/monochrome lock states, and emerald-bordered `Shuffle` / `Shuffle Again` pills across screens (`FR-SHF-006`); Active Workout 5-column `SET \| BEST \| LB \| REPS \| ✓` grid + in-session PR animation cue (`FR-LOG-002`) + sticky bottom rest timer adjacent to `Pause`/`Finish` (`FR-LOG-003`); prominent PR spotlight on Summary (`FR-LOG-005`); **`DES-002`** (`docs/design/pr-animations-task.md`, `OD-08`) **locked to Option B / Sub-variant B2** (trophy stamp + strict-B1 `@shopify/react-native-skia` hardware-accelerated micro-burst, `.web.tsx`/Expo Go Reanimated+SVG fallback). Synced **`RES-001`–`003` PO review decisions**: **`OD-01` locked** — initially vendored Hybrid `95/97` (`WG ∪ EK` + `8` temporary `RepDB` fills, `270` files, `7.035 MB`), superseded same-day upon completion of **`DES-003`** and **`DES-004`** (`97/97` pure SVG, `287` `.svg` files, `0` `.webp`, `7,189,390 B` / `7.189 MB`; all `13` temporary `RepDB` WebPs retired), **`OD-02` approved** (`RES-001` `OC-01`–`OC-06` locked: `8` programs / `20` MVP days, `R17` in `P0`, `2–3f`, `sec/m-as-reps` e1RM exclusion, starter slots unlocked), on-device SLMs & generative cloud LLMs rejected with `P1` advisor upgrade `TBD` post-`P0` (`FR-SHF-009`, `OD-04`), silent `75.0 kg` default in `P0` + skippable Bodyweight onboarding in `P1` (`FR-PRF-001`, `OD-05`), and understated low-effort neutral badge copy (`FR-DYN-004`). **`DES-003`** (Option 1A clean-room SVGs for `10` missing lifts, zero `RepDB` AI reference) and **`DES-004`** (Surgical Emerald primary-muscle highlights across all `97` SVGs) **COMPLETE (`2027-01-01`)**. **`DES-001` v2 approved with real vendored `assets/exercises/*.svg` embedded** in `03`/`04`/`05`/`06` — **ready for `ADR-001`–`004` and `00-foundation-platform`.** |
 | `1.5.0` | 2027-01-01 | Deferred `FR-SHF-007` (Additional Shuffle Apply Scopes) from `P1` to `P2` per product review (summary counts updated to `25` P0, `9` P1, `4` P2); relocated Routines card `Edit` action into the `•••` tooltip dropdown alongside `Rename` and `Delete` (leaving `Shuffle` and `Start` side-by-side); kicked off `P1` execution with `01a-exercise-detail` (`FR-LIB-004`, Simplified Exercise Detail View). |
+| `1.6.0` | 2027-01-01 | Kicked off `P1` implementation for `05b-dynamicism-freshness-trends` (`FR-DYN-003`, `FR-DYN-004`, `FR-DYN-006`, `OD-05` skippable Bodyweight onboarding defaulting to `75.0 kg`) and `03b-supersets` (`FR-RTN-003`); updated Section 9 Traceability Matrix target spec modules accordingly. |
 
 ### 1.3 Requirement ID Taxonomy
 
@@ -687,7 +688,7 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `FR-LIB-005` | `P1` | `01c-online-catalog-media` | Integration, Component |
 | `FR-RTN-001` | `P0` | `03-routine-management` | Unit, Integration, Component, E2E |
 | `FR-RTN-002` | `P0` | `03-routine-management` | Unit, Integration, Component, E2E |
-| `FR-RTN-003` | `P1` | `03-routine-management` | Unit, Property, Component |
+| `FR-RTN-003` | `P1` | `03b-supersets` | Unit, Property, Component |
 | `FR-RTN-004` | `P0` | `03-routine-management` | Integration, Component, E2E |
 | `FR-RTN-005` | `P0` | `03-routine-management` | Unit, Component |
 | `FR-SHF-001` | `P0` | `06a-manual-shuffle` | Unit, Property, Eval, E2E |
@@ -709,10 +710,10 @@ Every `FR-*` and `NFR-*` requirement defined in Sections 6 and 7 maps to a targe
 | `FR-LOG-006` | `P0` | `04-workout-logging` | Integration, Component, E2E |
 | `FR-DYN-001` | `P0` | `05-dashboard-dynamicism` | Unit, Integration, Component, E2E |
 | `FR-DYN-002` | `P0` | `05-dashboard-dynamicism` | Unit, Property, Eval |
-| `FR-DYN-003` | `P1` | `05-dashboard-dynamicism` | Unit, Property, Eval |
-| `FR-DYN-004` | `P1` | `05-dashboard-dynamicism` | Component, E2E |
+| `FR-DYN-003` | `P1` | `05b-dynamicism-freshness-trends` | Unit, Property, Eval |
+| `FR-DYN-004` | `P1` | `05b-dynamicism-freshness-trends` | Component, E2E |
 | `FR-DYN-005` | `P0` | `05-dashboard-dynamicism` | Integration, Component, E2E |
-| `FR-DYN-006` | `P1` | `05-dashboard-dynamicism` | Component |
+| `FR-DYN-006` | `P1` | `05b-dynamicism-freshness-trends` | Component |
 | `FR-DAT-001` | `P0` | `08-data-portability` | Unit, Integration, Component, E2E |
 | `FR-DAT-002` | `P0` | `08-data-portability` | Unit, Property, Integration |
 | `FR-DAT-003` | `P1` | `07-model-intelligence-layer` | Integration, Component, Static/CI |

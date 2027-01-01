@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -14,16 +14,19 @@ import { Path, Rect, Svg, SvgXml } from 'react-native-svg';
 
 import { getSvgFrameXml, resolveSvgFrameColors, useAppData } from '../data';
 import {
-  buildExerciseHistory,
-  formatExerciseHistorySet,
+  REF_BODYWEIGHT_KG,
+  buildExerciseTrendSeries,
+  computeExercisePersonalBest,
+  kgToLb,
+  roundDisplayWeight,
   type Exercise,
-  type ExerciseHistoryEntry,
-  type MediaFrame,
-  type Routine,
+  type ExerciseTrendPoint,
+  type UnitSystem,
   type WorkoutSession,
 } from '../domain';
-import { useHistoryStore, usePreferencesStore, useRoutineStore } from '../store';
+import { useHistoryStore, usePreferencesStore } from '../store';
 import { useTheme } from '../theme';
+import { ProgressTrendChart, type TrendMetricPoint } from './ProgressTrendChart';
 import { SurfaceCard } from './SurfaceCard';
 
 const FRAME_INTERVAL_MS = 900;
@@ -34,22 +37,6 @@ const SWIPE_AXIS_RATIO = 1.5;
 const MIN_STAGE_SIZE = 200;
 const MAX_STAGE_SIZE = 280;
 const STAGE_HORIZONTAL_INSET = 64;
-const THUMBNAIL_SIZE = 52;
-
-const MONTH_SHORT = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-] as const;
 
 export interface ExerciseDetailViewProps {
   readonly exerciseId: string;
@@ -73,24 +60,11 @@ interface FrameCursor {
   readonly index: number;
 }
 
-interface PlaybackState {
-  readonly key: string;
-  readonly playing: boolean;
-}
-
-function formatHistoryDate(iso: string): string {
-  const ms = Date.parse(iso);
-  if (Number.isNaN(ms)) {
-    return '—';
-  }
-  const date = new Date(ms);
-  const month = MONTH_SHORT[date.getMonth()] ?? '';
-  const day = date.getDate();
-  const currentYear = new Date().getFullYear();
-  if (date.getFullYear() === currentYear) {
-    return `${month} ${day}`;
-  }
-  return `${month} ${day}, ${date.getFullYear()}`;
+function formatDisplayWeightValue(kg: number, unitSystem: UnitSystem): string {
+  const converted = unitSystem === 'lb' ? kgToLb(kg) : kg;
+  const rounded =
+    unitSystem === 'lb' ? roundDisplayWeight(converted, 1) : roundDisplayWeight(converted, 0.1);
+  return `${rounded} ${unitSystem}`;
 }
 
 function BackChevronIcon({ color }: { readonly color: string }) {
@@ -107,23 +81,6 @@ function BackChevronIcon({ color }: { readonly color: string }) {
   );
 }
 
-function PlayIcon({ color }: { readonly color: string }) {
-  return (
-    <Svg width={14} height={14} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Path d="M7 5L19 12L7 19V5Z" fill={color} />
-    </Svg>
-  );
-}
-
-function PauseIcon({ color }: { readonly color: string }) {
-  return (
-    <Svg width={14} height={14} viewBox="0 0 24 24" fill="none" accessible={false}>
-      <Rect x={6} y={5} width={4} height={14} rx={1} fill={color} />
-      <Rect x={14} y={5} width={4} height={14} rx={1} fill={color} />
-    </Svg>
-  );
-}
-
 function DumbbellFallback({ color, size }: { readonly color: string; readonly size: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
@@ -135,76 +92,6 @@ function DumbbellFallback({ color, size }: { readonly color: string; readonly si
     </Svg>
   );
 }
-
-interface ThumbnailItemProps {
-  readonly frame: MediaFrame;
-  readonly index: number;
-  readonly total: number;
-  readonly isActive: boolean;
-  readonly silhouetteColor: string;
-  readonly muscleAccentColor: string;
-  readonly fallbackColor: string;
-  readonly onSelect: (index: number) => void;
-}
-
-const ThumbnailItem = memo(function ThumbnailItem({
-  frame,
-  index,
-  total,
-  isActive,
-  silhouetteColor,
-  muscleAccentColor,
-  fallbackColor,
-  onSelect,
-}: ThumbnailItemProps) {
-  const { theme } = useTheme();
-  const { colors, radius, borderWidth } = theme;
-
-  const themedXml = useMemo(() => {
-    const rawXml = getSvgFrameXml(frame.uri);
-    if (!rawXml) {
-      return null;
-    }
-    return resolveSvgFrameColors(rawXml, silhouetteColor, muscleAccentColor);
-  }, [frame.uri, muscleAccentColor, silhouetteColor]);
-
-  const innerSize = THUMBNAIL_SIZE - borderWidth.focus * 2 - 6;
-
-  return (
-    <Pressable
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel={`View frame ${index + 1} of ${total}`}
-      accessibilityState={{ selected: isActive }}
-      onPress={() => onSelect(index)}
-      testID={`exercise-detail-thumb-${index}`}
-      style={({ pressed }) => [
-        styles.thumbnail,
-        {
-          width: THUMBNAIL_SIZE,
-          height: THUMBNAIL_SIZE,
-          borderRadius: radius.sm,
-          backgroundColor: colors.bg.surfaceElevated,
-          borderColor: isActive ? colors.text.primary : colors.border.hairline,
-          borderWidth: isActive ? borderWidth.focus : borderWidth.hairline,
-          opacity: pressed ? 0.78 : 1,
-        },
-      ]}
-    >
-      {themedXml !== null ? (
-        <SvgXml
-          xml={themedXml}
-          width={innerSize}
-          height={innerSize}
-          color={silhouetteColor}
-          accessible={false}
-        />
-      ) : (
-        <DumbbellFallback color={fallbackColor} size={Math.round(innerSize * 0.65)} />
-      )}
-    </Pressable>
-  );
-});
 
 export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewProps) {
   const data = useAppData();
@@ -220,11 +107,12 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
   );
 
   const unitSystem = usePreferencesStore((state) => state.preferences.unitSystem);
+  const referenceBodyweightKg = usePreferencesStore(
+    (state) => state.preferences.referenceBodyweightKg ?? REF_BODYWEIGHT_KG,
+  );
   const completedSessions = useHistoryStore((state) => state.completedSessions);
-  const userRoutines = useRoutineStore((state) => state.userRoutines);
-  const routinesHydrated = useRoutineStore((state) => state.hydrated);
 
-  const [fallbackRoutines, setFallbackRoutines] = useState<readonly Routine[]>([]);
+  const [exercisesById, setExercisesById] = useState<Readonly<Record<string, Exercise>>>({});
   const [exerciseState, setExerciseState] = useState<ExerciseLoadState>({
     exerciseId,
     exercise: null,
@@ -265,28 +153,29 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
   }, []);
 
   useEffect(() => {
-    if (userRoutines.length > 0 || routinesHydrated) {
-      return undefined;
-    }
-
     let isMounted = true;
-    data.routines
-      .listUserRoutines()
-      .then((loaded) => {
-        if (isMounted) {
-          setFallbackRoutines(loaded);
+    data.exercises
+      .listAll()
+      .then((catalog) => {
+        if (!isMounted) {
+          return;
         }
+        const map: Record<string, Exercise> = {};
+        for (const item of catalog) {
+          map[item.id] = item;
+        }
+        setExercisesById(map);
       })
       .catch(() => {
         if (isMounted) {
-          setFallbackRoutines([]);
+          setExercisesById({});
         }
       });
 
     return () => {
       isMounted = false;
     };
-  }, [data.routines, routinesHydrated, userRoutines.length]);
+  }, [data.exercises]);
 
   useEffect(() => {
     if (!exerciseId) {
@@ -357,21 +246,60 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
     [exerciseId, sessionsState.exerciseId, sessionsState.sessions],
   );
 
-  const routinesById = useMemo<Readonly<Record<string, Routine>>>(() => {
-    const source = userRoutines.length > 0 || routinesHydrated ? userRoutines : fallbackRoutines;
-    const map: Record<string, Routine> = {};
-    for (const routine of source) {
-      map[routine.id] = routine;
+  const resolvedExercisesById = useMemo<Readonly<Record<string, Exercise>>>(() => {
+    if (!exercise || Object.hasOwn(exercisesById, exercise.id)) {
+      return exercisesById;
     }
-    return map;
-  }, [fallbackRoutines, routinesHydrated, userRoutines]);
+    return { ...exercisesById, [exercise.id]: exercise };
+  }, [exercise, exercisesById]);
 
-  const historyEntries = useMemo<readonly ExerciseHistoryEntry[]>(() => {
+  const e1rmPoints = useMemo<readonly TrendMetricPoint[]>(() => {
     if (!exercise) {
       return [];
     }
-    return buildExerciseHistory(exercise.id, sessions, routinesById);
-  }, [exercise, routinesById, sessions]);
+    const trendPoints = buildExerciseTrendSeries(
+      exercise.id,
+      sessions,
+      resolvedExercisesById,
+      referenceBodyweightKg,
+    );
+    return trendPoints
+      .filter(
+        (point): point is ExerciseTrendPoint & { readonly bestE1rmKg: number } =>
+          point.bestE1rmKg !== null && Number.isFinite(point.bestE1rmKg),
+      )
+      .map((point) => ({
+        id: point.sessionId,
+        performedAt: point.performedAt,
+        value: point.bestE1rmKg,
+        isShuffleTransition: point.isShuffleTransition,
+      }));
+  }, [exercise, referenceBodyweightKg, resolvedExercisesById, sessions]);
+
+  const personalBest = useMemo(() => {
+    if (!exercise) {
+      return null;
+    }
+    return computeExercisePersonalBest(
+      exercise.id,
+      sessions,
+      new Date().toISOString(),
+      exercise,
+      referenceBodyweightKg,
+    );
+  }, [exercise, referenceBodyweightKg, sessions]);
+
+  const trendMetrics = useMemo(
+    () => [
+      {
+        key: 'e1rm',
+        label: '1RM',
+        points: e1rmPoints,
+        formatValue: (value: number) => formatDisplayWeightValue(value, unitSystem),
+      },
+    ],
+    [e1rmPoints, unitSystem],
+  );
 
   const sortedFrames = useMemo(
     () => (exercise ? [...exercise.mediaFrames].sort((a, b) => a.frameIndex - b.frameIndex) : []),
@@ -385,16 +313,10 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
   );
 
   const [cursor, setCursor] = useState<FrameCursor>({ key: framesKey, index: 0 });
-  const [playbackState, setPlaybackState] = useState<PlaybackState>({
-    key: framesKey,
-    playing: true,
-  });
-
   const activeIndex = cursor.key === framesKey && frameCount > 0 ? cursor.index % frameCount : 0;
   const currentFrame = frameCount > 0 ? sortedFrames[activeIndex] : undefined;
-  const isPlaying = playbackState.key === framesKey ? playbackState.playing : true;
   const canCycle = frameCount > 1;
-  const shouldAutoCycle = isPlaying && !osReduceMotion && canCycle;
+  const shouldAutoCycle = !osReduceMotion && canCycle;
 
   useEffect(() => {
     if (!shouldAutoCycle) {
@@ -414,14 +336,13 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
     return () => {
       clearInterval(timer);
     };
-  }, [frameCount, framesKey, shouldAutoCycle]);
+  }, [activeIndex, frameCount, framesKey, shouldAutoCycle]);
 
-  const stepAndPause = useCallback(
+  const stepFrame = useCallback(
     (delta: 1 | -1) => {
       if (frameCount <= 1) {
         return;
       }
-      setPlaybackState({ key: framesKey, playing: false });
       setCursor((prev) => {
         const baseIndex = prev.key === framesKey ? prev.index : 0;
         return {
@@ -433,30 +354,12 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
     [frameCount, framesKey],
   );
 
-  const handleSelectFrame = useCallback(
-    (index: number) => {
-      if (frameCount === 0) {
-        return;
-      }
-      setPlaybackState({ key: framesKey, playing: false });
-      setCursor({ key: framesKey, index: index % frameCount });
-    },
-    [frameCount, framesKey],
-  );
-
-  const handleTogglePlay = useCallback(() => {
-    setPlaybackState((prev) => {
-      const currentlyPlaying = prev.key === framesKey ? prev.playing : true;
-      return { key: framesKey, playing: !currentlyPlaying };
-    });
-  }, [framesKey]);
-
-  const stepAndPauseRef = useRef(stepAndPause);
+  const stepFrameRef = useRef(stepFrame);
   const frameCountRef = useRef(frameCount);
   useEffect(() => {
-    stepAndPauseRef.current = stepAndPause;
+    stepFrameRef.current = stepFrame;
     frameCountRef.current = frameCount;
-  }, [frameCount, stepAndPause]);
+  }, [frameCount, stepFrame]);
 
   const panResponder = useMemo(
     () =>
@@ -472,7 +375,7 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
             Math.abs(gesture.dx) > SWIPE_MIN_DISTANCE_PX &&
             Math.abs(gesture.dx) > Math.abs(gesture.dy) * SWIPE_AXIS_RATIO
           ) {
-            stepAndPauseRef.current(gesture.dx < 0 ? 1 : -1);
+            stepFrameRef.current(gesture.dx < 0 ? 1 : -1);
           }
         },
       }),
@@ -571,7 +474,6 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
     );
   }
 
-  const loggingUnit = exercise.equivalenceFactors.loggingUnit;
   const stageA11yLabel =
     activeThemedXml === null
       ? `${exercise.name}, illustration unavailable`
@@ -609,7 +511,7 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
         </Text>
       </View>
 
-      <SurfaceCard testID="exercise-detail-media-card" style={{ gap: spacing.md }}>
+      <SurfaceCard testID="exercise-detail-media-card" style={styles.mediaCard}>
         <View
           {...panResponder.panHandlers}
           style={[
@@ -630,7 +532,7 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
               accessibilityRole="button"
               accessibilityLabel={stageA11yLabel}
               accessibilityHint="Tap or swipe to step through movement frames"
-              onPress={() => stepAndPause(1)}
+              onPress={() => stepFrame(1)}
               style={styles.stagePressable}
               testID="exercise-detail-stage"
             >
@@ -668,84 +570,15 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
             </View>
           )}
         </View>
-
-        {canCycle ? (
-          <>
-            <View style={[styles.controlsRow, { gap: spacing.md }]}>
-              <Text
-                maxFontSizeMultiplier={maxFontScale}
-                testID="exercise-detail-frame-counter"
-                style={{
-                  color: colors.text.muted,
-                  fontSize: typography.scale.microLabel.fontSize,
-                  fontWeight: typography.scale.microLabel.fontWeight,
-                  lineHeight: typography.scale.microLabel.lineHeight,
-                  letterSpacing: typography.scale.microLabel.letterSpacing,
-                  textTransform: typography.scale.microLabel.textTransform,
-                  fontVariant: ['tabular-nums'],
-                }}
-              >
-                {`FRAME ${activeIndex + 1} / ${frameCount}`}
-              </Text>
-
-              <Pressable
-                accessible
-                accessibilityRole="button"
-                accessibilityLabel={isPlaying ? 'Pause frame playback' : 'Play frame playback'}
-                onPress={handleTogglePlay}
-                testID="exercise-detail-play-toggle"
-                style={({ pressed }) => [
-                  styles.playToggle,
-                  {
-                    minHeight: touchTargetSize,
-                    minWidth: touchTargetSize,
-                    paddingHorizontal: spacing.md,
-                    gap: spacing.xs,
-                    backgroundColor: colors.bg.surfaceElevated,
-                    borderColor: colors.border.strong,
-                    borderWidth: borderWidth.hairline,
-                    borderRadius: radius.pill,
-                    opacity: pressed ? 0.78 : 1,
-                  },
-                ]}
-              >
-                {isPlaying ? (
-                  <PauseIcon color={colors.text.primary} />
-                ) : (
-                  <PlayIcon color={colors.text.primary} />
-                )}
-                <Text
-                  maxFontSizeMultiplier={maxFontScale}
-                  style={{
-                    color: colors.text.primary,
-                    fontSize: typography.scale.body.fontSize,
-                    fontWeight: typography.scale.body.fontWeight,
-                    lineHeight: typography.scale.body.lineHeight,
-                  }}
-                >
-                  {isPlaying ? 'Pause' : 'Play'}
-                </Text>
-              </Pressable>
-            </View>
-
-            <View style={[styles.thumbnailStrip, { gap: spacing.sm }]}>
-              {sortedFrames.map((frame, idx) => (
-                <ThumbnailItem
-                  key={`${frame.frameIndex}:${frame.uri}`}
-                  frame={frame}
-                  index={idx}
-                  total={frameCount}
-                  isActive={idx === activeIndex}
-                  silhouetteColor={silhouetteColor}
-                  muscleAccentColor={muscleAccentColor}
-                  fallbackColor={colors.icon.muted}
-                  onSelect={handleSelectFrame}
-                />
-              ))}
-            </View>
-          </>
-        ) : null}
       </SurfaceCard>
+
+      {!sessionsLoading && e1rmPoints.length >= 1 ? (
+        <ProgressTrendChart
+          testID="exercise-detail-1rm-chart"
+          title="1RM OVER TIME"
+          metrics={trendMetrics}
+        />
+      ) : null}
 
       <View style={{ gap: spacing.sm }} testID="exercise-detail-history-section">
         <Text
@@ -759,14 +592,14 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
             textTransform: typography.scale.microLabel.textTransform,
           }}
         >
-          PERSONAL HISTORY
+          PERSONAL BEST
         </Text>
 
         {sessionsLoading ? (
           <View style={[styles.centeredState, { paddingVertical: spacing.lg }]}>
             <ActivityIndicator color={colors.text.primary} />
           </View>
-        ) : historyEntries.length === 0 ? (
+        ) : personalBest === null ? (
           <SurfaceCard testID="exercise-detail-empty-history" style={styles.emptyCard}>
             <Text
               maxFontSizeMultiplier={maxFontScale}
@@ -782,84 +615,84 @@ export function ExerciseDetailView({ exerciseId, onBack }: ExerciseDetailViewPro
             </Text>
           </SurfaceCard>
         ) : (
-          <View style={{ gap: spacing.sm }}>
-            {historyEntries.map((entry, index) => (
-              <SurfaceCard
-                key={entry.sessionId}
-                testID={`exercise-history-session-${index}`}
-                style={{ gap: spacing.sm }}
-              >
-                <View style={[styles.sessionHeader, { gap: spacing.sm }]}>
-                  <Text
-                    maxFontSizeMultiplier={maxFontScale}
-                    style={{
-                      color: colors.text.primary,
-                      fontSize: typography.scale.cardTitle.fontSize,
-                      fontWeight: typography.scale.cardTitle.fontWeight,
-                      lineHeight: typography.scale.cardTitle.lineHeight,
-                      letterSpacing: typography.scale.cardTitle.letterSpacing,
-                    }}
-                  >
-                    {formatHistoryDate(entry.performedAt)}
-                  </Text>
-                  <Text
-                    maxFontSizeMultiplier={maxFontScale}
-                    style={{
-                      color: colors.text.muted,
-                      fontSize: typography.scale.body.fontSize,
-                      fontWeight: typography.scale.body.fontWeight,
-                      lineHeight: typography.scale.body.lineHeight,
-                      flexShrink: 1,
-                    }}
-                  >
-                    {entry.routineName ?? 'Workout'}
-                  </Text>
-                </View>
-
-                <View
+          <SurfaceCard testID="exercise-detail-pr-card">
+            <View style={styles.prRow}>
+              <View style={[styles.prColumn, { gap: spacing.xs, paddingRight: spacing.md }]}>
+                <Text
+                  maxFontSizeMultiplier={maxFontScale}
                   style={{
-                    height: borderWidth.hairline,
-                    backgroundColor: colors.border.hairline,
+                    color: colors.text.muted,
+                    fontSize: typography.scale.microLabel.fontSize,
+                    fontWeight: typography.scale.microLabel.fontWeight,
+                    lineHeight: typography.scale.microLabel.lineHeight,
+                    letterSpacing: typography.scale.microLabel.letterSpacing,
+                    textTransform: typography.scale.microLabel.textTransform,
                   }}
-                />
+                >
+                  EST. 1RM
+                </Text>
+                <Text
+                  maxFontSizeMultiplier={maxFontScale}
+                  testID="exercise-detail-pr-1rm"
+                  style={{
+                    color: colors.text.primary,
+                    fontSize: typography.scale.screenTitle.fontSize,
+                    fontWeight: typography.scale.screenTitle.fontWeight,
+                    lineHeight: typography.scale.screenTitle.lineHeight,
+                    letterSpacing: typography.scale.screenTitle.letterSpacing,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {formatDisplayWeightValue(personalBest.bestE1rmKg, unitSystem)}
+                </Text>
+                <Text
+                  maxFontSizeMultiplier={maxFontScale}
+                  style={[styles.prCaption, { color: colors.text.muted }]}
+                >
+                  {personalBest.isBodyweightOnly
+                    ? `from BW × ${personalBest.sourceReps}`
+                    : `from ${formatDisplayWeightValue(personalBest.sourceWeightKg, unitSystem)} × ${personalBest.sourceReps}`}
+                </Text>
+              </View>
 
-                <View style={{ gap: spacing.xs }}>
-                  {entry.sets.map((set, setIdx) => (
-                    <View
-                      key={set.id}
-                      testID={`exercise-history-session-${index}-set-${setIdx}`}
-                      style={[styles.setRow, { gap: spacing.sm, paddingVertical: spacing.xs }]}
-                    >
-                      <Text
-                        maxFontSizeMultiplier={maxFontScale}
-                        style={{
-                          color: colors.text.muted,
-                          fontSize: typography.scale.body.fontSize,
-                          fontWeight: typography.scale.body.fontWeight,
-                          lineHeight: typography.scale.body.lineHeight,
-                          fontVariant: ['tabular-nums'],
-                        }}
-                      >
-                        {`Set ${set.displayIndex}`}
-                      </Text>
-                      <Text
-                        maxFontSizeMultiplier={maxFontScale}
-                        style={{
-                          color: colors.text.primary,
-                          fontSize: typography.scale.tableValue.fontSize,
-                          fontWeight: typography.scale.tableValue.fontWeight,
-                          lineHeight: typography.scale.tableValue.lineHeight,
-                          fontVariant: ['tabular-nums'],
-                        }}
-                      >
-                        {formatExerciseHistorySet(set, unitSystem, loggingUnit)}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-              </SurfaceCard>
-            ))}
-          </View>
+              <View
+                style={{
+                  width: borderWidth.hairline,
+                  backgroundColor: colors.border.hairline,
+                }}
+              />
+
+              <View style={[styles.prColumn, { gap: spacing.xs, paddingLeft: spacing.md }]}>
+                <Text
+                  maxFontSizeMultiplier={maxFontScale}
+                  style={{
+                    color: colors.text.muted,
+                    fontSize: typography.scale.microLabel.fontSize,
+                    fontWeight: typography.scale.microLabel.fontWeight,
+                    lineHeight: typography.scale.microLabel.lineHeight,
+                    letterSpacing: typography.scale.microLabel.letterSpacing,
+                    textTransform: typography.scale.microLabel.textTransform,
+                  }}
+                >
+                  DAYS SINCE
+                </Text>
+                <Text
+                  maxFontSizeMultiplier={maxFontScale}
+                  testID="exercise-detail-pr-days"
+                  style={{
+                    color: colors.text.primary,
+                    fontSize: typography.scale.screenTitle.fontSize,
+                    fontWeight: typography.scale.screenTitle.fontWeight,
+                    lineHeight: typography.scale.screenTitle.lineHeight,
+                    letterSpacing: typography.scale.screenTitle.letterSpacing,
+                    fontVariant: ['tabular-nums'],
+                  }}
+                >
+                  {`${personalBest.daysSince} ${personalBest.daysSince === 1 ? 'day' : 'days'}`}
+                </Text>
+              </View>
+            </View>
+          </SurfaceCard>
         )}
       </View>
     </ScrollView>
@@ -891,6 +724,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  mediaCard: {
+    alignItems: 'center',
+  },
   stage: {
     alignSelf: 'center',
     aspectRatio: 1,
@@ -903,38 +739,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  controlsRow: {
+  prRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
+    alignItems: 'stretch',
   },
-  playToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+  prColumn: {
+    flex: 1,
+    minWidth: 0,
   },
-  thumbnailStrip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-  },
-  thumbnail: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  sessionHeader: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-  },
-  setRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
+  prCaption: {
+    fontSize: 13,
+    fontWeight: '500',
+    fontVariant: ['tabular-nums'],
   },
 });

@@ -4,6 +4,7 @@ import { Text, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
+import { useActiveWorkoutStore } from '../../src/store';
 import { useTheme } from '../../src/theme';
 
 const ICON_SIZE = 22;
@@ -211,7 +212,10 @@ export default function TabsLayout() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { colors, spacing, borderWidth, typography, accessibility } = theme;
-  const bottomInset = Math.max(insets.bottom, spacing.sm);
+  const hasActiveWorkout = useActiveWorkoutStore(
+    (state) => state.activeSession?.status === 'in_progress',
+  );
+  const bottomInset = hasActiveWorkout ? spacing.xs : Math.max(insets.bottom, spacing.sm);
 
   const resolveIconColor = (color: ColorValue, focused: boolean): string =>
     typeof color === 'string' ? color : focused ? colors.text.primary : colors.text.muted;

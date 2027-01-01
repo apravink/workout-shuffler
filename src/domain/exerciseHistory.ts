@@ -1,8 +1,21 @@
 // Pure-TS exercise personal history builder and display formatter (FR-LIB-004).
 // Zero React, Expo, Node I/O, or non-deterministic globals (NFR-PLAT-002).
 
-import type { LoggingUnit, Routine, SetSide, UnitSystem, WorkoutSession } from './types';
+import { computeEffectiveMassKg } from './dynamicism/equivalence';
+import { estimateDynamicismE1rm } from './e1rm';
+import type { Exercise, LoggingUnit, Routine, SetSide, UnitSystem, WorkoutSession } from './types';
 import { kgToGrams, kgToLb, roundDisplayWeight } from './units';
+
+const MS_PER_DAY = 86_400_000;
+
+export interface ExercisePersonalBest {
+  readonly bestE1rmKg: number;
+  readonly sourceWeightKg: number;
+  readonly sourceReps: number;
+  readonly achievedAt: string;
+  readonly daysSince: number;
+  readonly isBodyweightOnly: boolean;
+}
 
 export interface ExerciseHistorySet {
   readonly id: string;
@@ -140,4 +153,104 @@ export function formatExerciseHistorySet(
   }
 
   return set.rpe !== undefined ? `${base} · RPE ${set.rpe}` : base;
+}
+
+/**
+ * Computes the single all-time Personal Best Epley e1RM for `exerciseId` from completed
+ * sets across completed sessions. Returns `null` for non-rep exercises or when no
+ * positive e1RM set exists.
+ */
+export function computeExercisePersonalBest(
+  exerciseId: string,
+  sessions: readonly WorkoutSession[],
+  nowIso: string,
+  exercise?: Exercise,
+  bodyweightKg?: number,
+): ExercisePersonalBest | null {
+  const loggingUnit = exercise?.equivalenceFactors.loggingUnit;
+  if (loggingUnit === 'seconds' || loggingUnit === 'meters') {
+    return null;
+  }
+
+  let best: Omit<ExercisePersonalBest, 'daysSince'> | null = null;
+
+  for (const session of sessions) {
+    if (session.status !== 'completed') {
+      continue;
+    }
+
+    const performedAt = session.completedAt ?? session.startedAt;
+
+    for (const block of session.exercises) {
+      if (block.exerciseId !== exerciseId) {
+        continue;
+      }
+
+      for (const set of block.sets) {
+        if (set.completed !== true || !Number.isFinite(set.reps) || set.reps < 1) {
+          continue;
+        }
+
+        const isBodyweightOnly = !Number.isFinite(set.weightKg) || set.weightKg <= 0;
+        const rawEffectiveWeightKg = isBodyweightOnly
+          ? exercise
+            ? computeEffectiveMassKg(exercise, set, bodyweightKg)
+            : 0
+          : set.weightKg;
+        const isUnilateralSingleSide =
+          exercise?.laterality === 'unilateral' && (set.side ?? 'both') !== 'both';
+        const effectiveWeightKg = isUnilateralSingleSide
+          ? rawEffectiveWeightKg * 2
+          : rawEffectiveWeightKg;
+        const e1rmKg =
+          effectiveWeightKg > 0
+            ? estimateDynamicismE1rm(effectiveWeightKg, set.reps, 'reps')
+            : null;
+
+        if (e1rmKg === null || !Number.isFinite(e1rmKg) || e1rmKg <= 0) {
+          continue;
+        }
+
+        const sourceWeightKg = isBodyweightOnly ? 0 : set.weightKg;
+
+        const isBetter =
+          best === null ||
+          e1rmKg > best.bestE1rmKg ||
+          (e1rmKg === best.bestE1rmKg && sourceWeightKg > best.sourceWeightKg) ||
+          (e1rmKg === best.bestE1rmKg &&
+            sourceWeightKg === best.sourceWeightKg &&
+            set.reps > best.sourceReps) ||
+          (e1rmKg === best.bestE1rmKg &&
+            sourceWeightKg === best.sourceWeightKg &&
+            set.reps === best.sourceReps &&
+            compareUtf16Desc(performedAt, best.achievedAt) < 0);
+
+        if (isBetter) {
+          best = {
+            bestE1rmKg: e1rmKg,
+            sourceWeightKg,
+            sourceReps: set.reps,
+            achievedAt: performedAt,
+            isBodyweightOnly,
+          };
+        }
+      }
+    }
+  }
+
+  if (best === null) {
+    return null;
+  }
+
+  const nowMs = Date.parse(nowIso);
+  const achievedMs = Date.parse(best.achievedAt);
+  const daysSince =
+    Number.isFinite(nowMs) && Number.isFinite(achievedMs)
+      ? Math.max(0, Math.floor((nowMs - achievedMs) / MS_PER_DAY))
+      : 0;
+
+  return {
+    ...best,
+    daysSince,
+  };
 }

@@ -18,10 +18,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useAppData } from '../../src/data';
-import { formatRelativeDaysAgo, type Routine, type WorkoutSession } from '../../src/domain';
-import { useHistoryStore, useRoutineStore } from '../../src/store';
+import {
+  computeRoutineFreshnessSummary,
+  formatRelativeDaysAgo,
+  type Exercise,
+  type Routine,
+  type RoutineFreshnessSummary,
+  type WorkoutSession,
+} from '../../src/domain';
+import { useHistoryStore, usePreferencesStore, useRoutineStore } from '../../src/store';
 import { getDynamicismColor, useTheme } from '../../src/theme';
 import {
+  LowDynamicismBadge,
   PrimaryButton,
   ScreenHeader,
   SecondaryButton,
@@ -247,6 +255,10 @@ export default function RoutinesScreen() {
   const { colors, typography, spacing, radius, borderWidth, accessibility } = theme;
   const maxFontScale = accessibility.maxFontScaleSupport;
 
+  const referenceBodyweightKg = usePreferencesStore(
+    (state) => state.preferences.referenceBodyweightKg,
+  );
+
   const userRoutines = useRoutineStore((state) => state.userRoutines);
   const hydrated = useRoutineStore((state) => state.hydrated);
   const repo = useRoutineStore((state) => state.repo);
@@ -277,9 +289,7 @@ export default function RoutinesScreen() {
     }, []),
   );
 
-  const [musclesByExerciseId, setMusclesByExerciseId] = useState<
-    Readonly<Record<string, readonly string[]>>
-  >({});
+  const [exercisesById, setExercisesById] = useState<Readonly<Record<string, Exercise>>>({});
 
   useEffect(() => {
     if (!hydrated || repo !== data.routines) {
@@ -297,6 +307,28 @@ export default function RoutinesScreen() {
     () => buildRoutineHistoryMetaById(completedSessions),
     [completedSessions],
   );
+
+  const musclesByExerciseId = useMemo<Readonly<Record<string, readonly string[]>>>(() => {
+    const nextMap: Record<string, readonly string[]> = {};
+    for (const [id, exercise] of Object.entries(exercisesById)) {
+      nextMap[id] = exercise.primaryMuscles;
+    }
+    return nextMap;
+  }, [exercisesById]);
+
+  const freshnessByRoutineId = useMemo<Readonly<Record<string, RoutineFreshnessSummary>>>(() => {
+    const nextMap: Record<string, RoutineFreshnessSummary> = {};
+    for (const routine of userRoutines) {
+      nextMap[routine.id] = computeRoutineFreshnessSummary(
+        routine,
+        completedSessions,
+        exercisesById,
+        nowIso,
+        referenceBodyweightKg,
+      );
+    }
+    return nextMap;
+  }, [completedSessions, exercisesById, nowIso, referenceBodyweightKg, userRoutines]);
 
   const dropdownPosition = useMemo(() => {
     if (dropdownAnchor === null) {
@@ -333,34 +365,27 @@ export default function RoutinesScreen() {
   }, [dropdownAnchor, spacing.layout.screenGutter, windowHeight, windowWidth]);
 
   useEffect(() => {
-    const uniqueIds = Array.from(
-      new Set(userRoutines.flatMap((routine) => routine.items.map((item) => item.exerciseId))),
-    );
-    if (uniqueIds.length === 0) {
-      return;
-    }
-
     let active = true;
     void data.exercises
-      .getManyByIds(uniqueIds)
+      .listAll()
       .then((exercises) => {
         if (!active) {
           return;
         }
-        const nextMap: Record<string, readonly string[]> = {};
+        const nextMap: Record<string, Exercise> = {};
         for (const exercise of exercises) {
-          nextMap[exercise.id] = exercise.primaryMuscles;
+          nextMap[exercise.id] = exercise;
         }
-        setMusclesByExerciseId(nextMap);
+        setExercisesById(nextMap);
       })
       .catch(() => {
-        // Muscle summary is decorative metadata; silently omit if lookup fails.
+        // Muscle summary and freshness signals gracefully fall back if catalog lookup fails.
       });
 
     return () => {
       active = false;
     };
-  }, [data.exercises, userRoutines]);
+  }, [data.exercises]);
 
   const handleNewRoutine = () => {
     router.push('/routines/new' as Href);
@@ -605,6 +630,9 @@ export default function RoutinesScreen() {
                 dynamicismScore === null
                   ? `Dynamicism score unavailable for ${routine.name}`
                   : `Dynamicism score ${dynamicismLabel} for ${routine.name}`;
+              const freshness = Object.hasOwn(freshnessByRoutineId, routine.id)
+                ? freshnessByRoutineId[routine.id]
+                : null;
 
               return (
                 <SurfaceCard
@@ -719,6 +747,14 @@ export default function RoutinesScreen() {
                       </View>
                     </View>
                   </View>
+
+                  {freshness?.freshnessBand === 'low' && freshness.lowBandReason !== null ? (
+                    <LowDynamicismBadge
+                      reason={freshness.lowBandReason}
+                      onPress={() => handleOpenShuffle(routine.id)}
+                      testID={`routine-low-dynamicism-badge-${routine.id}`}
+                    />
+                  ) : null}
 
                   <View style={[styles.actionsRow, { gap: spacing.sm }]}>
                     <ShuffleButton

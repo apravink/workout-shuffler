@@ -19,6 +19,7 @@ import { useAppData } from '../../src/data';
 import {
   REF_BODYWEIGHT_KG,
   computeSessionTotalVolumeKg,
+  getSupersetGroupLabels,
   kgToGrams,
   kgToLb,
   lbToKg,
@@ -445,6 +446,7 @@ interface SessionExerciseCardProps {
   readonly sessionExercise: SessionExercise;
   readonly exerciseIndex: number;
   readonly exercise: Exercise | undefined;
+  readonly supersetLabel?: string;
   readonly unitSystem: UnitSystem;
   readonly weightDrafts: Readonly<Record<string, string>>;
   readonly repsDrafts: Readonly<Record<string, string>>;
@@ -462,6 +464,7 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
   sessionExercise,
   exerciseIndex,
   exercise,
+  supersetLabel,
   unitSystem,
   weightDrafts,
   repsDrafts,
@@ -485,6 +488,36 @@ const SessionExerciseCard = memo(function SessionExerciseCard({
 
   return (
     <SurfaceCard style={{ gap: spacing.md }} testID={`history-exercise-card-${exerciseIndex}`}>
+      {supersetLabel ? (
+        <View
+          style={[
+            styles.supersetBadge,
+            {
+              backgroundColor: colors.bg.surfaceElevated,
+              borderColor: colors.border.strong,
+              borderWidth: borderWidth.hairline,
+              borderRadius: radius.pill,
+              paddingHorizontal: spacing.sm,
+              paddingVertical: 2,
+            },
+          ]}
+          testID={`history-superset-badge-${exerciseIndex}`}
+        >
+          <Text
+            maxFontSizeMultiplier={maxFontScale}
+            style={{
+              color: colors.text.secondary,
+              fontSize: typography.scale.microLabel.fontSize,
+              fontWeight: typography.scale.microLabel.fontWeight,
+              lineHeight: typography.scale.microLabel.lineHeight,
+              letterSpacing: typography.scale.microLabel.letterSpacing,
+              textTransform: typography.scale.microLabel.textTransform,
+            }}
+          >
+            {supersetLabel}
+          </Text>
+        </View>
+      ) : null}
       <Pressable
         accessible
         accessibilityRole="button"
@@ -842,6 +875,11 @@ export default function HistorySessionDetailScreen() {
       bodyweightKg,
     );
   }, [bodyweightKg, draftExercises, exercisesById, isDirty, session]);
+
+  const supersetLabels = useMemo(
+    () => (draftExercises ? getSupersetGroupLabels(draftExercises) : {}),
+    [draftExercises],
+  );
 
   const handleChangeWeight = useCallback(
     (sessionExerciseId: string, setId: string, text: string) => {
@@ -1548,26 +1586,54 @@ export default function HistorySessionDetailScreen() {
             </SurfaceCard>
           ) : null}
 
-          <View style={{ gap: spacing.layout.sectionGap }} testID="history-detail-exercises">
-            {draftExercises.map((sessionExercise, idx) => (
-              <SessionExerciseCard
-                key={sessionExercise.id}
-                exercise={exercisesById[sessionExercise.exerciseId]}
-                exerciseIndex={idx}
-                invalidRepsIds={invalidRepsIds}
-                invalidWeightIds={invalidWeightIds}
-                onAddSet={handleAddSet}
-                onChangeReps={handleChangeReps}
-                onChangeWeight={handleChangeWeight}
-                onOpenExerciseDetail={handleOpenExerciseDetail}
-                onRemoveSet={handleRemoveSet}
-                onToggleCompleted={handleToggleCompleted}
-                repsDrafts={repsDrafts}
-                sessionExercise={sessionExercise}
-                unitSystem={unitSystem}
-                weightDrafts={weightDrafts}
-              />
-            ))}
+          <View testID="history-detail-exercises">
+            {draftExercises.map((sessionExercise, idx) => {
+              const prevExercise = idx > 0 ? draftExercises[idx - 1] : undefined;
+              const isConnectedToPrev = Boolean(
+                sessionExercise.supersetGroupId &&
+                prevExercise?.supersetGroupId &&
+                sessionExercise.supersetGroupId === prevExercise.supersetGroupId,
+              );
+              const supersetLabel = sessionExercise.supersetGroupId
+                ? supersetLabels[sessionExercise.supersetGroupId]
+                : undefined;
+
+              return (
+                <React.Fragment key={sessionExercise.id}>
+                  {idx > 0 ? (
+                    isConnectedToPrev ? (
+                      <View style={styles.supersetConnectorWrap} accessible={false}>
+                        <View
+                          style={[
+                            styles.supersetConnectorBar,
+                            { backgroundColor: colors.border.strong, height: 12 },
+                          ]}
+                        />
+                      </View>
+                    ) : (
+                      <View style={{ height: spacing.layout.sectionGap }} />
+                    )
+                  ) : null}
+                  <SessionExerciseCard
+                    exercise={exercisesById[sessionExercise.exerciseId]}
+                    exerciseIndex={idx}
+                    invalidRepsIds={invalidRepsIds}
+                    invalidWeightIds={invalidWeightIds}
+                    onAddSet={handleAddSet}
+                    onChangeReps={handleChangeReps}
+                    onChangeWeight={handleChangeWeight}
+                    onOpenExerciseDetail={handleOpenExerciseDetail}
+                    onRemoveSet={handleRemoveSet}
+                    onToggleCompleted={handleToggleCompleted}
+                    repsDrafts={repsDrafts}
+                    sessionExercise={sessionExercise}
+                    supersetLabel={supersetLabel}
+                    unitSystem={unitSystem}
+                    weightDrafts={weightDrafts}
+                  />
+                </React.Fragment>
+              );
+            })}
           </View>
         </ScrollView>
 
@@ -1715,6 +1781,15 @@ const styles = StyleSheet.create({
   exerciseHeader: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  supersetBadge: {
+    alignSelf: 'flex-start',
+  },
+  supersetConnectorWrap: {
+    alignItems: 'center',
+  },
+  supersetConnectorBar: {
+    width: 2,
   },
   tableHeaderRow: {
     flexDirection: 'row',

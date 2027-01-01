@@ -725,6 +725,186 @@
         }
       ],
       "checkMultiShuffle": false
+    },
+    {
+      "id": "SHF-P1-001",
+      "category": "p1_superset_break",
+      "description": "Breaking an existing unlocked superset (ss-orig) cleanly with no orphan 1-slot superset remaining",
+      "customRoutine": {
+        "id": "eval-p1-ss-break",
+        "name": "Superset Break Check",
+        "description": "Routine with an unlocked 2-slot superset pair.",
+        "items": [
+          {
+            "slotId": "ss-break-0",
+            "exerciseId": "barbell_bench_press",
+            "orderIndex": 0,
+            "targetSets": 4,
+            "repRangeMin": 6,
+            "repRangeMax": 10,
+            "restSeconds": 15,
+            "supersetGroupId": "ss-orig",
+            "isLockedByDefault": false,
+            "notes": ""
+          },
+          {
+            "slotId": "ss-break-1",
+            "exerciseId": "barbell_bent_over_row",
+            "orderIndex": 1,
+            "targetSets": 4,
+            "repRangeMin": 6,
+            "repRangeMax": 10,
+            "restSeconds": 120,
+            "supersetGroupId": "ss-orig",
+            "isLockedByDefault": false,
+            "notes": ""
+          },
+          {
+            "slotId": "ss-break-2",
+            "exerciseId": "barbell_back_squat",
+            "orderIndex": 2,
+            "targetSets": 3,
+            "repRangeMin": 6,
+            "repRangeMax": 10,
+            "restSeconds": 120,
+            "isLockedByDefault": false,
+            "notes": ""
+          },
+          {
+            "slotId": "ss-break-3",
+            "exerciseId": "overhead_press",
+            "orderIndex": 3,
+            "targetSets": 3,
+            "repRangeMin": 8,
+            "repRangeMax": 12,
+            "restSeconds": 90,
+            "isLockedByDefault": false,
+            "notes": ""
+          }
+        ],
+        "createdAt": "2027-01-01T00:00:00.000Z",
+        "updatedAt": "2027-01-01T00:00:00.000Z"
+      },
+      "intensity": "balanced",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-p1-001:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "barbell_bent_over_row",
+            "barbell_back_squat",
+            "overhead_press"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false,
+      "expectSupersetBreak": true
+    },
+    {
+      "id": "SHF-P1-002",
+      "category": "p1_superset_swap",
+      "description": "Adventurous intensity produces a valid superset_swap with ::ss companion sharing supersetGroupId and |estimatedEffortDeltaPct| <= 15",
+      "templateId": "tpl-r08-push",
+      "intensity": "adventurous",
+      "lockedSlotIds": ["tpl-r08-push-0"],
+      "seed": "eval:shf-p1-002:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "incline_db_bench",
+            "db_shoulder_press",
+            "cable_fly",
+            "db_lateral_raise",
+            "tricep_rope_pushdown"
+          ]
+        },
+        {
+          "daysAgo": 5,
+          "exerciseIds": [
+            "barbell_bench_press",
+            "incline_db_bench",
+            "db_shoulder_press",
+            "cable_fly",
+            "db_lateral_raise",
+            "tricep_rope_pushdown"
+          ]
+        }
+      ],
+      "checkMultiShuffle": false,
+      "expectSupersetSwap": true
+    },
+    {
+      "id": "SHF-P1-003",
+      "category": "p1_dynamicism_priority",
+      "description": "dynamicismSignals prioritizes stagnant (1.40) barbell_curl over fresh (0.70) goblet_squat under conservative intensity",
+      "templateId": "tpl-r06-a",
+      "intensity": "conservative",
+      "lockedSlotIds": [],
+      "seed": "eval:shf-p1-003:v1",
+      "recentSessions": [
+        {
+          "daysAgo": 2,
+          "exerciseIds": [
+            "goblet_squat",
+            "db_bench_press",
+            "seated_cable_row",
+            "db_romanian_deadlift",
+            "db_lateral_raise",
+            "barbell_curl"
+          ]
+        }
+      ],
+      "dynamicismSignals": [
+        {
+          "id": "sig-fresh-goblet-squat",
+          "scope": "exercise",
+          "targetId": "goblet_squat",
+          "score": 88,
+          "scoreBps": 8800,
+          "freshnessBand": "high",
+          "lowBandReason": null,
+          "sessionsSinceLastShuffle": 2,
+          "computedAt": "2027-01-01T10:00:00.000Z",
+          "breakdown": {
+            "effortScore": 80,
+            "effortRatio": 1,
+            "effortEquivalentVolumeKg": 1000,
+            "baselineEquivalentVolumeKg": 1000,
+            "isColdStartBaseline": false,
+            "coldStartTier": 3,
+            "swapPriorityWeight": 0.7
+          }
+        },
+        {
+          "id": "sig-stagnant-barbell-curl",
+          "scope": "exercise",
+          "targetId": "barbell_curl",
+          "score": 48,
+          "scoreBps": 4800,
+          "freshnessBand": "low",
+          "lowBandReason": "stagnation",
+          "sessionsSinceLastShuffle": 24,
+          "computedAt": "2027-01-01T10:00:00.000Z",
+          "breakdown": {
+            "effortScore": 80,
+            "effortRatio": 1,
+            "effortEquivalentVolumeKg": 500,
+            "baselineEquivalentVolumeKg": 500,
+            "isColdStartBaseline": false,
+            "coldStartTier": 3,
+            "swapPriorityWeight": 1.4
+          }
+        }
+      ],
+      "checkMultiShuffle": false,
+      "expectStagnantSwapped": {
+        "stagnantExerciseId": "barbell_curl",
+        "freshExerciseId": "goblet_squat"
+      }
     }
   ]
 }

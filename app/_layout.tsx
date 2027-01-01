@@ -1,11 +1,13 @@
 import { Stack, useRootNavigationState, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { DataProvider, useAppData } from '../src/data';
-import { usePreferencesStore } from '../src/store';
+import { useActiveWorkoutStore, usePreferencesStore } from '../src/store';
 import { ThemeProvider, useTheme } from '../src/theme';
+import { GlobalActiveWorkoutBar } from '../src/ui';
 
 function RootNavigator({
   hydrated,
@@ -30,27 +32,31 @@ function RootNavigator({
   }, [hydrated, onboardingCompleted, rootNavigationState?.key, router, segments]);
 
   return (
-    <>
+    <View style={{ flex: 1, backgroundColor: theme.colors.bg.canvas }}>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: theme.colors.bg.canvas },
-        }}
-      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="onboarding"
-          options={{ headerShown: false, gestureEnabled: onboardingCompleted }}
-        />
-      </Stack>
-    </>
+      <View style={{ flex: 1 }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: theme.colors.bg.canvas },
+          }}
+        >
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="onboarding"
+            options={{ headerShown: false, gestureEnabled: onboardingCompleted }}
+          />
+        </Stack>
+      </View>
+      <GlobalActiveWorkoutBar />
+    </View>
   );
 }
 
 function PreferencesBootstrapper() {
   const data = useAppData();
   const hydrate = usePreferencesStore((state) => state.hydrate);
+  const hydrateActiveSession = useActiveWorkoutStore((state) => state.hydrateActiveSession);
   const hydrated = usePreferencesStore((state) => state.hydrated);
   const preferences = usePreferencesStore((state) => state.preferences);
   const setThemeMode = usePreferencesStore((state) => state.setThemeMode);
@@ -58,6 +64,10 @@ function PreferencesBootstrapper() {
   useEffect(() => {
     void hydrate(data.preferences);
   }, [data.preferences, hydrate]);
+
+  useEffect(() => {
+    void hydrateActiveSession(data.sessions, data.dynamicism);
+  }, [data.dynamicism, data.sessions, hydrateActiveSession]);
 
   return (
     <ThemeProvider

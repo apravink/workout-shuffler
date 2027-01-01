@@ -7,6 +7,7 @@ import {
   buildSlotAllowlists,
   computeAverageDynamicism,
   computeEffectiveMassKg,
+  computeFreshnessAdjustment,
   computeIntensityFactor,
   computeKappa,
   computePlannedMuscleSets,
@@ -16,16 +17,23 @@ import {
   dynamicismRepMultiplier,
   estimateDynamicismE1rm,
   estimateE1rm,
+  evaluateSupersetEquivalence,
   fnv1a32,
+  getBaseSlotId,
   kgToLb,
   lbToKg,
   proposeShuffle,
   scoreFromEffortRatio,
   scoreSessionDynamicism,
+  SUPERSET_COMPANION_SUFFIX,
   toScoreBps,
   validateShuffleProposal,
+  type DynamicismRecord,
   type Exercise,
+  type FreshnessAdjustmentInput,
+  type FreshnessBand,
   type LoggedSet,
+  type LowBandReason,
   type MovementPattern,
   type Routine,
   type RoutineExercise,
@@ -221,7 +229,73 @@ type GoldenCase =
       readonly perturbationsPct: readonly number[];
       readonly targetScore: number;
       readonly maxDeltaPts: number;
+    }
+  | {
+      readonly id: string;
+      readonly phase: string;
+      readonly kind: 'freshness_adjustment';
+      readonly description: string;
+      readonly samples: readonly FreshnessSample[];
+      readonly minGapCheck?: {
+        readonly sampleLabel: string;
+        readonly baselineScore: number;
+        readonly minGap: number;
+      };
+    }
+  | {
+      readonly id: string;
+      readonly phase: string;
+      readonly kind: 'superset_equivalence';
+      readonly description: string;
+      readonly checks: readonly SupersetEquivalenceCheck[];
     };
+
+interface FreshnessSample {
+  readonly label: string;
+  readonly input: FreshnessAdjustmentInput;
+  readonly expected: {
+    readonly targetScore: number;
+    readonly scoreTolerance: number;
+    readonly minScore?: number;
+    readonly maxScore?: number;
+    readonly expectedBand: FreshnessBand;
+    readonly expectedLowBandReason: LowBandReason | null;
+    readonly expectedFreshnessBonus?: number;
+    readonly expectedStagnationPenalty?: number;
+    readonly expectedRegressionPenalty?: number;
+    readonly expectedSwapPriorityWeight?: number;
+    readonly minSwapPriorityWeight?: number;
+  };
+}
+
+interface SupersetEquivalenceCheck {
+  readonly label: string;
+  readonly originalExerciseId: string;
+  readonly originalTargetSets: number;
+  readonly originalReps: number;
+  readonly originalWeightKg: number;
+  readonly pairedExercises: readonly [
+    {
+      readonly exerciseId: string;
+      readonly targetSets: number;
+      readonly reps: number;
+      readonly weightKg: number;
+    },
+    {
+      readonly exerciseId: string;
+      readonly targetSets: number;
+      readonly reps: number;
+      readonly weightKg: number;
+    },
+  ];
+  readonly intraSetRestSeconds: number;
+  readonly referenceBodyweightKg: number;
+  readonly expectedPassed: boolean;
+  readonly maxAbsDeltaPct?: number;
+  readonly minAbsDeltaPct?: number;
+  readonly expectedDensityMultiplier?: number;
+  readonly densityTolerance?: number;
+}
 
 interface GoldenDataset {
   readonly $schemaVersion: string;
@@ -245,7 +319,14 @@ interface ShuffleGoldenScenario {
   readonly lockedSlotIds: readonly string[];
   readonly seed: string;
   readonly recentSessions: readonly ShuffleRecentSessionFixture[];
+  readonly dynamicismSignals?: readonly DynamicismRecord[];
   readonly checkMultiShuffle: boolean;
+  readonly expectSupersetBreak?: boolean;
+  readonly expectSupersetSwap?: boolean;
+  readonly expectStagnantSwapped?: {
+    readonly stagnantExerciseId: string;
+    readonly freshExerciseId: string;
+  };
 }
 
 interface ShuffleGoldenDataset {
@@ -423,6 +504,9 @@ function prepareShuffleScenarios(
         scenario.recentSessions,
         dataset.referenceCompletedAt,
       ),
+      ...(scenario.dynamicismSignals !== undefined
+        ? { dynamicismSignals: scenario.dynamicismSignals }
+        : {}),
       intensity: scenario.intensity,
       lockedSlotIds: scenario.lockedSlotIds,
       seed: scenario.seed,
@@ -470,23 +554,79 @@ function assertHardProposalInvariants(
 
   const origItems = request.routineSnapshot.items;
   assert(
-    proposal.proposedItems.length === origItems.length,
-    `${label}: slot count changed (${proposal.proposedItems.length} !== ${origItems.length})`,
+    proposal.proposedItems.length >= origItems.length,
+    `${label}: slot count shrank (${proposal.proposedItems.length} < ${origItems.length})`,
   );
 
   const origBySlotId = new Map<string, RoutineExercise>(
     origItems.map((item) => [item.slotId, item]),
   );
   const lockedSet = new Set(request.lockedSlotIds);
+  const lockedExerciseIds = new Set(
+    origItems.filter((item) => lockedSet.has(item.slotId)).map((item) => item.exerciseId),
+  );
+  const orderedProposed = [...proposal.proposedItems].sort((a, b) =>
+    a.orderIndex !== b.orderIndex ? a.orderIndex - b.orderIndex : a.slotId < b.slotId ? -1 : 1,
+  );
+  const posBySlotId = new Map<string, number>();
+  const slotCountById = new Map<string, number>();
+  for (let i = 0; i < orderedProposed.length; i += 1) {
+    const slotId = orderedProposed[i].slotId;
+    if (!posBySlotId.has(slotId)) posBySlotId.set(slotId, i);
+    slotCountById.set(slotId, (slotCountById.get(slotId) ?? 0) + 1);
+  }
+
+  const seenSlotIds = new Set<string>();
   const seenUnlockedExerciseIds = new Set<string>();
+  let validCompanionCount = 0;
 
   for (const proposed of proposal.proposedItems) {
-    const orig = origBySlotId.get(proposed.slotId);
-    assert(orig !== undefined, `${label}: unknown slotId "${proposed.slotId}"`);
+    assert(!seenSlotIds.has(proposed.slotId), `${label}: duplicate slotId "${proposed.slotId}"`);
+    seenSlotIds.add(proposed.slotId);
+
     assert(
       Object.hasOwn(exercisesById, proposed.exerciseId),
       `${label}: missing catalog exercise "${proposed.exerciseId}"`,
     );
+
+    const orig = origBySlotId.get(proposed.slotId);
+    if (orig === undefined) {
+      assert(
+        proposed.slotId.endsWith(SUPERSET_COMPANION_SUFFIX),
+        `${label}: unknown slotId "${proposed.slotId}"`,
+      );
+      const baseSlotId = getBaseSlotId(proposed.slotId);
+      assert(
+        origBySlotId.has(baseSlotId),
+        `${label}: companion "${proposed.slotId}" references missing base slot "${baseSlotId}"`,
+      );
+      assert(
+        !lockedSet.has(baseSlotId),
+        `${label}: companion "${proposed.slotId}" attached to locked base slot "${baseSlotId}"`,
+      );
+      const basePos = posBySlotId.get(baseSlotId);
+      const compPos = posBySlotId.get(proposed.slotId);
+      assert(
+        basePos !== undefined &&
+          compPos !== undefined &&
+          slotCountById.get(baseSlotId) === 1 &&
+          slotCountById.get(proposed.slotId) === 1,
+        `${label}: companion "${proposed.slotId}" and base "${baseSlotId}" must each appear once`,
+      );
+      const baseItem = orderedProposed[basePos as number];
+      assert(
+        Math.abs((basePos as number) - (compPos as number)) === 1 &&
+          Math.abs(baseItem.orderIndex - proposed.orderIndex) === 1,
+        `${label}: companion "${proposed.slotId}" is not adjacent to base slot "${baseSlotId}"`,
+      );
+      const compGroup = proposed.supersetGroupId ?? '';
+      assert(
+        compGroup.trim().length > 0 && baseItem.supersetGroupId === compGroup,
+        `${label}: companion "${proposed.slotId}" must share exact non-empty supersetGroupId with "${baseSlotId}"`,
+      );
+      validCompanionCount += 1;
+    }
+
     if (orig && lockedSet.has(proposed.slotId)) {
       assert(
         proposed.exerciseId === orig.exerciseId &&
@@ -498,11 +638,121 @@ function assertHardProposalInvariants(
       );
     } else {
       assert(
+        !lockedExerciseIds.has(proposed.exerciseId),
+        `${label}: unlocked slot "${proposed.slotId}" duplicates locked exercise "${proposed.exerciseId}"`,
+      );
+      assert(
         !seenUnlockedExerciseIds.has(proposed.exerciseId),
         `${label}: duplicate unlocked exercise "${proposed.exerciseId}"`,
       );
       seenUnlockedExerciseIds.add(proposed.exerciseId);
     }
+  }
+
+  for (const orig of origItems) {
+    assert(seenSlotIds.has(orig.slotId), `${label}: missing original slotId "${orig.slotId}"`);
+  }
+  assert(
+    proposal.proposedItems.length === origItems.length + validCompanionCount,
+    `${label}: slot count mismatch (${proposal.proposedItems.length} !== ${origItems.length + validCompanionCount})`,
+  );
+}
+
+function assertP1ScenarioExpectations(entry: PreparedShuffleScenario): void {
+  const { scenario, request, proposal } = entry;
+  const label = scenario.id;
+
+  if (scenario.expectSupersetBreak) {
+    const origGroups = new Map<string, string[]>();
+    for (const item of request.routineSnapshot.items) {
+      const groupId = item.supersetGroupId?.trim() ?? '';
+      if (groupId.length === 0) continue;
+      const bucket = origGroups.get(groupId) ?? [];
+      bucket.push(item.slotId);
+      origGroups.set(groupId, bucket);
+    }
+    assert(
+      origGroups.size > 0,
+      `${label}: fixture must define at least one original supersetGroupId`,
+    );
+
+    const propGroups = new Map<string, RoutineExercise[]>();
+    for (const item of proposal.proposedItems) {
+      const groupId = item.supersetGroupId?.trim() ?? '';
+      if (groupId.length === 0) continue;
+      const bucket = propGroups.get(groupId) ?? [];
+      bucket.push(item);
+      propGroups.set(groupId, bucket);
+    }
+
+    for (const [groupId, members] of propGroups.entries()) {
+      assert(
+        members.length >= 2,
+        `${label}: orphan 1-slot supersetGroupId "${groupId}" left in proposedItems`,
+      );
+    }
+
+    let brokeOriginal = false;
+    for (const [groupId, origSlotIds] of origGroups.entries()) {
+      const remaining = propGroups.get(groupId);
+      if (!remaining || remaining.length < origSlotIds.length) {
+        brokeOriginal = true;
+        break;
+      }
+      const changed = origSlotIds.some((slotId) => {
+        const origEx = request.routineSnapshot.items.find((i) => i.slotId === slotId)?.exerciseId;
+        const propEx = proposal.proposedItems.find((i) => i.slotId === slotId)?.exerciseId;
+        return origEx !== propEx;
+      });
+      if (changed) {
+        brokeOriginal = true;
+        break;
+      }
+    }
+    assert(brokeOriginal, `${label}: expected original superset group to be broken`);
+  }
+
+  if (scenario.expectSupersetSwap) {
+    const ssChanges = proposal.changes.filter((c) => c.changeType === 'superset_swap');
+    assert(ssChanges.length >= 2, `${label}: expected superset_swap changes (base + companion)`);
+    const companions = proposal.proposedItems.filter((item) =>
+      item.slotId.endsWith(SUPERSET_COMPANION_SUFFIX),
+    );
+    assert(companions.length >= 1, `${label}: expected at least one ::ss companion slot`);
+    for (const companion of companions) {
+      const baseSlotId = getBaseSlotId(companion.slotId);
+      const base = proposal.proposedItems.find((item) => item.slotId === baseSlotId);
+      const group = companion.supersetGroupId?.trim() ?? '';
+      assert(
+        base !== undefined &&
+          group.length > 0 &&
+          base.supersetGroupId === companion.supersetGroupId,
+        `${label}: companion "${companion.slotId}" must share non-empty supersetGroupId with "${baseSlotId}"`,
+      );
+    }
+    assert(
+      Math.abs(proposal.estimatedEffortDeltaPct) <= 15,
+      `${label}: |estimatedEffortDeltaPct| (${proposal.estimatedEffortDeltaPct}%) exceeded 15%`,
+    );
+  }
+
+  if (scenario.expectStagnantSwapped) {
+    const { stagnantExerciseId, freshExerciseId } = scenario.expectStagnantSwapped;
+    const stagnantChange = proposal.changes.find(
+      (c) => c.originalExerciseId === stagnantExerciseId,
+    );
+    const freshChange = proposal.changes.find((c) => c.originalExerciseId === freshExerciseId);
+    assert(
+      stagnantChange !== undefined &&
+        (stagnantChange.changeType === 'swapped' ||
+          stagnantChange.changeType === 'superset_swap') &&
+        stagnantChange.proposedExerciseId !== stagnantExerciseId,
+      `${label}: expected stagnant exercise "${stagnantExerciseId}" to be swapped`,
+    );
+    assert(
+      freshChange !== undefined && freshChange.changeType === 'kept',
+      `${label}: expected fresh exercise "${freshExerciseId}" to be kept`,
+    );
   }
 }
 
@@ -1120,6 +1370,142 @@ function evaluateGoldenCase(
       }
       return;
     }
+
+    case 'freshness_adjustment': {
+      const scoreByLabel = new Map<string, number>();
+      for (const sample of testCase.samples) {
+        const result = computeFreshnessAdjustment(sample.input);
+        const { expected } = sample;
+        scoreByLabel.set(sample.label, result.score);
+        assert(
+          Number.isFinite(result.score) && result.score >= 0 && result.score <= 100,
+          `${sample.label}: score out of [0, 100]: ${result.score}`,
+        );
+        assert(
+          approxEqual(result.score, expected.targetScore, expected.scoreTolerance),
+          `${sample.label}: expected score ${expected.targetScore}±${expected.scoreTolerance}, got ${result.score}`,
+        );
+        if (expected.minScore !== undefined) {
+          assert(
+            result.score >= expected.minScore,
+            `${sample.label}: expected score >= ${expected.minScore}, got ${result.score}`,
+          );
+        }
+        if (expected.maxScore !== undefined) {
+          assert(
+            result.score <= expected.maxScore,
+            `${sample.label}: expected score <= ${expected.maxScore}, got ${result.score}`,
+          );
+        }
+        assert(
+          result.freshnessBand === expected.expectedBand,
+          `${sample.label}: expected band "${expected.expectedBand}", got "${result.freshnessBand}"`,
+        );
+        assert(
+          result.lowBandReason === expected.expectedLowBandReason,
+          `${sample.label}: expected lowBandReason ${String(expected.expectedLowBandReason)}, got ${String(result.lowBandReason)}`,
+        );
+        if (expected.expectedFreshnessBonus !== undefined) {
+          assert(
+            approxEqual(result.freshnessBonus, expected.expectedFreshnessBonus, 0.01),
+            `${sample.label}: expected freshnessBonus ${expected.expectedFreshnessBonus}, got ${result.freshnessBonus}`,
+          );
+        }
+        if (expected.expectedStagnationPenalty !== undefined) {
+          assert(
+            approxEqual(result.stagnationPenalty, expected.expectedStagnationPenalty, 0.01),
+            `${sample.label}: expected stagnationPenalty ${expected.expectedStagnationPenalty}, got ${result.stagnationPenalty}`,
+          );
+        }
+        if (expected.expectedRegressionPenalty !== undefined) {
+          assert(
+            approxEqual(result.regressionPenalty, expected.expectedRegressionPenalty, 0.01),
+            `${sample.label}: expected regressionPenalty ${expected.expectedRegressionPenalty}, got ${result.regressionPenalty}`,
+          );
+        }
+        if (expected.expectedSwapPriorityWeight !== undefined) {
+          assert(
+            approxEqual(result.swapPriorityWeight, expected.expectedSwapPriorityWeight, 0.01),
+            `${sample.label}: expected swapPriorityWeight ${expected.expectedSwapPriorityWeight}, got ${result.swapPriorityWeight}`,
+          );
+        }
+        if (expected.minSwapPriorityWeight !== undefined) {
+          assert(
+            result.swapPriorityWeight >= expected.minSwapPriorityWeight,
+            `${sample.label}: expected swapPriorityWeight >= ${expected.minSwapPriorityWeight}, got ${result.swapPriorityWeight}`,
+          );
+        }
+      }
+      if (testCase.minGapCheck) {
+        const sampleScore = scoreByLabel.get(testCase.minGapCheck.sampleLabel);
+        assert(
+          sampleScore !== undefined,
+          `missing sample "${testCase.minGapCheck.sampleLabel}" for minGapCheck`,
+        );
+        const gap = (sampleScore as number) - testCase.minGapCheck.baselineScore;
+        assert(
+          gap >= testCase.minGapCheck.minGap,
+          `${testCase.minGapCheck.sampleLabel}: gap ${gap.toFixed(2)} < ${testCase.minGapCheck.minGap}`,
+        );
+      }
+      return;
+    }
+
+    case 'superset_equivalence': {
+      for (const check of testCase.checks) {
+        const originalExercise = getExercise(exercisesById, check.originalExerciseId);
+        const [p0, p1] = check.pairedExercises;
+        const result = evaluateSupersetEquivalence({
+          originalExercise,
+          originalTargetSets: check.originalTargetSets,
+          originalReps: check.originalReps,
+          originalWeightKg: check.originalWeightKg,
+          pairedExercises: [
+            {
+              exercise: getExercise(exercisesById, p0.exerciseId),
+              targetSets: p0.targetSets,
+              reps: p0.reps,
+              weightKg: p0.weightKg,
+            },
+            {
+              exercise: getExercise(exercisesById, p1.exerciseId),
+              targetSets: p1.targetSets,
+              reps: p1.reps,
+              weightKg: p1.weightKg,
+            },
+          ],
+          intraSetRestSeconds: check.intraSetRestSeconds,
+          referenceBodyweightKg: check.referenceBodyweightKg,
+        });
+        assert(
+          result.passed === check.expectedPassed,
+          `${check.label}: expected passed=${String(check.expectedPassed)}, got ${String(result.passed)} (deltaPct=${result.deltaPct.toFixed(2)}%)`,
+        );
+        if (check.maxAbsDeltaPct !== undefined) {
+          assert(
+            Math.abs(result.deltaPct) <= check.maxAbsDeltaPct,
+            `${check.label}: expected |deltaPct| <= ${check.maxAbsDeltaPct}%, got ${result.deltaPct.toFixed(2)}%`,
+          );
+        }
+        if (check.minAbsDeltaPct !== undefined) {
+          assert(
+            Math.abs(result.deltaPct) > check.minAbsDeltaPct,
+            `${check.label}: expected |deltaPct| > ${check.minAbsDeltaPct}%, got ${result.deltaPct.toFixed(2)}%`,
+          );
+        }
+        if (check.expectedDensityMultiplier !== undefined && check.densityTolerance !== undefined) {
+          assert(
+            approxEqual(
+              result.densityMultiplier,
+              check.expectedDensityMultiplier,
+              check.densityTolerance,
+            ),
+            `${check.label}: expected densityMultiplier ${check.expectedDensityMultiplier}±${check.densityTolerance}, got ${result.densityMultiplier}`,
+          );
+        }
+      }
+      return;
+    }
   }
 }
 
@@ -1196,6 +1582,7 @@ function runFoundationSmokeEvals(): EvalSummary {
           );
           proposalChecks += 1;
         }
+        assertP1ScenarioExpectations(entry);
       }
 
       return (
@@ -1342,7 +1729,9 @@ function runFoundationSmokeEvals(): EvalSummary {
 
           for (const proposed of entry.proposal.proposedItems) {
             if (lockedSet.has(proposed.slotId)) continue;
-            const candidates = allowlists[proposed.slotId] ?? [];
+            if (proposed.slotId.endsWith(SUPERSET_COMPANION_SUFFIX)) continue;
+            const baseSlotId = getBaseSlotId(proposed.slotId);
+            const candidates = allowlists[baseSlotId] ?? [];
             const hasFreshCandidate = candidates.some(
               (candidate) => !recentExerciseIds.has(candidate.exerciseId),
             );
@@ -1353,7 +1742,7 @@ function runFoundationSmokeEvals(): EvalSummary {
             if (isNovel) novelUnlockedSlots += 1;
 
             const change = changeBySlotId.get(proposed.slotId);
-            if (change?.changeType === 'swapped') {
+            if (change?.changeType === 'swapped' || change?.changeType === 'superset_swap') {
               totalSwappedFeasibleSlots += 1;
               if (isNovel) novelSwappedSlots += 1;
             }
@@ -1421,9 +1810,44 @@ function runFoundationSmokeEvals(): EvalSummary {
 
         let seenIsolation = false;
         let badPair: string | null = null;
-        for (const item of sortedUnlocked) {
+        for (let i = 0; i < sortedUnlocked.length; i += 1) {
+          const item = sortedUnlocked[i];
           const ex = exercisesById[item.exerciseId];
           if (!ex) continue;
+
+          const next = i + 1 < sortedUnlocked.length ? sortedUnlocked[i + 1] : undefined;
+          const groupId = item.supersetGroupId?.trim() ?? '';
+          const isSupersetPair =
+            next !== undefined &&
+            groupId.length > 0 &&
+            next.supersetGroupId === item.supersetGroupId &&
+            getBaseSlotId(item.slotId) === getBaseSlotId(next.slotId) &&
+            item.slotId !== next.slotId &&
+            Object.hasOwn(exercisesById, next.exerciseId);
+
+          if (isSupersetPair && next !== undefined) {
+            const nextEx = exercisesById[next.exerciseId];
+            if (ex.mechanics === nextEx.mechanics) {
+              if (ex.mechanics === 'isolation') {
+                seenIsolation = true;
+              } else if (seenIsolation) {
+                badPair = `${entry.scenario.id}: compound superset "${ex.id}"/"${nextEx.id}" after isolation`;
+                break;
+              }
+            } else if (ex.mechanics === 'compound' && nextEx.mechanics === 'isolation') {
+              if (seenIsolation) {
+                badPair = `${entry.scenario.id}: compound "${ex.id}" after isolation`;
+                break;
+              }
+              seenIsolation = true;
+            } else {
+              badPair = `${entry.scenario.id}: isolation "${ex.id}" before compound "${nextEx.id}" in superset`;
+              break;
+            }
+            i += 1;
+            continue;
+          }
+
           if (ex.mechanics === 'isolation') {
             seenIsolation = true;
           } else if (seenIsolation) {
@@ -1456,24 +1880,67 @@ function runFoundationSmokeEvals(): EvalSummary {
     runGate('EVAL-DYN-001', () => {
       const dataset = loadDynamicismDataset();
       const failures: string[] = [];
-      let passedCount = 0;
+      let p0Passed = 0;
+      let p0Total = 0;
+      let p1Passed = 0;
+      let p1Total = 0;
+      let tpLow = 0;
+      let fpLow = 0;
+      let fnLow = 0;
+      let tnLow = 0;
 
       for (const testCase of dataset.cases) {
+        const isP1 = testCase.phase === 'P1';
+        if (isP1) {
+          p1Total += 1;
+        } else {
+          p0Total += 1;
+        }
+
+        if (testCase.kind === 'freshness_adjustment') {
+          for (const sample of testCase.samples) {
+            const actualLow = computeFreshnessAdjustment(sample.input).freshnessBand === 'low';
+            const expectedLow = sample.expected.expectedBand === 'low';
+            if (actualLow && expectedLow) tpLow += 1;
+            else if (actualLow && !expectedLow) fpLow += 1;
+            else if (!actualLow && expectedLow) fnLow += 1;
+            else tnLow += 1;
+          }
+        }
+
         try {
           evaluateGoldenCase(testCase, exercisesById);
-          passedCount += 1;
+          if (isP1) {
+            p1Passed += 1;
+          } else {
+            p0Passed += 1;
+          }
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
           failures.push(`${testCase.id}: ${message}`);
         }
       }
 
-      const totalCount = dataset.cases.length;
-      const passRate = totalCount === 0 ? 0 : passedCount / totalCount;
+      const p0Rate = p0Total === 0 ? 0 : p0Passed / p0Total;
+      const p1Rate = p1Total === 0 ? 0 : p1Passed / p1Total;
+      const precision = tpLow + fpLow === 0 ? 0 : tpLow / (tpLow + fpLow);
+      const recall = tpLow + fnLow === 0 ? 0 : tpLow / (tpLow + fnLow);
+
       assert(
-        passRate >= dataset.passThreshold,
-        `Golden accuracy ${(passRate * 100).toFixed(1)}% (${passedCount}/${totalCount}) ` +
+        p0Rate >= dataset.passThreshold,
+        `P0 golden accuracy ${(p0Rate * 100).toFixed(1)}% (${p0Passed}/${p0Total}) ` +
           `< ${(dataset.passThreshold * 100).toFixed(0)}%: ${failures.join(' | ')}`,
+      );
+      assert(
+        p1Total > 0 && p1Rate >= dataset.passThreshold,
+        `P1 golden accuracy ${(p1Rate * 100).toFixed(1)}% (${p1Passed}/${p1Total}) ` +
+          `< ${(dataset.passThreshold * 100).toFixed(0)}%: ${failures.join(' | ')}`,
+      );
+      assert(
+        precision >= dataset.passThreshold && recall >= dataset.passThreshold,
+        `P1 low-band classification below ${(dataset.passThreshold * 100).toFixed(0)}%: ` +
+          `precision=${(precision * 100).toFixed(1)}% (tp=${tpLow}, fp=${fpLow}), ` +
+          `recall=${(recall * 100).toFixed(1)}% (tp=${tpLow}, fn=${fnLow})`,
       );
 
       // Retain strict Epley foundation anchor check (OC-05).
@@ -1483,8 +1950,10 @@ function runFoundationSmokeEvals(): EvalSummary {
 
       const failureSuffix = failures.length > 0 ? ` (non-blocking: ${failures.join('; ')})` : '';
       return (
-        `${passedCount}/${totalCount} (${(passRate * 100).toFixed(1)}%) P0 golden cases passed ` +
-        `(threshold >= ${(dataset.passThreshold * 100).toFixed(0)}%)${failureSuffix}`
+        `P0 ${p0Passed}/${p0Total} (${(p0Rate * 100).toFixed(1)}%), ` +
+        `P1 ${p1Passed}/${p1Total} (${(p1Rate * 100).toFixed(1)}%), ` +
+        `P1 low-band precision ${(precision * 100).toFixed(1)}% / recall ${(recall * 100).toFixed(1)}% ` +
+        `(tp=${tpLow}, fp=${fpLow}, fn=${fnLow}, tn=${tnLow}; threshold >= ${(dataset.passThreshold * 100).toFixed(0)}%)${failureSuffix}`
       );
     }),
 

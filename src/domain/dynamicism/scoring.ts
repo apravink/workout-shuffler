@@ -18,6 +18,7 @@ import {
   computeExerciseRawVolumeKg,
   computeKappa,
 } from './equivalence';
+import { computeFreshnessAdjustment, deriveSessionFreshnessExposure } from './freshness';
 
 const HILL_K_SQUARED = 0.25;
 const COLD_START_BASE_SCORE = 80.0;
@@ -43,6 +44,7 @@ export interface ScoreSessionDynamicismInput {
   readonly historyWindow: readonly WorkoutSession[];
   readonly referenceBodyweightKg?: number;
   readonly computedAt: string;
+  readonly enableFreshness?: boolean;
 }
 
 interface DirectBaseline {
@@ -271,11 +273,34 @@ function buildColdStartRecord(
   computedAt: string,
   totalCompletedSets: number,
   totalEffortVolumeKg: number,
+  enableFreshness: boolean,
 ): DynamicismRecord {
   const score = round2(
     COLD_START_BASE_SCORE * Math.min(1.0, totalCompletedSets / COLD_START_FULL_SETS),
   );
   const effortRatio = totalCompletedSets > 0 ? 1.0 : 0;
+  if (!enableFreshness) {
+    const breakdown: DynamicismBreakdown = {
+      effortScore: score,
+      effortRatio,
+      effortEquivalentVolumeKg: totalEffortVolumeKg,
+      baselineEquivalentVolumeKg: totalEffortVolumeKg,
+      isColdStartBaseline: true,
+      coldStartTier: 1,
+    };
+    return {
+      id: recordId,
+      scope: 'session',
+      targetId: sessionId,
+      score,
+      scoreBps: toScoreBps(score),
+      effortEquivalentVolumeKg: totalEffortVolumeKg,
+      computedAt,
+      breakdown,
+    };
+  }
+
+  const freshnessBand = totalCompletedSets >= COLD_START_FULL_SETS ? 'high' : 'normal';
   const breakdown: DynamicismBreakdown = {
     effortScore: score,
     effortRatio,
@@ -283,6 +308,13 @@ function buildColdStartRecord(
     baselineEquivalentVolumeKg: totalEffortVolumeKg,
     isColdStartBaseline: true,
     coldStartTier: 1,
+    tauWeeks: 0,
+    freshnessBonus: 0,
+    stagnationPenalty: 0,
+    regressionPenalty: 0,
+    freshnessBand,
+    lowBandReason: null,
+    swapPriorityWeight: 1.0,
   };
   return {
     id: recordId,
@@ -291,6 +323,11 @@ function buildColdStartRecord(
     score,
     scoreBps: toScoreBps(score),
     effortEquivalentVolumeKg: totalEffortVolumeKg,
+    noveltyComponent: 0,
+    progressionComponent: 0,
+    freshnessBand,
+    lowBandReason: null,
+    sessionsSinceLastShuffle: 0,
     computedAt,
     breakdown,
   };
@@ -305,6 +342,7 @@ function buildColdStartRecord(
  */
 export function scoreSessionDynamicism(input: ScoreSessionDynamicismInput): DynamicismRecord {
   const { recordId, session, exercisesById, historyWindow, computedAt } = input;
+  const enableFreshness = input.enableFreshness === true;
   const bw =
     input.referenceBodyweightKg !== undefined &&
     Number.isFinite(input.referenceBodyweightKg) &&
@@ -362,7 +400,14 @@ export function scoreSessionDynamicism(input: ScoreSessionDynamicismInput): Dyna
       const selfRefE1rm = computeExerciseBestE1rm(exercise, sets, bw);
       coldStartEv += computeExerciseEffortVolume(exercise, sets, bw, selfRefE1rm);
     }
-    return buildColdStartRecord(recordId, session.id, computedAt, totalCompletedSets, coldStartEv);
+    return buildColdStartRecord(
+      recordId,
+      session.id,
+      computedAt,
+      totalCompletedSets,
+      coldStartEv,
+      enableFreshness,
+    );
   }
 
   // Collect up to 12 most recent matching occurrences per exercise within the 90-day window.
@@ -507,6 +552,7 @@ export function scoreSessionDynamicism(input: ScoreSessionDynamicismInput): Dyna
       computedAt,
       totalCompletedSets,
       totalEffortVolumeKg,
+      enableFreshness,
     );
   }
 
@@ -516,25 +562,76 @@ export function scoreSessionDynamicism(input: ScoreSessionDynamicismInput): Dyna
   const effortRatio = isS2
     ? Math.max(0, 1.0 + S2_DAMPING * (rawEffortRatio - 1.0))
     : rawEffortRatio;
-  const score = round2(scoreFromEffortRatio(effortRatio));
+  const effortScore = round2(scoreFromEffortRatio(effortRatio));
   const coldStartTier: 2 | 3 = isS2 ? 2 : 3;
 
+  if (!enableFreshness) {
+    const breakdown: DynamicismBreakdown = {
+      effortScore,
+      effortRatio,
+      effortEquivalentVolumeKg: totalEffortVolumeKg,
+      baselineEquivalentVolumeKg: planBaseEv,
+      isColdStartBaseline: false,
+      coldStartTier,
+    };
+
+    return {
+      id: recordId,
+      scope: 'session',
+      targetId: session.id,
+      score: effortScore,
+      scoreBps: toScoreBps(effortScore),
+      effortEquivalentVolumeKg: totalEffortVolumeKg,
+      computedAt,
+      breakdown,
+    };
+  }
+
+  const exposure = deriveSessionFreshnessExposure(
+    session,
+    priorInWindow.map((entry) => entry.session),
+    exercisesById,
+    bw,
+  );
+  const adjusted = computeFreshnessAdjustment({
+    effortScore,
+    daysSinceLastShuffle: exposure.daysSinceLastShuffle,
+    sessionsSinceLastShuffle: exposure.sessionsSinceLastShuffle,
+    isShuffledSlot: exposure.isShuffledSlot,
+    progressDelta: exposure.progressDelta,
+    preShuffleAppearances12: exposure.preShuffleAppearances12,
+    swapMuscleOverlap: exposure.swapMuscleOverlap,
+    consecutiveChurnShuffles: exposure.consecutiveChurnShuffles,
+  });
+
   const breakdown: DynamicismBreakdown = {
-    effortScore: score,
+    effortScore,
     effortRatio,
     effortEquivalentVolumeKg: totalEffortVolumeKg,
     baselineEquivalentVolumeKg: planBaseEv,
     isColdStartBaseline: false,
     coldStartTier,
+    tauWeeks: adjusted.tauWeeks,
+    freshnessBonus: adjusted.freshnessBonus,
+    stagnationPenalty: adjusted.stagnationPenalty,
+    regressionPenalty: adjusted.regressionPenalty,
+    freshnessBand: adjusted.freshnessBand,
+    lowBandReason: adjusted.lowBandReason,
+    swapPriorityWeight: adjusted.swapPriorityWeight,
   };
 
   return {
     id: recordId,
     scope: 'session',
     targetId: session.id,
-    score,
-    scoreBps: toScoreBps(score),
+    score: adjusted.score,
+    scoreBps: adjusted.scoreBps,
     effortEquivalentVolumeKg: totalEffortVolumeKg,
+    noveltyComponent: adjusted.freshnessBonus,
+    progressionComponent: exposure.progressDelta,
+    freshnessBand: adjusted.freshnessBand,
+    lowBandReason: adjusted.lowBandReason,
+    sessionsSinceLastShuffle: exposure.sessionsSinceLastShuffle,
     computedAt,
     breakdown,
   };
@@ -549,7 +646,9 @@ export function recomputeSessionHistory(
   sessions: readonly WorkoutSession[],
   exercisesById: Readonly<Record<string, Exercise>>,
   bodyweightKg: number = REF_BODYWEIGHT_KG,
+  options?: { readonly enableFreshness?: boolean },
 ): readonly WorkoutSession[] {
+  const enableFreshness = options?.enableFreshness ?? false;
   const completedEntries: TimestampedSession[] = [];
   for (const session of sessions) {
     if (session.status !== 'completed' || session.completedAt === null) {
@@ -578,6 +677,7 @@ export function recomputeSessionHistory(
       historyWindow: priorCompleted,
       referenceBodyweightKg: bodyweightKg,
       computedAt: session.completedAt as string,
+      enableFreshness,
     });
     const updated: WorkoutSession = {
       ...session,

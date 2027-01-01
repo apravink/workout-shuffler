@@ -123,6 +123,10 @@ def run_journey() -> None:
 
             tid(page, "onboarding-unit-lb").click()
             tid(page, "onboarding-continue-button").click()
+            tid(page, "onboarding-bodyweight-card").wait_for(state="visible", timeout=8000)
+            page.wait_for_timeout(250)
+            save_shot(page, "00b-onboarding-bodyweight.png")
+            tid(page, "onboarding-bodyweight-skip").click()
             tid(page, "onboarding-medical-disclaimer").wait_for(state="visible")
             tid(page, "onboarding-get-started-button").click()
 
@@ -211,7 +215,7 @@ def run_journey() -> None:
                 f"Expected drag restore to put '{slot0_orig_name}' back at slot 0, got '{restored_0}'",
             )
 
-            # Verify Exercise Detail View empty state & frame controls from Routine Editor (FR-LIB-004).
+            # Verify streamlined Exercise Detail View empty state (User Fix #1).
             tid(page, "routine-slot-detail-0").click()
             tid(page, "exercise-detail-name").wait_for(state="visible", timeout=10000)
             detail_name = tid(page, "exercise-detail-name").inner_text().strip()
@@ -224,16 +228,18 @@ def run_journey() -> None:
                 detail_media_card.locator("svg").count() >= 1,
                 "Expected SVG inside exercise-detail-media-card",
             )
-            tid(page, "exercise-detail-thumb-1").click()
-            page.wait_for_timeout(150)
-            frame_counter = tid(page, "exercise-detail-frame-counter").inner_text().strip().upper()
             assert_true(
-                frame_counter.startswith("FRAME 2 /"),
-                f"Expected frame counter starting with 'FRAME 2 /', got '{frame_counter}'",
+                page.locator('[data-testid="exercise-detail-frame-counter"]').count() == 0,
+                "Expected frame counter removed from Exercise Detail",
             )
-            tid(page, "exercise-detail-play-toggle").click()
-            page.wait_for_timeout(100)
-            tid(page, "exercise-detail-play-toggle").click()
+            assert_true(
+                page.locator('[data-testid="exercise-detail-play-toggle"]').count() == 0,
+                "Expected play/pause toggle removed from Exercise Detail",
+            )
+            assert_true(
+                page.locator('[data-testid="exercise-detail-thumb-0"]').count() == 0,
+                "Expected thumbnail strip removed from Exercise Detail",
+            )
             empty_history_text = tid(page, "exercise-detail-empty-history").inner_text().strip()
             assert_true(
                 "No workouts logged yet" in empty_history_text,
@@ -242,6 +248,19 @@ def run_journey() -> None:
             save_shot(page, "07-exercise-detail-empty.png")
             tid(page, "exercise-detail-back").click()
             tid(page, "routine-slot-card-0").wait_for(state="visible", timeout=10000)
+
+            # Verify superset link/unlink connector in Routine Editor (FR-RTN-003).
+            tid(page, "routine-superset-toggle-0").click()
+            tid(page, "routine-slot-superset-badge-0").wait_for(state="visible", timeout=8000)
+            tid(page, "routine-slot-superset-badge-1").wait_for(state="visible", timeout=8000)
+            page.wait_for_timeout(200)
+            save_shot(page, "03b-routine-editor-superset.png")
+            tid(page, "routine-superset-toggle-0").click()
+            page.wait_for_timeout(200)
+            assert_true(
+                tid_prefix(page, "routine-slot-superset-badge-").count() == 0,
+                "Expected superset badges cleared after unlink",
+            )
 
             # Lock slot 0 so Shuffle must preserve it.
             tid(page, "routine-slot-lock-0").click()
@@ -329,6 +348,11 @@ def run_journey() -> None:
                 swapped_count > 0 or swapped_count_2 > 0,
                 "Expected at least one swapped exercise with struck-off old name",
             )
+            # Spot-check switching to Adventurous (FR-RTN-003 superset_swap path) and back to Balanced.
+            tid(page, "shuffle-intensity-adventurous").click()
+            page.wait_for_timeout(450)
+            tid(page, "shuffle-intensity-balanced").click()
+            page.wait_for_timeout(450)
 
             print("[6/9] Accept Shuffle -> lands on Routines, Start launches shuffled workout")
             tid(page, "shuffle-accept-button").click()
@@ -361,6 +385,28 @@ def run_journey() -> None:
             tid_prefix(page, "add-set-").first.click()
             page.wait_for_timeout(300)
             save_shot(page, "05-active-workout.png")
+
+            # Test Global Sticky Active Workout Bar when minimized to another screen (User Fix #2).
+            tid(page, "active-workout-minimize-button").click()
+            tid(page, "global-active-workout-bar").wait_for(state="visible", timeout=10000)
+            tid(page, "global-workout-status-dot").wait_for(state="visible", timeout=8000)
+            tid(page, "global-workout-elapsed").wait_for(state="visible", timeout=8000)
+            tid(page, "global-workout-rest-timer").wait_for(state="visible", timeout=8000)
+            tid(page, "global-workout-pause-button").click()
+            page.wait_for_timeout(200)
+            assert_true(
+                "RESUME" in tid(page, "global-workout-pause-button").inner_text().upper(),
+                "Expected global bar button to switch to RESUME when paused",
+            )
+            save_shot(page, "05c-global-workout-bar.png")
+            tid(page, "global-workout-pause-button").click()
+            page.wait_for_timeout(200)
+            assert_true(
+                "PAUSE" in tid(page, "global-workout-pause-button").inner_text().upper(),
+                "Expected global bar button to switch back to PAUSE when resumed",
+            )
+            tid(page, "global-workout-elapsed").click()
+            tid(page, "active-workout-dock").wait_for(state="visible", timeout=10000)
 
             # Test + Add Exercise modal opens, inline Exercise Detail works, and closes cleanly.
             tid(page, "active-workout-add-exercise-button").click()
@@ -413,25 +459,38 @@ def run_journey() -> None:
             page.wait_for_timeout(500)
             save_shot(page, "06-summary-history.png")
 
-            print("[8/9] History tab -> edit session -> recompute save")
+            print("[8/9] History tab -> Trends chart -> edit session -> Exercise Detail 1RM & PB")
             tid(page, "summary-done-button").click()
             tid(page, "dashboard-screen").wait_for(state="visible", timeout=10000)
             tid(page, "tab-history").click()
             tid(page, "history-screen").wait_for(state="visible", timeout=10000)
+            tid(page, "history-trends-card").wait_for(state="visible", timeout=10000)
+            page.wait_for_timeout(300)
+            save_shot(page, "08-history-trends.png")
             tid_prefix(page, "history-session-row-").first.click()
             tid(page, "history-detail-screen").wait_for(state="visible", timeout=10000)
             tid(page, "history-set-weight-0-0").fill("160")
             tid(page, "history-detail-save-button").click()
             tid(page, "history-detail-saved-banner").wait_for(state="visible", timeout=10000)
 
-            # Verify populated Exercise Detail View personal history (FR-LIB-004).
+            # Verify streamlined Exercise Detail View 1RM graph & Personal Best card (User Fix #1).
             tid(page, "history-exercise-detail-0").click()
             tid(page, "exercise-detail-name").wait_for(state="visible", timeout=10000)
-            tid(page, "exercise-history-session-0").wait_for(state="visible", timeout=10000)
-            hist_session_0 = tid(page, "exercise-history-session-0").inner_text()
+            tid(page, "exercise-detail-1rm-chart").wait_for(state="visible", timeout=10000)
+            tid(page, "exercise-detail-pr-card").wait_for(state="visible", timeout=10000)
+            pr_1rm_text = tid(page, "exercise-detail-pr-1rm").inner_text().strip()
+            pr_days_text = tid(page, "exercise-detail-pr-days").inner_text().strip()
             assert_true(
-                "160" in hist_session_0,
-                f"Expected updated set weight '160' in Exercise Detail history, got '{hist_session_0}'",
+                "192" in pr_1rm_text,
+                f"Expected Epley 1RM '192' from 160 lb x 6, got '{pr_1rm_text}'",
+            )
+            assert_true(
+                "0 days" in pr_days_text,
+                f"Expected '0 days' for today's PR, got '{pr_days_text}'",
+            )
+            assert_true(
+                tid_prefix(page, "exercise-history-session-").count() == 0,
+                "Expected old multi-card Personal History list removed",
             )
             page.wait_for_timeout(250)
             save_shot(page, "07b-exercise-detail-history.png")

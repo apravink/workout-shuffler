@@ -5,12 +5,16 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { useAppData } from '../../src/data';
-import type {
-  Exercise,
-  Routine,
-  RoutineExercise,
-  ShuffleIntensity,
-  SlotChange,
+import {
+  computeExerciseFreshnessSignals,
+  getBaseSlotId,
+  getSupersetGroupLabels,
+  SUPERSET_COMPANION_SUFFIX,
+  type Exercise,
+  type Routine,
+  type RoutineExercise,
+  type ShuffleIntensity,
+  type SlotChange,
 } from '../../src/domain';
 import {
   useHistoryStore,
@@ -406,6 +410,7 @@ interface ShuffleDiffRowProps {
   readonly index: number;
   readonly change: SlotChange | undefined;
   readonly isLocked: boolean;
+  readonly supersetLabel?: string;
   readonly proposedExercise: Exercise | undefined;
   readonly originalExercise: Exercise | undefined;
   readonly onOpenDetail: (exerciseId: string) => void;
@@ -417,6 +422,7 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
   index,
   change,
   isLocked,
+  supersetLabel,
   proposedExercise,
   originalExercise,
   onOpenDetail,
@@ -426,9 +432,17 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
   const { colors, typography, spacing, radius, borderWidth, accessibility } = theme;
   const [mediaSize, setMediaSize] = useState(72);
 
+  const isCompanion = item.slotId.endsWith(SUPERSET_COMPANION_SUFFIX);
+  const baseSlotId = getBaseSlotId(item.slotId);
+  const isSupersetSwap = change?.changeType === 'superset_swap';
+  const showOldName =
+    !isCompanion && change !== undefined && change.originalExerciseId !== change.proposedExerciseId;
   const isReplaced =
-    change !== undefined && change.originalExerciseId !== change.proposedExerciseId;
+    (change !== undefined && change.originalExerciseId !== change.proposedExerciseId) ||
+    isSupersetSwap;
   const isReordered = !isReplaced && change?.changeType === 'reordered';
+  const showSupersetPill = Boolean(supersetLabel) || isCompanion;
+  const resolvedSupersetLabel = supersetLabel ?? 'Superset';
 
   const proposedName = proposedExercise?.name ?? formatFallbackExerciseName(item.exerciseId);
   const originalName = change
@@ -438,9 +452,11 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
   const prescription = formatPrescription(item, proposedExercise);
   const statusText = isLocked ? 'Locked' : isReordered ? 'Reordered' : 'Kept';
 
-  const rowA11yLabel = isReplaced
-    ? `Swapped ${originalName} for ${proposedName}, ${prescription}${isLocked ? ', locked' : ''}`
-    : `${proposedName}, ${prescription}, ${statusText.toLowerCase()}`;
+  const rowA11yLabel = isCompanion
+    ? `${proposedName}, ${prescription}, ${resolvedSupersetLabel}${isLocked ? ', locked' : ''}`
+    : showOldName
+      ? `Swapped ${originalName} for ${proposedName}, ${prescription}${showSupersetPill ? `, ${resolvedSupersetLabel}` : ''}${isLocked ? ', locked' : ''}`
+      : `${proposedName}, ${prescription}, ${statusText.toLowerCase()}${showSupersetPill ? `, ${resolvedSupersetLabel}` : ''}`;
 
   return (
     <View
@@ -468,7 +484,7 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
           styles.diffContent,
           {
             paddingLeft: isReplaced ? spacing.md - 3 : spacing.md,
-            paddingRight: spacing.xs,
+            paddingRight: isCompanion ? spacing.md : spacing.xs,
             paddingVertical: spacing.md,
             gap: spacing.md,
           },
@@ -504,7 +520,7 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
             }}
             style={[styles.diffTextColumn, { gap: 2 }]}
           >
-            {isReplaced ? (
+            {showOldName ? (
               <Text
                 maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
                 style={{
@@ -586,6 +602,37 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
                 </View>
               ) : null}
 
+              {showSupersetPill ? (
+                <View
+                  style={[
+                    styles.supersetPill,
+                    {
+                      backgroundColor: colors.bg.surfaceElevated,
+                      borderColor: colors.border.strong,
+                      borderWidth: borderWidth.hairline,
+                      borderRadius: radius.pill,
+                      paddingHorizontal: spacing.sm,
+                      paddingVertical: 2,
+                    },
+                  ]}
+                  testID={`shuffle-diff-superset-${index}`}
+                >
+                  <Text
+                    maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+                    style={{
+                      color: colors.text.secondary,
+                      fontSize: typography.scale.microLabel.fontSize,
+                      fontWeight: typography.scale.microLabel.fontWeight,
+                      lineHeight: typography.scale.microLabel.lineHeight,
+                      letterSpacing: typography.scale.microLabel.letterSpacing,
+                      textTransform: typography.scale.microLabel.textTransform,
+                    }}
+                  >
+                    {resolvedSupersetLabel.toUpperCase()}
+                  </Text>
+                </View>
+              ) : null}
+
               {isReplaced && isLocked ? (
                 <Text
                   maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
@@ -605,32 +652,36 @@ const ShuffleDiffRow = memo(function ShuffleDiffRow({
           <ChevronRightIcon color={colors.icon.muted} />
         </Pressable>
 
-        <Pressable
-          accessible
-          accessibilityRole="switch"
-          accessibilityLabel={
-            isLocked ? `Unlock ${proposedName} for shuffle` : `Lock ${proposedName} during shuffle`
-          }
-          accessibilityState={{ checked: isLocked }}
-          hitSlop={spacing.xs}
-          onPress={() => onToggleLock(item.slotId)}
-          testID={`shuffle-diff-lock-${index}`}
-          style={({ pressed }) => [
-            styles.lockButton,
-            {
-              minWidth: accessibility.minTouchTargetDp,
-              minHeight: accessibility.minTouchTargetDp,
-              borderRadius: radius.pill,
-              opacity: pressed ? 0.65 : 1,
-            },
-          ]}
-        >
-          <LockIcon
-            locked={isLocked}
-            bodyColor={isLocked ? colors.accent.primary : colors.icon.muted}
-            keyholeColor={colors.accent.onPrimary}
-          />
-        </Pressable>
+        {isCompanion ? null : (
+          <Pressable
+            accessible
+            accessibilityRole="switch"
+            accessibilityLabel={
+              isLocked
+                ? `Unlock ${proposedName} for shuffle`
+                : `Lock ${proposedName} during shuffle`
+            }
+            accessibilityState={{ checked: isLocked }}
+            hitSlop={spacing.xs}
+            onPress={() => onToggleLock(baseSlotId)}
+            testID={`shuffle-diff-lock-${index}`}
+            style={({ pressed }) => [
+              styles.lockButton,
+              {
+                minWidth: accessibility.minTouchTargetDp,
+                minHeight: accessibility.minTouchTargetDp,
+                borderRadius: radius.pill,
+                opacity: pressed ? 0.65 : 1,
+              },
+            ]}
+          >
+            <LockIcon
+              locked={isLocked}
+              bodyColor={isLocked ? colors.accent.primary : colors.icon.muted}
+              keyholeColor={colors.accent.onPrimary}
+            />
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -648,6 +699,9 @@ export default function ShuffleDiffScreen() {
 
   const defaultIntensity = usePreferencesStore(
     (state) => state.preferences.defaultShuffleIntensity,
+  );
+  const referenceBodyweightKg = usePreferencesStore(
+    (state) => state.preferences.referenceBodyweightKg,
   );
 
   const userRoutines = useRoutineStore((state) => state.userRoutines);
@@ -704,11 +758,13 @@ export default function ShuffleDiffScreen() {
     }
   }, [data.exercises, data.sessions, exerciseRepo, historyHydrated, hydrateHistory, sessionRepo]);
 
-  const loadExercises = useCallback(async (): Promise<boolean> => {
+  const loadExercises = useCallback(async (): Promise<Readonly<
+    Record<string, Exercise>
+  > | null> => {
     try {
       const list = await data.exercises.listAll();
       if (!mountedRef.current) {
-        return false;
+        return null;
       }
       const map: Record<string, Exercise> = {};
       for (const exercise of list) {
@@ -716,14 +772,14 @@ export default function ShuffleDiffScreen() {
       }
       setExercisesById(map);
       setExercisesLoaded(true);
-      return true;
+      return map;
     } catch {
       if (!mountedRef.current) {
-        return false;
+        return null;
       }
       setErrorMessage('Could not load exercise catalog. Please try again.');
       setExercisesLoaded(true);
-      return false;
+      return null;
     }
   }, [data.exercises]);
 
@@ -793,17 +849,34 @@ export default function ShuffleDiffScreen() {
     initiatedForRoutineIdRef.current = routine.id;
     acceptedRef.current = false;
     setErrorMessage(null);
-    void startShuffleSession(routine, defaultIntensity, completedSessions, data.shuffle).catch(
-      () => {
-        setErrorMessage('Could not generate a shuffle preview. Please try again.');
-      },
-    );
+    const signals =
+      Object.keys(exercisesById).length > 0
+        ? computeExerciseFreshnessSignals(
+            routine,
+            completedSessions,
+            exercisesById,
+            new Date().toISOString(),
+            referenceBodyweightKg,
+          )
+        : [];
+    void startShuffleSession(
+      routine,
+      defaultIntensity,
+      completedSessions,
+      data.shuffle,
+      undefined,
+      signals,
+    ).catch(() => {
+      setErrorMessage('Could not generate a shuffle preview. Please try again.');
+    });
   }, [
     completedSessions,
     data.shuffle,
     defaultIntensity,
+    exercisesById,
     exercisesLoaded,
     historyHydrated,
+    referenceBodyweightKg,
     routine,
     routinesHydrated,
     startShuffleSession,
@@ -829,6 +902,14 @@ export default function ShuffleDiffScreen() {
     return map;
   }, [proposal]);
 
+  const supersetLabels = useMemo(
+    () =>
+      proposal
+        ? getSupersetGroupLabels(proposal.proposedItems)
+        : ({} as Readonly<Record<string, string>>),
+    [proposal],
+  );
+
   const lockedSet = useMemo(() => new Set(previewLockedSlotIds), [previewLockedSlotIds]);
 
   const { changedCount, lockedCount, keptCount } = useMemo(() => {
@@ -839,14 +920,16 @@ export default function ShuffleDiffScreen() {
     let locked = 0;
     let kept = 0;
     for (const item of proposal.proposedItems) {
+      const isCompanion = item.slotId.endsWith(SUPERSET_COMPANION_SUFFIX);
       const change = changeBySlotId.get(item.slotId);
       const isReplaced =
-        change !== undefined && change.originalExerciseId !== change.proposedExerciseId;
-      const isLocked = lockedSet.has(item.slotId);
+        (change !== undefined && change.originalExerciseId !== change.proposedExerciseId) ||
+        change?.changeType === 'superset_swap';
+      const isLocked = lockedSet.has(getBaseSlotId(item.slotId));
       if (isReplaced) {
         changed += 1;
       }
-      if (isLocked) {
+      if (isLocked && !isCompanion) {
         locked += 1;
       }
       if (!isReplaced && !isLocked) {
@@ -893,13 +976,30 @@ export default function ShuffleDiffScreen() {
     setErrorMessage(null);
     initiatedForRoutineIdRef.current = routine.id;
     const ensureExercises =
-      Object.keys(exercisesById).length > 0 ? Promise.resolve(true) : loadExercises();
+      Object.keys(exercisesById).length > 0 ? Promise.resolve(exercisesById) : loadExercises();
     void ensureExercises
-      .then((ok) => {
-        if (!ok || !mountedRef.current) {
+      .then((catalogMap) => {
+        if (!catalogMap || !mountedRef.current) {
           return undefined;
         }
-        return startShuffleSession(routine, intensity, completedSessions, data.shuffle);
+        const signals =
+          Object.keys(catalogMap).length > 0
+            ? computeExerciseFreshnessSignals(
+                routine,
+                completedSessions,
+                catalogMap,
+                new Date().toISOString(),
+                referenceBodyweightKg,
+              )
+            : [];
+        return startShuffleSession(
+          routine,
+          intensity,
+          completedSessions,
+          data.shuffle,
+          undefined,
+          signals,
+        );
       })
       .catch(() => {
         if (mountedRef.current) {
@@ -912,6 +1012,7 @@ export default function ShuffleDiffScreen() {
     exercisesById,
     intensity,
     loadExercises,
+    referenceBodyweightKg,
     routine,
     startShuffleSession,
   ]);
@@ -1140,25 +1241,57 @@ export default function ShuffleDiffScreen() {
 
             <View
               style={{
-                gap: spacing.md,
+                gap: 0,
                 opacity: isShuffling ? 0.65 : 1,
               }}
               testID="shuffle-diff-list"
             >
               {proposal.proposedItems.map((item, index) => {
                 const change = changeBySlotId.get(item.slotId);
+                const nextItem = proposal.proposedItems[index + 1];
+                const sharesSupersetWithNext = Boolean(
+                  item.supersetGroupId && item.supersetGroupId === nextItem?.supersetGroupId,
+                );
+                const supersetLabel = item.supersetGroupId
+                  ? supersetLabels[item.supersetGroupId]
+                  : undefined;
                 return (
-                  <ShuffleDiffRow
-                    key={item.slotId}
-                    change={change}
-                    index={index}
-                    isLocked={lockedSet.has(item.slotId)}
-                    item={item}
-                    onOpenDetail={handleOpenExerciseDetail}
-                    onToggleLock={handleToggleLock}
-                    originalExercise={change ? exercisesById[change.originalExerciseId] : undefined}
-                    proposedExercise={exercisesById[item.exerciseId]}
-                  />
+                  <React.Fragment key={item.slotId}>
+                    <ShuffleDiffRow
+                      change={change}
+                      index={index}
+                      isLocked={lockedSet.has(getBaseSlotId(item.slotId))}
+                      item={item}
+                      onOpenDetail={handleOpenExerciseDetail}
+                      onToggleLock={handleToggleLock}
+                      originalExercise={
+                        change ? exercisesById[change.originalExerciseId] : undefined
+                      }
+                      proposedExercise={exercisesById[item.exerciseId]}
+                      supersetLabel={supersetLabel}
+                    />
+                    {index < proposal.proposedItems.length - 1 ? (
+                      sharesSupersetWithNext ? (
+                        <View
+                          accessible={false}
+                          style={styles.supersetConnectorWrap}
+                          testID={`shuffle-diff-connector-${index}`}
+                        >
+                          <View
+                            style={[
+                              styles.supersetConnectorBar,
+                              {
+                                height: spacing.md,
+                                backgroundColor: colors.border.strong,
+                              },
+                            ]}
+                          />
+                        </View>
+                      ) : (
+                        <View accessible={false} style={{ height: spacing.md }} />
+                      )
+                    ) : null}
+                  </React.Fragment>
                 );
               })}
             </View>
@@ -1307,6 +1440,17 @@ const styles = StyleSheet.create({
   swappedDot: {
     width: 6,
     height: 6,
+  },
+  supersetPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  supersetConnectorWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  supersetConnectorBar: {
+    width: 2,
   },
   lockButton: {
     alignItems: 'center',

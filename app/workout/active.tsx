@@ -24,8 +24,8 @@ import {
   computeExerciseBaselineBest,
   computeSessionTotalVolumeKg,
   formatClockSeconds,
-  getElapsedSessionSeconds,
   getRemainingRestSeconds,
+  getSupersetGroupLabels,
   kgToGrams,
   kgToLb,
   lbToKg,
@@ -49,6 +49,7 @@ import {
   useRoutineStore,
   useShuffleStore,
 } from '../../src/store';
+import { computeActiveElapsedSeconds } from '../../src/store/useActiveWorkoutStore';
 import { getDynamicismColor, useTheme } from '../../src/theme';
 import {
   cancelPendingHaptics,
@@ -297,6 +298,20 @@ function SearchIcon({ color }: { readonly color: string }) {
     <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" accessible={false}>
       <Circle cx="11" cy="11" r="7" stroke={color} strokeWidth="2" />
       <Path d="M20 20L16.2 16.2" stroke={color} strokeWidth="2" strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function BackChevronIcon({ color }: { readonly color: string }) {
+  return (
+    <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" accessible={false}>
+      <Path
+        d="M15 6L9 12L15 18"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </Svg>
   );
 }
@@ -675,6 +690,7 @@ const ActiveSetRow = memo(function ActiveSetRow({
 interface ActiveExerciseCardProps {
   readonly sessionExercise: SessionExercise;
   readonly exercise: Exercise | undefined;
+  readonly supersetLabel?: string;
   readonly baseline: ExerciseBaselineBest;
   readonly unitSystem: UnitSystem;
   readonly themeMode: 'dark' | 'light';
@@ -697,6 +713,7 @@ interface ActiveExerciseCardProps {
 const ActiveExerciseCard = memo(function ActiveExerciseCard({
   sessionExercise,
   exercise,
+  supersetLabel,
   baseline,
   unitSystem,
   themeMode,
@@ -716,7 +733,7 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
   onOpenExerciseDetail,
 }: ActiveExerciseCardProps) {
   const { theme } = useTheme();
-  const { colors, typography, spacing, radius, accessibility } = theme;
+  const { colors, typography, spacing, radius, borderWidth, accessibility } = theme;
   const { fontScale } = useWindowDimensions();
   const isLargeText = fontScale >= 1.25;
 
@@ -730,6 +747,36 @@ const ActiveExerciseCard = memo(function ActiveExerciseCard({
       style={{ gap: spacing.sm, paddingVertical: spacing.md }}
       testID={`exercise-card-${sessionExercise.id}`}
     >
+      {supersetLabel ? (
+        <View
+          style={[
+            styles.supersetBadge,
+            {
+              backgroundColor: colors.bg.surfaceElevated,
+              borderColor: colors.border.strong,
+              borderWidth: borderWidth.hairline,
+              borderRadius: radius.pill,
+              paddingHorizontal: spacing.sm,
+              paddingVertical: 2,
+            },
+          ]}
+          testID={`active-superset-badge-${sessionExercise.id}`}
+        >
+          <Text
+            maxFontSizeMultiplier={accessibility.maxFontScaleSupport}
+            style={{
+              color: colors.text.secondary,
+              fontSize: typography.scale.microLabel.fontSize,
+              fontWeight: typography.scale.microLabel.fontWeight,
+              lineHeight: typography.scale.microLabel.lineHeight,
+              letterSpacing: typography.scale.microLabel.letterSpacing,
+              textTransform: typography.scale.microLabel.textTransform,
+            }}
+          >
+            {supersetLabel}
+          </Text>
+        </View>
+      ) : null}
       <Pressable
         accessible
         accessibilityRole="button"
@@ -926,6 +973,10 @@ export default function ActiveWorkoutScreen() {
 
   const activeSession = useActiveWorkoutStore((state) => state.activeSession);
   const restTimer = useActiveWorkoutStore((state) => state.restTimer);
+  const isSessionPaused = useActiveWorkoutStore((state) => state.isSessionPaused);
+  const pauseStartedAtMs = useActiveWorkoutStore((state) => state.pauseStartedAtMs);
+  const pausedTotalMs = useActiveWorkoutStore((state) => state.pausedTotalMs);
+  const toggleSessionPause = useActiveWorkoutStore((state) => state.toggleSessionPause);
   const activeHydrated = useActiveWorkoutStore((state) => state.hydrated);
   const activeSessionRepo = useActiveWorkoutStore((state) => state.sessionRepo);
   const activeDynamicismService = useActiveWorkoutStore((state) => state.dynamicismService);
@@ -938,7 +989,6 @@ export default function ActiveWorkoutScreen() {
   const addExercise = useActiveWorkoutStore((state) => state.addExercise);
   const startRest = useActiveWorkoutStore((state) => state.startRest);
   const pauseRest = useActiveWorkoutStore((state) => state.pauseRest);
-  const resumeRest = useActiveWorkoutStore((state) => state.resumeRest);
   const clearRest = useActiveWorkoutStore((state) => state.clearRest);
   const finishWorkout = useActiveWorkoutStore((state) => state.finishWorkout);
   const abandonWorkout = useActiveWorkoutStore((state) => state.abandonWorkout);
@@ -966,10 +1016,6 @@ export default function ActiveWorkoutScreen() {
   const [actionError, setActionError] = useState<string | null>(null);
 
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const [isSessionPaused, setIsSessionPaused] = useState(false);
-  const [pausedTotalMs, setPausedTotalMs] = useState(0);
-  const [pauseStartedAtMs, setPauseStartedAtMs] = useState<number | null>(null);
-  const pausedRestBySessionPauseRef = useRef(false);
 
   const [weightDrafts, setWeightDrafts] = useState<Record<string, string>>({});
   const [repsDrafts, setRepsDrafts] = useState<Record<string, string>>({});
@@ -1131,9 +1177,6 @@ export default function ActiveWorkoutScreen() {
             setWeightDrafts({});
             setRepsDrafts({});
             setPrBadgesBySetId({});
-            setIsSessionPaused(false);
-            setPausedTotalMs(0);
-            setPauseStartedAtMs(null);
             setInitState('ready');
             return;
           }
@@ -1173,9 +1216,6 @@ export default function ActiveWorkoutScreen() {
               setWeightDrafts({});
               setRepsDrafts({});
               setPrBadgesBySetId({});
-              setIsSessionPaused(false);
-              setPausedTotalMs(0);
-              setPauseStartedAtMs(null);
               setInitState('ready');
               return;
             }
@@ -1359,18 +1399,20 @@ export default function ActiveWorkoutScreen() {
       historyWindow: completedSessions,
       referenceBodyweightKg,
       computedAt: snapshotIso,
+      enableFreshness: true,
     });
     return record.score;
   }, [activeSession, completedSets, completedSessions, exercisesById, referenceBodyweightKg]);
 
-  const effectiveElapsedNowMs = useMemo(() => {
-    const anchor = isSessionPaused && pauseStartedAtMs !== null ? pauseStartedAtMs : nowMs;
-    return anchor - pausedTotalMs;
-  }, [isSessionPaused, nowMs, pauseStartedAtMs, pausedTotalMs]);
+  const supersetLabels = useMemo(
+    () => (activeSession ? getSupersetGroupLabels(activeSession.exercises) : {}),
+    [activeSession],
+  );
 
-  const elapsedSeconds = activeSession
-    ? getElapsedSessionSeconds(activeSession.startedAt, effectiveElapsedNowMs)
-    : 0;
+  const elapsedSeconds = computeActiveElapsedSeconds(
+    { activeSession, isSessionPaused, pauseStartedAtMs, pausedTotalMs },
+    nowMs,
+  );
 
   const remainingRestSeconds = getRemainingRestSeconds(restTimer, nowMs);
 
@@ -1473,13 +1515,7 @@ export default function ActiveWorkoutScreen() {
           return next;
         });
       } else if (isSessionPaused) {
-        const currentNow = Date.now();
-        if (pauseStartedAtMs !== null) {
-          setPausedTotalMs((prev) => prev + Math.max(0, currentNow - pauseStartedAtMs));
-        }
-        setPauseStartedAtMs(null);
-        setIsSessionPaused(false);
-        pausedRestBySessionPauseRef.current = false;
+        toggleSessionPause(Date.now());
       }
 
       void toggleSetComplete(sessionExerciseId, setId, {
@@ -1515,9 +1551,9 @@ export default function ActiveWorkoutScreen() {
       completedSessions,
       exercisesById,
       isSessionPaused,
-      pauseStartedAtMs,
       preferences.defaultRestSeconds,
       sourceRoutine,
+      toggleSessionPause,
       toggleSetComplete,
       unitSystem,
     ],
@@ -1591,7 +1627,6 @@ export default function ActiveWorkoutScreen() {
       const remaining = getRemainingRestSeconds(restTimer, currentNow);
       const nextSeconds = Math.max(0, remaining + deltaSeconds);
       if (nextSeconds <= 0) {
-        pausedRestBySessionPauseRef.current = false;
         clearRest();
       } else {
         const shouldStayPaused = !restTimer.isRunning && remaining > 0;
@@ -1606,33 +1641,23 @@ export default function ActiveWorkoutScreen() {
   );
 
   const handleSkipRest = useCallback(() => {
-    pausedRestBySessionPauseRef.current = false;
     clearRest();
     setNowMs(Date.now());
   }, [clearRest]);
 
   const handleTogglePause = useCallback(() => {
     const currentNow = Date.now();
-    if (!isSessionPaused) {
-      setIsSessionPaused(true);
-      setPauseStartedAtMs(currentNow);
-      if (restTimer.isRunning) {
-        pausedRestBySessionPauseRef.current = true;
-        pauseRest();
-      }
-    } else {
-      if (pauseStartedAtMs !== null) {
-        setPausedTotalMs((prev) => prev + Math.max(0, currentNow - pauseStartedAtMs));
-      }
-      setPauseStartedAtMs(null);
-      setIsSessionPaused(false);
-      if (pausedRestBySessionPauseRef.current) {
-        pausedRestBySessionPauseRef.current = false;
-        resumeRest();
-      }
-    }
+    toggleSessionPause(currentNow);
     setNowMs(currentNow);
-  }, [isSessionPaused, pauseRest, pauseStartedAtMs, restTimer.isRunning, resumeRest]);
+  }, [toggleSessionPause]);
+
+  const handleMinimize = useCallback(() => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)' as Href);
+    }
+  }, [router]);
 
   const handleFinish = useCallback(() => {
     if (finishingRef.current || !activeSessionRef.current) {
@@ -1851,7 +1876,27 @@ export default function ActiveWorkoutScreen() {
           style={styles.flex}
         >
           {/* Top Header */}
-          <View style={[styles.topHeader, { gap: spacing.md }]}>
+          <View style={[styles.topHeader, { gap: spacing.sm }]}>
+            <Pressable
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel="Minimize active workout"
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+              onPress={handleMinimize}
+              style={({ pressed }) => [
+                styles.cancelIconButton,
+                {
+                  minWidth: accessibility.minTouchTargetDp,
+                  minHeight: accessibility.minTouchTargetDp,
+                  borderRadius: radius.pill,
+                  backgroundColor: pressed ? colors.bg.surfaceElevated : 'transparent',
+                },
+              ]}
+              testID="active-workout-minimize-button"
+            >
+              <BackChevronIcon color={colors.icon.default} />
+            </Pressable>
+
             <View
               accessible={false}
               style={[
@@ -2194,39 +2239,67 @@ export default function ActiveWorkoutScreen() {
           ) : null}
 
           {/* Exercise Cards */}
-          <View style={{ gap: spacing.layout.sectionGap }}>
-            {activeSession.exercises.map((sessionExercise) => (
-              <ActiveExerciseCard
-                key={sessionExercise.id}
-                baseline={
-                  baselinesByExerciseId[sessionExercise.exerciseId] ?? {
-                    maxWeightKg: 0,
-                    maxRepsAtMaxWeight: 0,
-                    bestE1rmKg: null,
-                    bestRepsOverall: 0,
-                    hasPriorHistory: false,
-                  }
-                }
-                exercise={exercisesById[sessionExercise.exerciseId]}
-                onAddSet={handleAddSet}
-                onDeleteSet={handleDeleteSet}
-                onOpenExerciseDetail={handleOpenExerciseDetail}
-                onRepsBlur={handleRepsBlur}
-                onRepsChange={handleRepsChange}
-                onRevealRemoveRow={handleRevealRemoveRow}
-                onToggleComplete={handleToggleComplete}
-                onToggleRemoveRow={handleToggleRemoveRow}
-                onWeightBlur={handleWeightBlur}
-                onWeightChange={handleWeightChange}
-                prBadgesBySetId={prBadgesBySetId}
-                repsDrafts={repsDrafts}
-                revealedRemoveSetId={revealedRemoveSetId}
-                sessionExercise={sessionExercise}
-                themeMode={mode}
-                unitSystem={unitSystem}
-                weightDrafts={weightDrafts}
-              />
-            ))}
+          <View>
+            {activeSession.exercises.map((sessionExercise, index) => {
+              const prevExercise = index > 0 ? activeSession.exercises[index - 1] : undefined;
+              const isConnectedToPrev = Boolean(
+                sessionExercise.supersetGroupId &&
+                prevExercise?.supersetGroupId &&
+                sessionExercise.supersetGroupId === prevExercise.supersetGroupId,
+              );
+              const supersetLabel = sessionExercise.supersetGroupId
+                ? supersetLabels[sessionExercise.supersetGroupId]
+                : undefined;
+
+              return (
+                <React.Fragment key={sessionExercise.id}>
+                  {index > 0 ? (
+                    isConnectedToPrev ? (
+                      <View style={styles.supersetConnectorWrap} accessible={false}>
+                        <View
+                          style={[
+                            styles.supersetConnectorBar,
+                            { backgroundColor: colors.border.strong, height: 16 },
+                          ]}
+                        />
+                      </View>
+                    ) : (
+                      <View style={{ height: spacing.layout.sectionGap }} />
+                    )
+                  ) : null}
+                  <ActiveExerciseCard
+                    baseline={
+                      baselinesByExerciseId[sessionExercise.exerciseId] ?? {
+                        maxWeightKg: 0,
+                        maxRepsAtMaxWeight: 0,
+                        bestE1rmKg: null,
+                        bestRepsOverall: 0,
+                        hasPriorHistory: false,
+                      }
+                    }
+                    exercise={exercisesById[sessionExercise.exerciseId]}
+                    onAddSet={handleAddSet}
+                    onDeleteSet={handleDeleteSet}
+                    onOpenExerciseDetail={handleOpenExerciseDetail}
+                    onRepsBlur={handleRepsBlur}
+                    onRepsChange={handleRepsChange}
+                    onRevealRemoveRow={handleRevealRemoveRow}
+                    onToggleComplete={handleToggleComplete}
+                    onToggleRemoveRow={handleToggleRemoveRow}
+                    onWeightBlur={handleWeightBlur}
+                    onWeightChange={handleWeightChange}
+                    prBadgesBySetId={prBadgesBySetId}
+                    repsDrafts={repsDrafts}
+                    revealedRemoveSetId={revealedRemoveSetId}
+                    sessionExercise={sessionExercise}
+                    supersetLabel={supersetLabel}
+                    themeMode={mode}
+                    unitSystem={unitSystem}
+                    weightDrafts={weightDrafts}
+                  />
+                </React.Fragment>
+              );
+            })}
           </View>
 
           {/* + Add Exercise */}
@@ -2855,6 +2928,15 @@ const styles = StyleSheet.create({
   exerciseHeader: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  supersetBadge: {
+    alignSelf: 'flex-start',
+  },
+  supersetConnectorWrap: {
+    alignItems: 'center',
+  },
+  supersetConnectorBar: {
+    width: 2,
   },
   tableHeader: {
     flexDirection: 'row',

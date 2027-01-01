@@ -1,7 +1,7 @@
 {
   "$schemaVersion": "1.0.0",
   "suite": "EVAL-DYN-001",
-  "description": "P0 Dynamicism golden benchmark fixtures aligned with RES-003 §4.4 (DYN-G01..G12, DYN-G20) and ADR-003.",
+  "description": "P0 and P1 Dynamicism golden benchmark fixtures aligned with RES-003 §4.1 & §4.4 (DYN-G01..G20) and ADR-003.",
   "passThreshold": 0.95,
   "cases": [
     {
@@ -762,6 +762,286 @@
       "perturbationsPct": [-10, -5, 0, 5, 10],
       "targetScore": 80,
       "maxDeltaPts": 5
+    },
+    {
+      "id": "DYN-G13",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T1 3-month unshuffled stall (E=80, d=84, n=24, dp=0, a_pre=12, churn=0) triggers stagnation low band and swapPriorityWeight >= 1.35",
+      "samples": [
+        {
+          "label": "T1",
+          "input": {
+            "effortScore": 80,
+            "daysSinceLastShuffle": 84,
+            "sessionsSinceLastShuffle": 24,
+            "isShuffledSlot": false,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 12,
+            "swapMuscleOverlap": 0,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 48,
+            "scoreTolerance": 0.01,
+            "expectedBand": "low",
+            "expectedLowBandReason": "stagnation",
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 32,
+            "expectedRegressionPenalty": 0,
+            "minSwapPriorityWeight": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "DYN-G14",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T2 & T3 1-week post-shuffle flat and -15% adaptation dip stay in high band with D(T3) >= 82.0 and >= 30 pts above T1",
+      "samples": [
+        {
+          "label": "T2",
+          "input": {
+            "effortScore": 80,
+            "daysSinceLastShuffle": 7,
+            "sessionsSinceLastShuffle": 2,
+            "isShuffledSlot": true,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 0,
+            "swapMuscleOverlap": 0.5625,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 88,
+            "scoreTolerance": 0.01,
+            "expectedBand": "high",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 8,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 0.7
+          }
+        },
+        {
+          "label": "T3",
+          "input": {
+            "effortScore": 74.29,
+            "daysSinceLastShuffle": 7,
+            "sessionsSinceLastShuffle": 2,
+            "isShuffledSlot": true,
+            "progressDelta": -0.15,
+            "preShuffleAppearances12": 0,
+            "swapMuscleOverlap": 0.5625,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 82.29,
+            "minScore": 82,
+            "scoreTolerance": 0.01,
+            "expectedBand": "high",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 8,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 0.7
+          }
+        }
+      ],
+      "minGapCheck": {
+        "sampleLabel": "T3",
+        "baselineScore": 48,
+        "minGap": 30
+      }
+    },
+    {
+      "id": "DYN-G15",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T4 3-month unshuffled progressing (+3.5%, E=82.35) is exempt from stagnation penalty and stays high band",
+      "samples": [
+        {
+          "label": "T4",
+          "input": {
+            "effortScore": 82.35,
+            "daysSinceLastShuffle": 84,
+            "sessionsSinceLastShuffle": 24,
+            "isShuffledSlot": false,
+            "progressDelta": 0.035,
+            "preShuffleAppearances12": 12,
+            "swapMuscleOverlap": 0,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 82.35,
+            "scoreTolerance": 0.01,
+            "expectedBand": "high",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "DYN-G16",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T5 zero-effort shuffle spam (E=20, d=3, n=0, shuffled=true) receives zero freshnessBonus and low_effort reason",
+      "samples": [
+        {
+          "label": "T5",
+          "input": {
+            "effortScore": 20,
+            "daysSinceLastShuffle": 3,
+            "sessionsSinceLastShuffle": 0,
+            "isShuffledSlot": true,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 0,
+            "swapMuscleOverlap": 0.5625,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 20,
+            "scoreTolerance": 0.01,
+            "expectedBand": "low",
+            "expectedLowBandReason": "low_effort",
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "DYN-G17",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T6 A<->B ping-pong (a_pre=4) and T7 chronic hopper (churn=4) receive zero freshnessBonus and stay normal band",
+      "samples": [
+        {
+          "label": "T6",
+          "input": {
+            "effortScore": 76.42,
+            "daysSinceLastShuffle": 3,
+            "sessionsSinceLastShuffle": 0,
+            "isShuffledSlot": true,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 4,
+            "swapMuscleOverlap": 0.5625,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 76.42,
+            "scoreTolerance": 0.01,
+            "expectedBand": "normal",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 1
+          }
+        },
+        {
+          "label": "T7",
+          "input": {
+            "effortScore": 74.29,
+            "daysSinceLastShuffle": 3,
+            "sessionsSinceLastShuffle": 0,
+            "isShuffledSlot": true,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 0,
+            "swapMuscleOverlap": 0.5625,
+            "consecutiveChurnShuffles": 4
+          },
+          "expected": {
+            "targetScore": 74.29,
+            "scoreTolerance": 0.01,
+            "expectedBand": "normal",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "DYN-G18",
+      "phase": "P1",
+      "kind": "freshness_adjustment",
+      "description": "T8 90-day hiatus (d=90, n=2, E=78.31) incurs zero stagnationPenalty and remains high band",
+      "samples": [
+        {
+          "label": "T8",
+          "input": {
+            "effortScore": 78.31,
+            "daysSinceLastShuffle": 90,
+            "sessionsSinceLastShuffle": 2,
+            "isShuffledSlot": false,
+            "progressDelta": 0,
+            "preShuffleAppearances12": 2,
+            "swapMuscleOverlap": 0,
+            "consecutiveChurnShuffles": 0
+          },
+          "expected": {
+            "targetScore": 78.31,
+            "scoreTolerance": 0.01,
+            "expectedBand": "high",
+            "expectedLowBandReason": null,
+            "expectedFreshnessBonus": 0,
+            "expectedStagnationPenalty": 0,
+            "expectedRegressionPenalty": 0,
+            "expectedSwapPriorityWeight": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "DYN-G19",
+      "phase": "P1",
+      "kind": "superset_equivalence",
+      "description": "FR-RTN-003 agonist 45s superset passes within +-15% EV tolerance and undersized antagonist 2x8 fails > 15%",
+      "checks": [
+        {
+          "label": "agonist_45s_pass",
+          "originalExerciseId": "barbell_bench_press",
+          "originalTargetSets": 4,
+          "originalReps": 8,
+          "originalWeightKg": 60,
+          "pairedExercises": [
+            { "exerciseId": "push_up", "targetSets": 2, "reps": 10, "weightKg": 0 },
+            { "exerciseId": "cable_fly", "targetSets": 3, "reps": 10, "weightKg": 6 }
+          ],
+          "intraSetRestSeconds": 45,
+          "referenceBodyweightKg": 75,
+          "expectedPassed": true,
+          "maxAbsDeltaPct": 15,
+          "expectedDensityMultiplier": 1.05,
+          "densityTolerance": 0.001
+        },
+        {
+          "label": "antagonist_2x8_fail",
+          "originalExerciseId": "barbell_bench_press",
+          "originalTargetSets": 4,
+          "originalReps": 8,
+          "originalWeightKg": 60,
+          "pairedExercises": [
+            { "exerciseId": "db_bench_press", "targetSets": 2, "reps": 8, "weightKg": 20 },
+            { "exerciseId": "barbell_bent_over_row", "targetSets": 2, "reps": 8, "weightKg": 20 }
+          ],
+          "intraSetRestSeconds": 15,
+          "referenceBodyweightKg": 75,
+          "expectedPassed": false,
+          "minAbsDeltaPct": 15,
+          "expectedDensityMultiplier": 1.0417,
+          "densityTolerance": 0.001
+        }
+      ]
     }
   ]
 }
