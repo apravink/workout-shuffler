@@ -13,20 +13,11 @@ import { InMemoryExerciseRepository } from './memory/InMemoryExerciseRepository'
 import { InMemoryPreferencesRepository } from './memory/InMemoryPreferencesRepository';
 import { InMemoryRoutineRepository } from './memory/InMemoryRoutineRepository';
 import { InMemorySessionRepository } from './memory/InMemorySessionRepository';
-import { runMigrations } from './migrations';
+import { openNativeSqliteContainer } from './openAppDatabase';
 import type { ExerciseRepository, RoutineRepository, SessionRepository } from './repositories';
-import { seedCatalog } from './seedCatalog';
-import { seedStarterTemplates, STARTER_TEMPLATES } from './seedTemplates';
+import { STARTER_TEMPLATES } from './seedTemplates';
 import type { DynamicismService, ShuffleService } from './services';
-import { SqliteExerciseRepository } from './sqlite/SqliteExerciseRepository';
-import {
-  SqlitePreferencesRepository,
-  type ExtendedPreferencesRepository,
-} from './sqlite/SqlitePreferencesRepository';
-import { SqliteRoutineRepository } from './sqlite/SqliteRoutineRepository';
-import { SqliteSessionRepository } from './sqlite/SqliteSessionRepository';
-
-const DATABASE_NAME = 'workout_shuffler.db';
+import type { ExtendedPreferencesRepository } from './sqlite/SqlitePreferencesRepository';
 
 export interface AppDataContainer {
   readonly mode: 'sqlite' | 'memory';
@@ -70,7 +61,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    let openedDb: { closeAsync(): Promise<void> } | null = null;
+    let closeDb: (() => Promise<void>) | null = null;
 
     const triggerReset = () => {
       setContainer(null);
@@ -86,49 +77,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
       }
 
       try {
-        const [sqlite, { createExpoSqlExecutor }] = await Promise.all([
-          import('expo-sqlite'),
-          import('./sqlite/expoSqlExecutor'),
-        ]);
-        const db = await sqlite.openDatabaseAsync(DATABASE_NAME);
+        const opened = await openNativeSqliteContainer(() => active);
         if (!active) {
-          await db.closeAsync().catch(() => undefined);
+          if (opened !== null) {
+            await opened.close().catch(() => undefined);
+          }
           return;
         }
-        openedDb = db;
-
-        await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
-        const executor = createExpoSqlExecutor(db);
-        await runMigrations(executor);
-        await seedCatalog(executor);
-        await seedStarterTemplates(executor);
-
-        if (!active) {
-          await db.closeAsync().catch(() => undefined);
-          openedDb = null;
+        if (opened === null) {
+          setContainer(createMemoryContainer(triggerReset));
           return;
         }
-
-        const exercises = new SqliteExerciseRepository(executor);
-        const routines = new SqliteRoutineRepository(executor);
-        const sessions = new SqliteSessionRepository(executor);
-        const preferences = new SqlitePreferencesRepository(executor);
-        setContainer({
-          mode: 'sqlite',
-          exercises,
-          routines,
-          sessions,
-          preferences,
-          dynamicism: new LocalDynamicismService(),
-          shuffle: new LocalShuffleService(exercises),
-          backup: new BackupService({ exercises, routines, sessions, preferences, executor }),
-        });
+        closeDb = opened.close;
+        setContainer(opened.container);
       } catch (error) {
-        if (openedDb !== null) {
-          const dbToClose = openedDb;
-          openedDb = null;
-          await dbToClose.closeAsync().catch(() => undefined);
-        }
         console.warn(
           '[DataProvider] SQLite initialization failed; falling back to in-memory repositories.',
           error,
@@ -143,10 +105,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
     return () => {
       active = false;
-      if (openedDb !== null) {
-        const dbToClose = openedDb;
-        openedDb = null;
-        void dbToClose.closeAsync().catch(() => undefined);
+      if (closeDb !== null) {
+        const close = closeDb;
+        closeDb = null;
+        void close().catch(() => undefined);
       }
     };
   }, [resetTick]);

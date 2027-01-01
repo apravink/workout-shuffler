@@ -248,15 +248,16 @@ export default function TabsLayout() {
           backgroundColor: colors.bg.surface,
           borderTopColor: colors.border.hairline,
           borderTopWidth: borderWidth.hairline,
-          paddingTop: spacing.sm,
+          paddingTop: spacing.xs,
           paddingBottom: bottomInset,
-          minHeight: accessibility.minTouchTargetDp + spacing.lg + bottomInset,
+          height: accessibility.minTouchTargetDp + spacing.xl + bottomInset,
           elevation: 0,
           shadowOpacity: 0,
         },
         tabBarItemStyle: {
           minHeight: accessibility.minTouchTargetDp,
-          paddingVertical: spacing.xs,
+          paddingVertical: 0,
+          justifyContent: 'center',
         },
       }}
     >

@@ -1,0 +1,168 @@
+appId: com.workoutshuffler.app
+---
+# Flow 03: Two-session Active Workout flow verifying silent cold-start baseline
+# on Session 1 (no PR badge/spotlight), rest timer and pause/resume controls,
+# and PR badge + Summary PR spotlight on Session 2 when beating Session 1.
+- launchApp
+
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+
+# --- Session 1: silent cold-start baseline (100 lb x 5) ---
+- tapOn:
+    id: 'dashboard-routine-start-.*'
+    index: 0
+
+- extendedWaitUntil:
+    visible:
+      id: 'active-workout-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'active-workout-title'
+- assertVisible:
+    id: 'workout-progress-section'
+- assertVisible:
+    id: 'active-workout-elapsed-timer'
+- assertVisible:
+    id: 'active-workout-stats-tray'
+
+- scrollUntilVisible:
+    element:
+      id: 'set-weight-input-.*-0'
+      index: 0
+    direction: DOWN
+- tapOn:
+    id: 'set-weight-input-.*-0'
+    index: 0
+- inputText: '100'
+- tapOn:
+    id: 'set-reps-input-.*-0'
+    index: 0
+- inputText: '5'
+- hideKeyboard
+
+- tapOn:
+    id: 'set-check-.*-0'
+    index: 0
+- assertNotVisible:
+    id: 'set-pr-badge-.*-0'
+
+- scrollUntilVisible:
+    element:
+      id: 'active-workout-sets-count'
+    direction: UP
+- assertVisible:
+    id: 'active-workout-sets-count'
+    text: '1'
+
+- assertVisible:
+    id: 'rest-timer-display'
+- tapOn:
+    id: 'rest-increase-button'
+- tapOn:
+    id: 'rest-decrease-button'
+- tapOn:
+    id: 'rest-skip-button'
+
+- tapOn:
+    id: 'active-workout-pause-button'
+- assertVisible:
+    id: 'active-workout-pause-button'
+    text: 'Resume workout|RESUME'
+- tapOn:
+    id: 'active-workout-pause-button'
+- assertVisible:
+    id: 'active-workout-pause-button'
+    text: 'Pause workout|PAUSE'
+
+- tapOn:
+    id: 'active-workout-finish-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'workout-summary-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'summary-header'
+- assertVisible:
+    id: 'summary-stats-tray'
+- assertVisible:
+    id: 'summary-metric-duration'
+- assertVisible:
+    id: 'summary-metric-volume'
+- assertVisible:
+    id: 'summary-metric-dynamicism'
+- assertNotVisible:
+    id: 'summary-pr-spotlight'
+
+- tapOn:
+    id: 'summary-done-button'
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'dashboard-metric-sessions'
+    text: 'Sessions: 1'
+
+# --- Session 2: beat baseline (135 lb x 5) to trigger PR celebration ---
+- tapOn:
+    id: 'dashboard-routine-start-.*'
+    index: 0
+
+- extendedWaitUntil:
+    visible:
+      id: 'active-workout-screen'
+    timeout: 10000
+
+- scrollUntilVisible:
+    element:
+      id: 'set-weight-input-.*-0'
+      index: 0
+    direction: DOWN
+- tapOn:
+    id: 'set-weight-input-.*-0'
+    index: 0
+- inputText: '135'
+- tapOn:
+    id: 'set-reps-input-.*-0'
+    index: 0
+- inputText: '5'
+- hideKeyboard
+
+- tapOn:
+    id: 'set-check-.*-0'
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: 'set-pr-badge-.*-0'
+      index: 0
+    timeout: 5000
+
+- tapOn:
+    id: 'active-workout-finish-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'workout-summary-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'summary-pr-spotlight'
+- assertVisible:
+    id: 'summary-pr-celebration'
+- assertVisible:
+    id: 'summary-pr-row-0'
+- assertVisible:
+    id: 'summary-metric-dynamicism'
+
+- tapOn:
+    id: 'summary-done-button'
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'dashboard-metric-sessions'
+    text: 'Sessions: 2'

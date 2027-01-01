@@ -1,0 +1,166 @@
+appId: com.workoutshuffler.app
+---
+# Flow 04: History list/detail edit + save + delete confirmation, Settings
+# Data & Backup Export modal + Import JSON dry-run validation, and About/Credits.
+- launchApp
+
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+
+# --- History: inspect, edit, save, cancel delete, then confirm delete ---
+- tapOn:
+    id: 'tab-history'
+- extendedWaitUntil:
+    visible:
+      id: 'history-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'history-header'
+- assertVisible:
+    id: 'history-filter-strip'
+- assertVisible:
+    id: 'history-filter-chip-__all__'
+
+- tapOn:
+    id: 'history-session-row-.*'
+    index: 0
+
+- extendedWaitUntil:
+    visible:
+      id: 'history-detail-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'history-detail-header'
+- assertVisible:
+    id: 'history-detail-summary-tray'
+- assertVisible:
+    id: 'history-detail-duration'
+- assertVisible:
+    id: 'history-detail-volume'
+- assertVisible:
+    id: 'history-detail-dynamicism'
+
+- scrollUntilVisible:
+    element:
+      id: 'history-set-reps-0-0'
+    direction: DOWN
+- tapOn:
+    id: 'history-set-reps-0-0'
+- eraseText: 10
+- inputText: '8'
+- hideKeyboard
+
+- scrollUntilVisible:
+    element:
+      id: 'history-detail-dirty-note'
+    direction: UP
+- tapOn:
+    id: 'history-detail-save-button'
+- extendedWaitUntil:
+    visible:
+      id: 'history-detail-saved-banner'
+    timeout: 10000
+
+- tapOn:
+    id: 'history-detail-delete-button'
+- assertVisible:
+    id: 'history-detail-delete-modal'
+- tapOn:
+    id: 'history-detail-delete-cancel'
+- assertNotVisible:
+    id: 'history-detail-delete-modal'
+
+- tapOn:
+    id: 'history-detail-delete-button'
+- assertVisible:
+    id: 'history-detail-delete-modal'
+- tapOn:
+    id: 'history-detail-delete-confirm'
+
+- extendedWaitUntil:
+    visible:
+      id: 'history-screen'
+    timeout: 10000
+
+# --- Settings: Export JSON modal, Import JSON dry-run error, credits/disclaimer ---
+- tapOn:
+    id: 'tab-settings'
+- extendedWaitUntil:
+    visible:
+      id: 'settings-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'settings-header'
+
+- scrollUntilVisible:
+    element:
+      id: 'settings-data-backup-card'
+    direction: DOWN
+- tapOn:
+    id: 'settings-export-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'backup-export-modal'
+    timeout: 10000
+- assertVisible:
+    id: 'backup-export-summary'
+- assertVisible:
+    id: 'backup-export-routines-count'
+- assertVisible:
+    id: 'backup-export-sessions-count'
+- assertVisible:
+    id: 'backup-export-retained-count'
+- assertVisible:
+    id: 'backup-export-json-input'
+- scrollUntilVisible:
+    element:
+      id: 'backup-export-close-button'
+    direction: DOWN
+- tapOn:
+    id: 'backup-export-close-button'
+- assertNotVisible:
+    id: 'backup-export-modal'
+
+- tapOn:
+    id: 'settings-import-button'
+- extendedWaitUntil:
+    visible:
+      id: 'backup-import-modal'
+    timeout: 10000
+- tapOn:
+    id: 'backup-import-json-input'
+- inputText: 'not valid json'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: 'backup-import-validate-button'
+    direction: DOWN
+- tapOn:
+    id: 'backup-import-validate-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'backup-import-preview'
+    timeout: 5000
+- assertVisible:
+    id: 'backup-import-validation-errors'
+- scrollUntilVisible:
+    element:
+      id: 'backup-import-close-button'
+    direction: DOWN
+- tapOn:
+    id: 'backup-import-close-button'
+- assertNotVisible:
+    id: 'backup-import-modal'
+
+- scrollUntilVisible:
+    element:
+      id: 'settings-about-card'
+    direction: DOWN
+- assertVisible:
+    id: 'settings-credits-attribution'
+- assertVisible:
+    id: 'settings-medical-disclaimer'

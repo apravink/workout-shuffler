@@ -1463,7 +1463,7 @@ export default function RoutineEditorScreen() {
           style={[
             styles.header,
             {
-              paddingHorizontal: spacing.layout.screenGutter,
+              paddingHorizontal: spacing.sm,
               paddingVertical: spacing.sm,
               gap: spacing.xs,
               borderBottomColor: colors.border.hairline,
@@ -1505,10 +1505,10 @@ export default function RoutineEditorScreen() {
               styles.nameInput,
               {
                 color: colors.text.primary,
-                fontSize: typography.scale.screenTitle.fontSize,
+                fontSize: typography.scale.cardTitle.fontSize,
                 fontWeight: typography.scale.screenTitle.fontWeight,
-                lineHeight: typography.scale.screenTitle.lineHeight,
-                letterSpacing: typography.scale.screenTitle.letterSpacing,
+                lineHeight: typography.scale.cardTitle.lineHeight,
+                letterSpacing: typography.scale.cardTitle.letterSpacing,
                 borderBottomColor: nameFocused ? colors.border.strong : colors.bg.canvas,
                 borderBottomWidth: borderWidth.focus,
                 paddingHorizontal: spacing.xs,

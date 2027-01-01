@@ -685,18 +685,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   routineCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
+    flexDirection: 'column',
+    alignItems: 'stretch',
   },
   routineInfo: {
-    flex: 1,
-    minWidth: 140,
+    width: '100%',
   },
   routineActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexShrink: 0,
+    justifyContent: 'flex-end',
+    flexWrap: 'wrap',
   },
 });

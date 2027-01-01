@@ -133,7 +133,7 @@ export function PrCelebration({
           style={[
             styles.badgePill,
             {
-              backgroundColor: colors.accent.subtleBg,
+              backgroundColor: colors.bg.surface,
               borderColor: colors.accent.primary,
               borderWidth: borderWidth.hairline,
               borderRadius: radius.pill,

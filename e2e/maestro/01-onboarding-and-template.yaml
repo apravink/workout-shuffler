@@ -1,0 +1,83 @@
+appId: com.workoutshuffler.app
+---
+# Flow 01: First-run onboarding (LB preference + medical disclaimer) and creating
+# a routine from the bundled Novice 5x5 — Day A starter template (tpl-r01-a).
+- launchApp:
+    clearState: true
+
+- extendedWaitUntil:
+    visible:
+      id: 'onboarding-screen'
+    timeout: 15000
+
+- assertVisible:
+    id: 'onboarding-step-indicator'
+    text: 'Step 1 / 2'
+- assertVisible:
+    id: 'onboarding-unit-card'
+- tapOn:
+    id: 'onboarding-unit-lb'
+- tapOn:
+    id: 'onboarding-continue-button'
+
+- assertVisible:
+    id: 'onboarding-disclaimer-card'
+- assertVisible:
+    id: 'onboarding-medical-disclaimer'
+- tapOn:
+    id: 'onboarding-get-started-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'dashboard-empty-routines-card'
+- tapOn:
+    id: 'dashboard-empty-new-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'new-routine-screen'
+    timeout: 10000
+- tapOn:
+    id: 'filter-experience-beginner'
+- tapOn:
+    id: 'filter-specialization-strength'
+
+- scrollUntilVisible:
+    element:
+      id: 'use-template-button-tpl-r01-a'
+    direction: DOWN
+- assertVisible:
+    id: 'starter-template-card-tpl-r01-a'
+- tapOn:
+    id: 'use-template-button-tpl-r01-a'
+
+- extendedWaitUntil:
+    visible:
+      id: 'routine-editor-name-input'
+    timeout: 10000
+- assertVisible:
+    id: 'routine-slot-card-0'
+- tapOn:
+    id: 'routine-editor-back-button'
+
+- extendedWaitUntil:
+    visible:
+      id: 'dashboard-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'dashboard-routines-list'
+- assertVisible:
+    id: 'dashboard-routine-name-.*'
+    index: 0
+
+- tapOn:
+    id: 'tab-routines'
+- extendedWaitUntil:
+    visible:
+      id: 'routines-screen'
+    timeout: 10000
+- assertVisible:
+    id: 'routines-list'
