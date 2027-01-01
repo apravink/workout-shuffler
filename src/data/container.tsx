@@ -6,6 +6,7 @@ import React, { createContext, useContext, useEffect, useState, type ReactNode }
 import { Platform, View } from 'react-native';
 
 import { getTheme } from '../theme';
+import { BackupService } from './BackupService';
 import { LocalDynamicismService } from './LocalDynamicismService';
 import { LocalShuffleService } from './LocalShuffleService';
 import { InMemoryExerciseRepository } from './memory/InMemoryExerciseRepository';
@@ -35,6 +36,7 @@ export interface AppDataContainer {
   readonly preferences: ExtendedPreferencesRepository;
   readonly dynamicism: DynamicismService;
   readonly shuffle: ShuffleService;
+  readonly backup: BackupService;
   readonly resetForTests?: () => void;
 }
 
@@ -42,14 +44,18 @@ const AppDataContext = createContext<AppDataContainer | null>(null);
 
 function createMemoryContainer(onReset: () => void): AppDataContainer {
   const exercises = new InMemoryExerciseRepository();
+  const routines = new InMemoryRoutineRepository(STARTER_TEMPLATES);
+  const sessions = new InMemorySessionRepository();
+  const preferences = new InMemoryPreferencesRepository();
   return {
     mode: 'memory',
     exercises,
-    routines: new InMemoryRoutineRepository(STARTER_TEMPLATES),
-    sessions: new InMemorySessionRepository(),
-    preferences: new InMemoryPreferencesRepository(),
+    routines,
+    sessions,
+    preferences,
     dynamicism: new LocalDynamicismService(),
     shuffle: new LocalShuffleService(exercises),
+    backup: new BackupService({ exercises, routines, sessions, preferences }),
     resetForTests: onReset,
   };
 }
@@ -104,14 +110,18 @@ export function DataProvider({ children }: { children: ReactNode }) {
         }
 
         const exercises = new SqliteExerciseRepository(executor);
+        const routines = new SqliteRoutineRepository(executor);
+        const sessions = new SqliteSessionRepository(executor);
+        const preferences = new SqlitePreferencesRepository(executor);
         setContainer({
           mode: 'sqlite',
           exercises,
-          routines: new SqliteRoutineRepository(executor),
-          sessions: new SqliteSessionRepository(executor),
-          preferences: new SqlitePreferencesRepository(executor),
+          routines,
+          sessions,
+          preferences,
           dynamicism: new LocalDynamicismService(),
           shuffle: new LocalShuffleService(exercises),
+          backup: new BackupService({ exercises, routines, sessions, preferences, executor }),
         });
       } catch (error) {
         if (openedDb !== null) {

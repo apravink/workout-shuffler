@@ -16,6 +16,13 @@ export {
   type AppPreferences,
   type ExtendedPreferencesRepository,
 } from './sqlite/SqlitePreferencesRepository';
+export {
+  BackupService,
+  type BackupDryRunResult,
+  type BackupImportMode,
+  type BackupImportResult,
+  type BackupServiceOptions,
+} from './BackupService';
 export * from './LocalDynamicismService';
 export * from './LocalShuffleService';
 export { DataProvider, useAppData, type AppDataContainer } from './container';
